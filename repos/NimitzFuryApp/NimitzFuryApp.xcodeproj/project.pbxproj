@@ -1,0 +1,226 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		NF0000000000000000000011 = {isa = PBXBuildFile; fileRef = NF0000000000000000000001; };
+		NF0000000000000000000012 = {isa = PBXBuildFile; fileRef = NF0000000000000000000002; };
+		NF0000000000000000000013 = {isa = PBXBuildFile; fileRef = NF0000000000000000000003; };
+		NF0000000000000000000014 = {isa = PBXBuildFile; fileRef = NF0000000000000000000006; };
+		NF0000000000000000000015 = {isa = PBXBuildFile; fileRef = NF0000000000000000000007; };
+		NF0000000000000000000016 = {isa = PBXBuildFile; fileRef = NF0000000000000000000008; };
+		NF0000000000000000000017 = {isa = PBXBuildFile; fileRef = NF0000000000000000000009; };
+		NF0000000000000000000018 = {isa = PBXBuildFile; fileRef = NF000000000000000000000A; };
+		NF0000000000000000000019 = {isa = PBXBuildFile; fileRef = NF000000000000000000000B; };
+		NF000000000000000000001A = {isa = PBXBuildFile; fileRef = NF000000000000000000000C; };
+		NF000000000000000000001B = {isa = PBXBuildFile; fileRef = NF000000000000000000000D; };
+		NF000000000000000000001C = {isa = PBXBuildFile; fileRef = NF000000000000000000000E; };
+		NF000000000000000000001D = {isa = PBXBuildFile; fileRef = NF000000000000000000000F; };
+		NF0000000000000000000038 = {isa = PBXBuildFile; fileRef = NF0000000000000000000031; };
+		NF0000000000000000000039 = {isa = PBXBuildFile; fileRef = NF0000000000000000000032; };
+		NF000000000000000000003A = {isa = PBXBuildFile; fileRef = NF0000000000000000000033; };
+		NF000000000000000000003B = {isa = PBXBuildFile; fileRef = NF0000000000000000000034; };
+		NF000000000000000000003C = {isa = PBXBuildFile; fileRef = NF0000000000000000000035; };
+		NF000000000000000000003D = {isa = PBXBuildFile; fileRef = NF0000000000000000000036; };
+		NF000000000000000000003E = {isa = PBXBuildFile; fileRef = NF0000000000000000000037; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		NF0000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/NimitzFuryApp.swift; sourceTree = "<group>"; };
+		NF0000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/ContentView.swift; sourceTree = "<group>"; };
+		NF0000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/FuryTheme.swift; sourceTree = "<group>"; };
+		NF0000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = NimitzFuryApp/Info.plist; sourceTree = "<group>"; };
+		NF0000000000000000000005 = {isa = PBXFileReference; path = NimitzFuryApp/NimitzFuryApp.entitlements; sourceTree = "<group>"; };
+		NF0000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Models/ShipContent.swift; sourceTree = "<group>"; };
+		NF0000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Auth/AuthSession.swift; sourceTree = "<group>"; };
+		NF0000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/LoginView.swift; sourceTree = "<group>"; };
+		NF0000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/BridgeView.swift; sourceTree = "<group>"; };
+		NF000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/SecretRoomView.swift; sourceTree = "<group>"; };
+		NF000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Audio/PlaceholderAudio.swift; sourceTree = "<group>"; };
+		NF000000000000000000000C = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = NimitzFuryApp/Assets.xcassets; sourceTree = "<group>"; };
+		NF000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = folder; path = NimitzFuryApp/AudioAssets; sourceTree = "<group>"; };
+		NF000000000000000000000E = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		NF000000000000000000000F = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AuthenticationServices.framework; path = System/Library/Frameworks/AuthenticationServices.framework; sourceTree = SDKROOT; };
+		NF0000000000000000000010 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NimitzFuryApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		NF0000000000000000000031 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Security/AccessCodeStore.swift; sourceTree = "<group>"; };
+		NF0000000000000000000032 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Security/IntegrityCheck.swift; sourceTree = "<group>"; };
+		NF0000000000000000000033 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Security/LockSession.swift; sourceTree = "<group>"; };
+		NF0000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Security/SHA1.swift; sourceTree = "<group>"; };
+		NF0000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Security/SHA256.swift; sourceTree = "<group>"; };
+		NF0000000000000000000036 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Security/ShipsLog.swift; sourceTree = "<group>"; };
+		NF0000000000000000000037 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Security/TOTP.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		NF0000000000000000000026 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+				NF000000000000000000001C,
+				NF000000000000000000001D
+		); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		NF000000000000000000001E = {isa = PBXGroup; children = (
+				NF0000000000000000000006
+			); name = Models; sourceTree = "<group>"; };
+		NF000000000000000000001F = {isa = PBXGroup; children = (
+				NF0000000000000000000007
+			); name = Auth; sourceTree = "<group>"; };
+		NF0000000000000000000020 = {isa = PBXGroup; children = (
+				NF0000000000000000000008,
+				NF0000000000000000000009,
+				NF000000000000000000000A
+			); name = Views; sourceTree = "<group>"; };
+		NF0000000000000000000021 = {isa = PBXGroup; children = (
+				NF000000000000000000000B
+			); name = Audio; sourceTree = "<group>"; };
+		NF0000000000000000000030 = {isa = PBXGroup; children = (
+				NF0000000000000000000031,
+				NF0000000000000000000032,
+				NF0000000000000000000033,
+				NF0000000000000000000034,
+				NF0000000000000000000035,
+				NF0000000000000000000036,
+				NF0000000000000000000037
+			); name = Security; sourceTree = "<group>"; };
+		NF0000000000000000000022 = {isa = PBXGroup; children = (
+				NF0000000000000000000001,
+				NF0000000000000000000002,
+				NF0000000000000000000003,
+				NF0000000000000000000004,
+				NF0000000000000000000005,
+				NF000000000000000000001E,
+				NF000000000000000000001F,
+				NF0000000000000000000020,
+				NF0000000000000000000021,
+				NF0000000000000000000030,
+				NF000000000000000000000C,
+				NF000000000000000000000D
+			); name = NimitzFuryApp; sourceTree = "<group>"; };
+		NF0000000000000000000024 = {isa = PBXGroup; children = (
+				NF0000000000000000000022,
+				NF0000000000000000000023
+			); sourceTree = "<group>"; };
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		NF0000000000000000000028 = {isa = PBXNativeTarget; buildConfigurationList = NF000000000000000000002F; buildPhases = (
+			NF0000000000000000000025,
+			NF0000000000000000000026,
+			NF0000000000000000000027,
+		); buildRules = (
+		); dependencies = (
+		); name = NimitzFuryApp; productName = NimitzFuryApp; productReference = NF0000000000000000000010; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		NF0000000000000000000029 = {isa = PBXProject; attributes = { LastSwiftUpdateCheck = 1500; LastUpgradeCheck = 1500; TargetAttributes = { NF0000000000000000000028 = { CreatedOnToolsVersion = 15.0; }; }; }; buildConfigurationList = NF000000000000000000002E; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = ( en, ); mainGroup = NF0000000000000000000024; productRefGroup = NF0000000000000000000023; projectDirPath = ""; projectRoot = ""; targets = (
+			NF0000000000000000000028,
+		); };
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		NF0000000000000000000027 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				NF000000000000000000001A,
+				NF000000000000000000001B
+		); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		NF0000000000000000000025 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				NF0000000000000000000011,
+				NF0000000000000000000012,
+				NF0000000000000000000013,
+				NF0000000000000000000014,
+				NF0000000000000000000015,
+				NF0000000000000000000016,
+				NF0000000000000000000017,
+				NF0000000000000000000018,
+				NF0000000000000000000019,
+				NF0000000000000000000038,
+				NF0000000000000000000039,
+				NF000000000000000000003A,
+				NF000000000000000000003B,
+				NF000000000000000000003C,
+				NF000000000000000000003D,
+				NF000000000000000000003E
+		); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		NF000000000000000000002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		NF000000000000000000002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		NF000000000000000000002C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NimitzFuryApp/NimitzFuryApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimitzFuryApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pianomanuel.nimitzfury;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		NF000000000000000000002D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NimitzFuryApp/NimitzFuryApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimitzFuryApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pianomanuel.nimitzfury;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		NF000000000000000000002E = {isa = XCConfigurationList; buildConfigurations = (NF000000000000000000002A, NF000000000000000000002B); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		NF000000000000000000002F = {isa = XCConfigurationList; buildConfigurations = (NF000000000000000000002C, NF000000000000000000002D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = NF0000000000000000000029;
+}

@@ -40,6 +40,8 @@ Copies live under `repos/<name>/` on `main` after KAN-106 was squash-merged on 2
 | [pianomanuel.github.io](https://github.com/pianomanuel/pianomanuel.github.io) | plain copy | 12 of 13 files (head 72fa26ce) | history not copied; one TTS / Deck 13 related file omitted; public GitHub Pages site |
 | [pixel-frost-delta-prism](https://github.com/pianomanuel/pixel-frost-delta-prism) | git subtree | 178 = 178 files (upstream main 06932d53) | KAN-152; upstream left intact; preview client secret omitted |
 | [MainDB](https://github.com/pianomanuel-com/MainDB) | placeholder | 0 files (empty, no commits) | source left intact |
+| [pianomanuel.com](https://github.com/pianomanuel/pianomanuel.com) | plain copy (squash) | 12 files (branch `USS-NIMITZ-FURY`, head dc7bfc4) | 2026-12-13. Default branch only. Open pull requests on that repo are not included. Source left intact. |
+| [NimitzFuryApp](https://github.com/pianomanuel/NimitzFuryApp) | plain copy (squash) | 29 files (main 6879f49) | 2026-12-13. Source left intact. The earlier partial tree under `left-brain/native/NimitzFuryApp` was not overwritten. |
 
 ## One branch
 
@@ -53,6 +55,9 @@ The database rebuild is `python3 left-brain/sql/topdown_rebuild.py --db /tmp/cap
 - `pianomanuel/glowing-invention` — empty repository; nothing to import or verify.
 - `pianomanuel/TTS-i-SURRENDER` — a repository with this name is visible as **private** in GitHub metadata (checked 2026-11-20). Its relationship to Deck 13 is not verified. Metadata only was inspected: no files, source, text, audio, credentials, or backup contents were opened. It was not imported or copied. Private visibility is confirmed; exclusive Captain Robert access is **not** verified by this metadata check. Keep it source-only and private; do not copy, index, publish, archive, or change permissions without explicit Captain authorization.
 - Named repos not found under `pianomanuel` or `pianomanuel-com`: uss-surrender, uss-nimitz-fury-site, revelation-study, uss-nimitz-fury-fleet, uss-nimitz-fury-work. (STARSHIP is imported as `star-ship`.)
+- `pianomanuel/STARSHIP-USS-NIMITZ-FURY` (head 06932d53, 178 files) matches `repos/pixel-frost-delta-prism` already on `main`. It was not copied again.
+- `pianomanuel/USS-NIMITZ-FURY-mirror` is a mirror of this repository. It was not nested inside itself.
+- Private surrender repositories were not copied.
 
 ## Rules
 

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Search the Ship — Top-Level Search Bar (demo)</title>
+<style>
+  :root { color-scheme: dark; --black:#07090f; --panel:#12101a; --panel-2:#1a1726; --gold:#e3b93e; --gold-soft:#f2d67e; --gold-dim:#a8842f; --text:#f4efe0; --muted:#c6bda3; --muted-2:#9d9378; --line:#3a3320; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--black); color:var(--text); font-family: Georgia, "Times New Roman", serif; font-size:1.05rem; line-height:1.6; padding:1.4rem; max-width:760px; margin:0 auto; }
+  h1 { font-size:1.5rem; color:var(--gold); margin:0 0 0.3rem; }
+  p.lede { color:var(--muted); margin:0 0 1.2rem; }
+  .ship-search { padding:1.2rem 1.4rem; margin:0 0 1rem; background:var(--panel); border:1px solid var(--line); border-radius:10px; }
+  .ship-search-form { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; }
+  .ship-search-label { color:var(--gold); font-size:1.15rem; }
+  .ship-search-input { flex:1 1 16rem; min-width:12rem; background:var(--black); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:0.7rem 0.9rem; font:inherit; font-size:1rem; }
+  .ship-search-input:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  .ship-search-submit { background:var(--gold); color:#1a1405; border:1px solid var(--gold); border-radius:8px; padding:0.7rem 1.1rem; font:inherit; font-weight:600; cursor:pointer; }
+  .ship-search-status { margin:0.6rem 0 0; font-size:0.95rem; color:var(--gold-soft); min-height:1.2em; }
+  .ship-search-results { margin-top:0.6rem; display:flex; flex-direction:column; gap:0.45rem; }
+  .ship-search-results[hidden] { display:none; }
+  .ship-search-result { display:grid; grid-template-columns:auto 1fr; gap:0.15rem 0.7rem; text-align:left; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:0.65rem 0.8rem; font:inherit; cursor:pointer; }
+  .ship-search-result:hover { border-color:var(--gold); }
+  .ship-search-kind { grid-row:span 2; align-self:center; font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); border-radius:999px; padding:0.15rem 0.55rem; white-space:nowrap; }
+  .ship-search-title { font-weight:600; }
+  .ship-search-location { font-size:0.92rem; color:var(--muted); }
+  .ship-search-snippet { grid-column:2; font-size:0.92rem; color:var(--muted-2); font-style:italic; }
+  .ship-search-none { margin:0; font-size:0.98rem; color:var(--gold-soft); }
+  .ship-search-hint { margin:0.7rem 0 0; font-size:0.88rem; color:var(--muted-2); }
+  .tries { color:var(--muted); font-size:0.95rem; }
+  .tries button { background:none; border:1px solid var(--line); color:var(--gold-soft); border-radius:999px; padding:0.2rem 0.7rem; font:inherit; font-size:0.9rem; cursor:pointer; margin:0 0.3rem 0.3rem 0; }
+  .tries button:hover { border-color:var(--gold); }
+  .note { color:var(--muted-2); font-size:0.9rem; border-top:1px solid var(--line); padding-top:0.8rem; }
+</style>
+</head>
+<body>
+<h1>Search the Ship</h1>
+<p class="lede">The top-level search bar — one text box, AI search over the on-board databases. Type and the ship answers with where it lives.</p>
+<div class="ship-search" role="search" aria-label="Search the ship">
+  <form class="ship-search-form" action="#" onsubmit="return false;">
+    <label class="ship-search-label" for="shipSearchInput">Search the ship</label>
+    <input class="ship-search-input" id="shipSearchInput" name="q" type="search" placeholder="Ask Mira — a story, a room, a track, a crew seat…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <button class="ship-search-submit" type="submit" aria-label="Search">Search</button>
+  </form>
+  <p class="ship-search-status" role="status" aria-live="polite"></p>
+  <div class="ship-search-results" hidden></div>
+  <p class="ship-search-hint">One row per answer, one link per row — titles, names, and keys only. Full stories stay in their own rooms.</p>
+</div>
+<p class="tries">Try:
+  <button type="button" data-q="sqa">sqa</button>
+  <button type="button" data-q="eve">eve</button>
+  <button type="button" data-q="story-516">story-516</button>
+  <button type="button" data-q="bridge">bridge</button>
+  <button type="button" data-q="the surrender">the surrender</button>
+  <button type="button" data-q="zzzzqqq">zzzzqqq</button>
+</p>
+<p class="note">Demo only — this page proves the bar works against the live 3,101-row index (search-index.json, same directory). The bar itself lives in search.js; the fragment to inject at the top of index.html is in the design doc. Results show where each answer lives (database / table / key); a URL resolver turns those into live links next.</p>
+<script src="search.js"></script>
+<script>
+  document.querySelectorAll(".tries button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var input = document.getElementById("shipSearchInput");
+      input.value = b.getAttribute("data-q");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.focus();
+    });
+  });
+</script>
+</body>
+</html>
