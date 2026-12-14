@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Captain’s Letter — USS-NIMITZ-FURY</title>
+  <style>
+    :root { --bg:#080c14; --panel:#121826; --gold:#d9b56d; --cyan:#79d9e9; --text:#edf3f7; --muted:#9eabb8; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:Georgia,"Times New Roman",serif; }
+    header { padding:1rem 2rem; border-bottom:1px solid #263244; background:var(--panel); display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    header a { color:var(--cyan); text-decoration:none; }
+    main { max-width:760px; margin:0 auto; padding:4rem 1.5rem 5rem; }
+    .date { color:var(--gold); letter-spacing:.08em; text-transform:uppercase; font-family:system-ui,sans-serif; font-size:.8rem; }
+    h1 { margin:.6rem 0 2.5rem; color:var(--gold); font-size:clamp(2.2rem,7vw,4.6rem); line-height:.95; }
+    article { padding:2.2rem; background:linear-gradient(145deg,#141b29,#0d1320); border:1px solid #29364a; border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.28); }
+    article p { font-size:1.08rem; line-height:1.82; margin:0 0 1.25rem; }
+    article p:last-child { margin-bottom:0; }
+    .signature { margin-top:2rem; color:var(--gold); font-style:italic; }
+    .links { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; font-family:system-ui,sans-serif; }
+    .links a { color:var(--text); border:1px solid #3a4a60; border-radius:999px; padding:.65rem 1rem; text-decoration:none; }
+    .links a:hover { border-color:var(--cyan); color:var(--cyan); }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>USS-NIMITZ-FURY</strong>
+    <a href="index.html">← Mission</a>
+  </header>
+  <main>
+    <div class="date">Delivery Letter · 14 December 2026</div>
+    <h1>To the Bridge</h1>
+    <article>
+      <p>USS-NIMITZ-FURY is now being treated as the keeper: one source of truth for the ship, the native app, and the public-facing mission.</p>
+      <p>The repository has been consolidated around verifiable work: imported project copies are preserved under <strong>repos</strong>, the Swift application has a real Apple sign-in entry point, and the ship website has a single navigation surface for mission records and delivery.</p>
+      <p>The backlog is tracked by evidence, not by guesswork. KAN-105 established the top repository, KAN-106 established the repository imports, and the combined build will proceed only with checks that can be reproduced.</p>
+      <p>We keep the bridge understandable, the authentication honest, the private data protected, and the public pages accessible. No mock sign-in, no hidden credential, and no public DNS claim is treated as a completed deployment.</p>
+      <p class="signature">Captain Robert Manuel, IV<br>USS-NIMITZ-FURY</p>
+      <div class="links">
+        <a href="https://github.com/pianomanuel/USS-NIMITZ-FURY">Repository</a>
+        <a href="https://uss-nimitz-fury.atlassian.net/browse/KAN-105">KAN-105</a>
+        <a href="https://uss-nimitz-fury.atlassian.net/browse/KAN-106">KAN-106</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
