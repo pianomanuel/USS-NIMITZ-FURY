@@ -1,0 +1,33 @@
+{
+  "base_url": "https://pianomanuel.com",
+  "gate_markers": [
+    "sessionstorage",
+    "localstorage"
+  ],
+  "gate_script_path": "/gate.js",
+  "gated_pages": [
+    "/",
+    "/chat.html"
+  ],
+  "private_paths_expect_404": [
+    "/tts-room/",
+    "/tts-room/index.html",
+    "/private/",
+    "/stories/",
+    "/.env",
+    "/.git/config",
+    "/search-index.json"
+  ],
+  "seed_paths": [
+    "/",
+    "/chat.html",
+    "/bridge.html",
+    "/lookback.html",
+    "/sites.html"
+  ],
+  "trifecta_paths": [
+    "docs",
+    "release-notes",
+    "zephyr"
+  ]
+}
