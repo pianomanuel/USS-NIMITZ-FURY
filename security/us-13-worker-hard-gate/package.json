@@ -1,0 +1,10 @@
+{
+  "name": "us-13-worker-hard-gate",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "US-13 server-side Cloudflare Worker hard gate (dev only)",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
