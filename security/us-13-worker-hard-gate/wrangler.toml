@@ -1,0 +1,22 @@
+# US-13 server-side hard gate — DEV / workers.dev preview ONLY.
+# No routes, no custom domains, no pianomanuel.com hostnames. Do not add prod routes here.
+# Deploying this config would publish a NEW dev Worker named below; it does not touch the
+# existing "uss-nimitz-fury" Worker. Deploy only after Robert confirms.
+name = "uss-nimitz-fury-gate-dev"
+main = "src/index.js"
+compatibility_date = "2026-12-08"
+workers_dev = true
+preview_urls = true
+
+# Secrets (never committed; set interactively so values never appear in files or logs):
+#   npx wrangler secret put TTS_ROOM_PASSCODE --name uss-nimitz-fury-gate-dev
+#   npx wrangler secret put SESSION_HMAC_KEY  --name uss-nimitz-fury-gate-dev
+
+[[d1_databases]]
+binding = "DB"
+database_name = "uss-nimitz-fury"
+database_id = "036384da-7080-4ccb-a110-c3afb7cdfc5d"
+migrations_dir = "migrations"
+
+# Optional, dev only: bind a PRIVATE bucket/asset origin for protected content after review.
+# Left unbound on purpose: authorized requests get 404 until a private origin is chosen.
