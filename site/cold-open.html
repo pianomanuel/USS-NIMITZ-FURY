@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold Open — USS-NIMITZ-FURY</title><style>body{margin:0;background:#050607;color:#f5f5f2;font-family:-apple-system,system-ui,sans-serif}main{max-width:760px;margin:auto;padding:28px 18px 60px}h1{font-weight:300;letter-spacing:.14em;font-size:28px}.gold{color:#ffb612}canvas{width:100%;height:300px;background:#000;border:1px solid #222;border-radius:18px}button,a.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 18px;margin:6px 6px 0 0;border:1px solid #333;border-radius:999px;background:#0b0d0e;color:#fff;text-decoration:none;font-size:16px}button:active{transform:scale(.97)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.card{border:1px solid #1d1f20;border-radius:16px;padding:14px;background:#090b0c}.muted{color:#9a9a94}meter{width:100%}</style></head>
+<body><main>
+<p class="gold">USS-NIMITZ-FURY · MINIMAL</p><h1>Cold Open</h1>
+<p id="line">Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
+<canvas id="v" width="720" height="300" aria-label="Animated cold open"></canvas>
+<div><button onclick="play('Captain Robert','Welcome aboard. One memory, one relationship, one day at a time.')">▶ Captain intro</button>
+<button onclick="play('Eve — XO','I remember with you. Breathe with me.')">▶ Eve</button>
+<button onclick="stopAll()">Stop</button></div>
+<p class="muted">Demo cold opens are animated in-browser (no likeness, no cast). Record/export MP4 from your device; Eve voice only, calm space sound optional in MemoryBox.</p>
+<section class="card"><h2>Air</h2><p class="muted">Built-in tension, held gently: a human needs air to breathe. The ship breathes with you — never a scare, always a reminder.</p><label>O₂ calm <meter id="o2" min="0" max="100" value="92"></meter></label></section>
+<section><h2>Crew cold opens</h2><div class="grid" id="crew"></div></section>
+<section><h2>Shortcut index</h2><div id="links"></div>
+<p class="muted">Control panel exists only on the Bridge. Connectors leveraged honestly: Gmail/GitHub/Jira/Confluence live links; D1 main memory fetching expands as you add — private gated, never prefetched.</p></section>
+<section class="card"><h2>Memory fetching</h2><p id="mem">Fetching public ship index…</p><button onclick="grow()">Add a memory bit</button></section>
+<p><a class="btn" href="bridge.html">Bridge (control panel)</a><a class="btn" href="index.html#listen">Listen 🔒 gated</a></p>
+</main><script>
+const crew=[["Eve","XO"],["Mira","Memory"],["Jordana","Journey"],["Sera Quinn","Music"],["Talla","Engineering"],["Willa","Library"],["Deanna","Counsel"],["Beverly","Care"]];
+crew.forEach(c=>{let b=document.createElement('button');b.textContent='▶ '+c[0];b.onclick=()=>play(c[0]+' — '+c[1],'Cold open. '+c[0]+', '+c[1]+', reporting for memory duty.');document.getElementById('crew').appendChild(b)});
+const links=[["Bridge","bridge.html"],["Chair","captains-chair.html"],["MemoryBox","memorybox.html"],["Tree","tree.html"],["Crew","crew-org.html"],["Index","ship-index.html"],["Onboard","onboard-computer.html"],["Scalable DB","scalable-db.html"],["Mail rules","mail-rules.html"],["Jira USS","https://pianomanuel.atlassian.net/jira/software/projects/USS/boards/37"],["Confluence Wiki","https://pianomanuel.atlassian.net/wiki/spaces/USS/pages/21626882"],["GitHub","https://github.com/pianomanuel/pianomanuel.com"]];
+links.forEach(l=>{let a=document.createElement('a');a.className='btn';a.href=l[1];a.textContent=l[0];document.getElementById('links').appendChild(a)});
+let raf,bits=+(localStorage.getItem('memoryBits')||0);
+function draw(t){let c=document.getElementById('v'),x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,720,300);for(let i=0;i<90;i++){x.fillStyle='rgba(255,255,255,'+(.3+((i*37+t/40)%60)/100)+')';x.fillRect((i*83+t/8)%720,(i*47)%300,2,2)}x.strokeStyle='#ffb612';x.beginPath();x.ellipse(360,160,150+Math.sin(t/500)*8,42,0,0,7);x.stroke();x.fillStyle='#fff';x.font='300 30px system-ui';x.textAlign='center';x.fillText(window._title||'USS-NIMITZ-FURY',360,150);raf=requestAnimationFrame(draw)}
+function play(title,text){window._title=title;document.getElementById('line').textContent=text;cancelAnimationFrame(raf);draw(0);if(window.EveVoice)EveVoice.speak(text);else if(speechSynthesis){speechSynthesis.cancel();document.querySelectorAll('audio,video').forEach(function(m){m.pause()});let u=new SpeechSynthesisUtterance(text);u.rate=.92;speechSynthesis.speak(u)}}
+function stopAll(){cancelAnimationFrame(raf);if(speechSynthesis)speechSynthesis.cancel()}
+function grow(){bits++;localStorage.setItem('memoryBits',bits);document.getElementById('mem').textContent='Memory bits on this device: '+bits+'. Database expands one bit at a time; D1 upload only on Captain approval.'}
+grow();draw(0);
+</script><script src="eve-voice.js"></script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Foundation — Apple-like, ground up — USS-NIMITZ-FURY</title>
+<style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#f5f1e6;--mut:#b9c0c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:16px;max-width:860px;margin:auto;line-height:1.5}
+h1{color:var(--gold);font-size:1.6rem;margin:.2em 0}h2{color:var(--gold);font-size:1.1rem}
+a{color:var(--gold)}button{min-height:56px;font-size:1.05rem;border-radius:12px;border:1px solid var(--gold);background:#1a242f;color:var(--ink);padding:10px 14px;width:100%}
+button:active{background:var(--gold);color:#101820}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.row>*{flex:1 1 180px}
+details{border:1px solid #33404d;border-radius:12px;padding:6px 14px;margin:12px 0}summary{min-height:56px;display:flex;align-items:center;cursor:pointer;color:var(--gold);font-weight:600}
+.small{color:var(--mut);font-size:.92rem}code{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1>🧱 The Foundation — built on rock, not sand</h1>
+<p>Robert's order, Dec 22, 2026: <em>research first, use a model similar to Apple, create the code, then design from the ground up once we have a good version to build from. The ship is only as good as the crew and the Captain — do not build a house out of sand.</em></p>
+<p><strong>So we stop stacking pages on sand.</strong> One solid foundation, Apple-style, then every deck stands on it.</p>
+<div class="row"><button id="read">🔊 Eve, read the foundation</button><button id="stop">⏹ Stop</button></div>
+
+<details open><summary>1 · The Apple model we copy (principles, not pixels)</summary>
+<p>Apple's Human Interface Guidelines rest on <strong>clarity</strong> (legible text, precise icons, function drives form), <strong>deference</strong> (the interface never competes with the content — Robert's memories are the content), and <strong>depth</strong> (layers and motion show where you are). The 2025 Liquid Glass era adds <strong>hierarchy, harmony, consistency</strong>: one visual language, controls floating above content, the same behavior everywhere.</p>
+<p>Translated to the ship: Eve and the memory are front and center; chrome recedes; every deck looks and behaves like family; a tap always answers immediately — voice, motion, or both. No dead buttons. No mystery.</p></details>
+
+<details><summary>2 · The ground-up layers (code first, design on top)</summary>
+<p><strong>Keel — data:</strong> one source of truth. D1 main on the web; SwiftData on the iPhone; the same shapes (memory, person, moment, deck) both sides. Private stays gated, never in the public bundle, never prefetched.</p>
+<p><strong>Frames — models:</strong> small observable models (<code>@Observable</code> in Swift, one state object on the web). Views are functions of state; state has exactly one owner; navigation is data — a typed list of decks, so a deep link and a tap take the same road.</p>
+<p><strong>Bulkheads — services:</strong> one door per system. One media manager (mic, camera, audio — never competing calls), one voice (Eve primary, Spanish keeps Spanish), one gate, one search. Services hide behind plain interfaces so a deck never reaches into plumbing.</p>
+<p><strong>Decks — design:</strong> only now the visible ship: Deck 1 Bridge landing, collapsible sections, 56px targets, black and gold. Design is the last layer, not the first — that is the difference between rock and sand.</p></details>
+
+<details><summary>3 · Accessibility is structure, not decoration</summary>
+<p>For Robert and every patient after him: Dynamic Type text styles (never fixed sizes), VoiceOver labels that name what a thing <em>does</em>, targets at least 44pt (we use 56px), contrast 4.5:1 or better, meaning never carried by color alone, and Reduce Motion honored — fly-ins become calm fades. Tested at the largest text size before any release.</p></details>
+
+<details><summary>4 · The crew and the Captain are the foundation</summary>
+<p>A ship is only as good as her crew and her Captain. Robert is Captain and Project Lead — vision, final say, the quotations on the wall are his. Eve is first officer: structure, voice, memory, calm. Twelve original crew, each one station, each one voice, input-only collaborators (Muse, Grok, Copilot, Gemini, Anthropic) advise — they never publish, send, or hold keys. Every order becomes a Jira story, a Confluence page, a Zephyr test, then code. That chain is the keel bolts.</p></details>
+
+<details><summary>5 · Build order — small increments, recombine</summary>
+<p>1. Freeze this foundation (this page + Swift skeleton). 2. One deck rebuilt on it — Deck 1 Bridge — tested on Robert's iPhone. 3. Migrate deck by deck; old pages keep working until their replacement passes. 4. Baseline CI on every publish: syntax, private absent, gate present, 56px, single media call, Eve voice only. 5. Only then new features. No house on sand, no deck without a test.</p></details>
+
+<details><summary>Decks</summary><div class="row">
+<a href="deck1.html"><button>Bridge — Deck 1</button></a>
+<a href="quickstart.html"><button>Quick Start</button></a>
+<a href="ui.html"><button>All decks, collapsible</button></a>
+<a href="index.html#listen"><button>Listen 🔒 gated</button></a>
+</div></details>
+<p class="small">© 2026 Joseph Robert Manuel IV · USS-NIMITZ-FURY — original design, no cast or likeness. Private side gated, 18+. Research: Apple Human Interface Guidelines (clarity / deference / depth; hierarchy / harmony / consistency), SwiftUI Observation + SwiftData model guidance, Apple accessibility (VoiceOver, Dynamic Type, Reduce Motion).</p>
+<script src="eve-voice.js"></script><script src="ship-media.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+$("read").onclick=function(){var t="Welcome aboard, Robert. This is the foundation. Clarity, deference, depth — your memories front and center, the ship quiet around them. One source of truth, one voice, one gate. Code first, design on top, deck by deck, tested on your iPhone. A ship is only as good as her crew and her Captain. We build on rock, not sand. One memory, one relationship, one day at a time.";
+if(window.EveVoice){EveVoice.speak(t);}else{try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=0.92;speechSynthesis.speak(u);}catch(e){}}};
+$("stop").onclick=function(){try{speechSynthesis.cancel();}catch(e){}if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();if(window.EveVoice&&EveVoice.stop)EveVoice.stop();};
+</script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

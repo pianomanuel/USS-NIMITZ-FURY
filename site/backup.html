@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Backup — USS-NIMITZ-FURY</title><link rel="stylesheet" href="steelers-theme.css"><style>main{max-width:820px;margin:auto;padding:20px}button,a.btn{display:block;min-height:56px;padding:16px;margin:12px 0;background:#ffb612;color:#101820;font-weight:700;border:0;border-radius:12px;font-size:1.1rem;text-align:center;text-decoration:none}section{border:1px solid #6b5716;border-radius:14px;padding:16px;margin:14px 0}</style></head>
+<body><main><h1>Daily Backup</h1>
+<p>Welcome aboard, Robert. One click, one manifest, every day.</p>
+<button id="go">Back up now — one click</button>
+<p id="out" aria-live="polite"></p>
+<section><h2>Automatic daily system</h2>
+<p>Every night at <strong>2:00 AM ET</strong>, automatically: D1 main export (public clean + private gated, encrypted destination only), Jira USS + Confluence index snapshot (metadata), GitHub ref check, checksums, retention 7 nightly + 4 weekly. Failure is one line in the hourly report, no retry loop. Nothing local is deleted until a restore is verified.</p>
+<p>Honest limit: this page downloads today&rsquo;s backup manifest to your device. The nightly server leg runs only with Cloudflare/Jira access and your encrypted destination + key — no fake &ldquo;backed up&rdquo; claim here.</p></section>
+<section><h2>What is covered</h2><ul>
+<li>Site: pianomanuel.com decks, Bridge Silo 1, gated Listen door Silo 2 (door only, no private content).</li>
+<li>Data: D1 main; MSSQL full linked secondary onboard.</li>
+<li>Record: Jira USS, Confluence wiki index, GitHub site repo.</li>
+<li>Media rules: MP3 320 kbps + WAV master; video MP4.</li></ul></section>
+<p><a class="btn" href="bridge.html">Bridge</a><a class="btn" href="ship-index.html">Ship Index</a><a class="btn" href="listen-room.html">The Novel</a></p>
+<p>© 2026 Joseph Robert Manuel IV · v2.12.22</p></main>
+<script>
+document.getElementById('go').onclick=function(){
+ var m={ship:'USS-NIMITZ-FURY',version:'2.12.22',backed_up_at:new Date().toISOString(),
+  schedule:'daily 02:00 America/New_York',retention:'7 nightly, 4 weekly',
+  covers:['pianomanuel.com decks','D1 main export encrypted','Jira USS index','Confluence wiki index','GitHub refs'],
+  private:'gated door only; no private content in this manifest',
+  rule:'no local delete until restore verified'};
+ var b=new Blob([JSON.stringify(m,null,2)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='uss-nimitz-fury-backup-'+m.backed_up_at.slice(0,10)+'.json';a.click();
+ document.getElementById('out').textContent='Backup manifest downloaded, Robert. Nightly automatic leg: 2:00 AM ET.';
+};
+</script></body></html>

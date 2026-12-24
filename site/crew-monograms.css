@@ -1,0 +1,22 @@
+/* crew-monograms.css — staging only, Dec 16, 2026. Not published.
+   Black-and-gold tokens match slim-public ship-design-system.css.
+   Drop-in for bridge.html .seat-pic: an <img class="seat-monogram">
+   fills the circular seat portrait exactly like a photograph would,
+   so assigning a real portrait later is a src swap only. */
+.seat-pic .seat-monogram,
+img.seat-monogram {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #1a1726, #0b0e18 62%, #07090f);
+  box-shadow: 0 0 0 2px rgba(227,185,62,.35), 0 0 26px rgba(227,185,62,.25);
+}
+.seat-tbd .seat-monogram { opacity: .82; } /* seats 9-12: dashed ring in the SVG itself */
+/* Preview-page helpers (staging preview.html only) */
+.mono-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:20px; }
+.mono-card { background:linear-gradient(160deg,rgba(255,240,200,.06),rgba(20,17,12,.92));
+  border:1px solid #3a3320; border-radius:14px; padding:18px; text-align:center; color:#f4efe0; }
+.mono-card .seat-pic { width:150px; height:150px; margin:0 auto 12px; border-radius:50%; overflow:hidden; }
+.mono-card .seat-num { display:block; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:#c6bda3; }
+.mono-card .seat-name { display:block; font-size:1.15rem; font-weight:700; color:#ffd964; }
+.mono-card .seat-role { display:block; font-size:.95rem; color:#f2d67e; }

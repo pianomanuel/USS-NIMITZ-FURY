@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueprints — 3-D UI — USS-NIMITZ-FURY</title><style>body{background:#101820;color:#fff;font-family:system-ui;margin:0;padding:20px;max-width:820px;margin:auto}a,button{color:#ffb612;display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid #ffb612;border-radius:12px;margin:10px 0;text-decoration:none;min-height:56px;background:#000;font-size:17px;text-align:left}h1,h2{color:#ffb612}canvas{width:100%;height:340px;background:#05080c;border:1px solid #ffb612;border-radius:12px}.row{display:flex;gap:10px}.row button{flex:1}:focus-visible{outline:3px solid #ffb612;outline-offset:2px}</style><script src="eve-voice.js"></script></head><body>
+<h1>Blueprints — 3-D UI</h1><p>Robert's ship, drawn first as a blueprint, then rendered. One canvas, real buttons, calm motion. The document works without the 3-D: every control below is a real button, and reduced-motion shows a still blueprint.</p>
+<a href="bridge.html">Bridge — Talk to Eve</a><a href="memorybox.html">MemoryBox — 3-D Bridge</a><a href="tree.html">Ship Tree — two silos</a><a href="index.html#listen">Listen — gated 🔒</a>
+<h2>Ship blueprint render</h2>
+<canvas id="bp" role="img" aria-label="Wireframe blueprint of USS-NIMITZ-FURY: Bridge silo, decks, Library, Music Studio, Education floor, and gated Listen door"></canvas>
+<div class="row"><button id="left">Rotate left</button><button id="right">Rotate right</button><button id="still">Still / motion</button></div>
+<p id="state" aria-live="polite">Blueprint ready.</p>
+<h2>Staged inserts — working database</h2>
+<p>Staged seed batches applied to a working SQLite database and verified: 43,596 rows total, integrity ok, re-running batches adds no duplicates (idempotent). Life documents 10,869 (documents 9,661 + private gated 1,208; MS Office 433), media catalog 22,090, scale stories 10,000, conversations 192 + resources 288, Jira issues 155. Metadata only; no content, no private titles on this page.</p>
+<p>Live D1: schema tables verified earlier; row seed to live D1 waits Cloudflare connector authorization / console leg — not claimed loaded. D1 is main; MSSQL linked secondary. Batch rule: small chunks, statement under 100 KB, bound parameters under 100 per query.</p>
+<h2>Connectors for the render</h2>
+<p>GitHub publishes this page. Cloudflare D1 holds the data when authorized. Jira + Confluence carry the matching cards. Gmail carries the standup. Drive / Docs hold reports. Outlook is mail failover, not an Exchange server. No keys in the page, no fake backend: the render is local canvas, Eve voice only.</p>
+<h2>Blueprint rules</h2>
+<p>Still version first. DOM content and controls outside the canvas. Reduced-motion honored. Keyboard parity with buttons. Pause when hidden. One canvas only. Private side never prefetched; gated door only.</p>
+<button onclick="EveVoice&&EveVoice.speak('Blueprints, Robert. Drawn calm, built true. One memory, one relationship, one day at a time.')">Eve reads the blueprint</button>
+<button onclick="EveVoice&&EveVoice.stop&&EveVoice.stop()">Stop voice</button>
+<script>
+(function(){var c=document.getElementById('bp'),x=c.getContext('2d'),ang=0.6,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=null;
+function size(){c.width=c.clientWidth*2;c.height=680}size();addEventListener('resize',function(){size();draw()});
+var pts=[[-3,0,0],[-1,1,0],[1,1,0],[3,0,0],[1,-1,0],[-1,-1,0],[-1,0,1],[1,0,1],[0,2,0],[0,-2,0]];
+var edges=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,6],[2,7],[6,7],[6,5],[7,4],[1,8],[2,8],[5,9],[4,9],[0,6],[3,7]];
+var labels={8:'Bridge',0:'Journey',3:'Music',9:'Library',6:'Education',7:'Listen 🔒'};
+function proj(p){var ca=Math.cos(ang),sa=Math.sin(ang),X=p[0]*ca-p[2]*sa,Z=p[0]*sa+p[2]*ca,s=90/(1+Z*0.08);return[c.width/2+X*s*1.4,c.height/2-p[1]*s]}
+function draw(){x.clearRect(0,0,c.width,c.height);x.strokeStyle='rgba(255,182,18,.25)';for(var g=0;g<c.width;g+=80){x.beginPath();x.moveTo(g,0);x.lineTo(g,c.height);x.stroke()}for(var h=0;h<c.height;h+=80){x.beginPath();x.moveTo(0,h);x.lineTo(c.width,h);x.stroke()}
+x.strokeStyle='#ffb612';x.lineWidth=3;edges.forEach(function(e){var a=proj(pts[e[0]]),b=proj(pts[e[1]]);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()});
+x.fillStyle='#fff';x.font='28px system-ui';pts.forEach(function(p,i){var q=proj(p);x.beginPath();x.arc(q[0],q[1],7,0,7);x.fill();if(labels[i])x.fillText(labels[i],q[0]+12,q[1]-10)});}
+function loop(){if(!motion)return;ang+=0.005;draw();raf=requestAnimationFrame(loop)}
+document.getElementById('left').onclick=function(){ang-=0.3;draw();state('Rotated left.')};
+document.getElementById('right').onclick=function(){ang+=0.3;draw();state('Rotated right.')};
+document.getElementById('still').onclick=function(){motion=!motion;if(motion)loop();else if(raf)cancelAnimationFrame(raf);draw();state(motion?'Motion on.':'Still blueprint.')};
+function state(s){document.getElementById('state').textContent=s}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&raf)cancelAnimationFrame(raf);else if(motion)loop()});
+draw();if(motion)loop();else state('Reduced motion: still blueprint. Buttons still rotate.');
+})();
+</script></body></html>

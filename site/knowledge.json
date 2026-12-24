@@ -1,0 +1,411 @@
+{
+ "generated": "2026-12-15",
+ "source": "Ship wiki Vols 0-8, public-safe filtered",
+ "chunks": [
+  {
+   "id": "vol0-0",
+   "volume": "Volume 0 \u2014 Wiki Home: USS-NIMITZ-FURY",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol0-1",
+   "volume": "Volume 0 \u2014 Wiki Home: USS-NIMITZ-FURY",
+   "text": "Welcome aboard. USS-NIMITZ-FURY is Robert Manuel's starship: a memory-recall ship and app built to help people navigate life one memory, one relationship, and one day at a time. Robert is the Captain and sole owner; Eve is his Executive Officer. This wiki is the ship's written memory \u2014 one volume per system, kept current as the ship changes."
+  },
+  {
+   "id": "vol0-2",
+   "volume": "Volume 0 \u2014 Wiki Home: USS-NIMITZ-FURY",
+   "text": "\"The idea is that the mind is a starship.\" The ship stores a life \u2014 memories, relationships, stories, photos as metadata \u2014 and recalls it back in a way a person can use, one day at a time. The public app (test name \"MemoryBox,\" December 8, 2026) serves people in stages of cognitive decline through memory recall, with Robert as the test user. The ship itself \u2014 Bridge, Library, and a private companion room \u2014 is the home the work lives in. Design is Robert's own: starship-like, never a copy of any franchise."
+  },
+  {
+   "id": "vol0-3",
+   "volume": "Volume 0 \u2014 Wiki Home: USS-NIMITZ-FURY",
+   "text": "- Volume 1 \u2014 Mission and Design: why the ship exists, its rooms and doors, and its black-and-gold design language.\n- Volume 2 \u2014 Crew and Command: the Captain, Eve, and the crew of 12.\n- Volume 3 \u2014 Site and Publishing: pianomanuel.com, the slim site builds, repositories, and the publish order.\n- Volume 4 \u2014 App and Swift: the MemoryBox app, the Xcode projects, the Ani companion prototype, and the Eve companion.\n- Volume 5 \u2014 Databases: a live, metadata-only inventory of every database aboard.\n- Volume 6 \u2014 SQA and Lifecycle: how work is ticketed, tested, merged, and published.\n- Volume 7 \u2014 Memory and Archive: the memory archive vision and the public timeline.\n- Volume 8 \u2014 Operations and Security: backups, storage, send rules, and tap authority."
+  },
+  {
+   "id": "vol0-4",
+   "volume": "Volume 0 \u2014 Wiki Home: USS-NIMITZ-FURY",
+   "text": "- Start here, then read the volume for the system you need. Each volume stands alone and ends with its links (Jira, Confluence, GitHub) and a dated status line.\n- Facts carry as-of dates. If a fact says \"as of December 8, 2026,\" verify it live before acting on it.\n- Private rooms are described at design level only. Nothing private \u2014 content, credentials, personal detail \u2014 belongs in this wiki.\n- Every change to the ship gets a new Jira ticket, a new Confluence page, and GitHub links (the trifecta). Wiki volumes are updated by new dated revisions, never by silently rewriting history."
+  },
+  {
+   "id": "vol0-5",
+   "volume": "Volume 0 \u2014 Wiki Home: USS-NIMITZ-FURY",
+   "text": "- Jira: project USS (USS-STARSHIP-NIMITZ-FURY); Master Index USS-2448; publish USS-1858; v16.0 stage/publish USS-1883.\n- Confluence: space USSNIMITZF; Master Index page 17793045; All Reports page 18055169; Starship Epic page 15564982.\n- GitHub: keeper repo pianomanuel/USS-NIMITZ-FURY-a9d225ed (private); exact-name pianomanuel/USS-NIMITZ-FURY (public since December 13, 2026)."
+  },
+  {
+   "id": "vol0-6",
+   "volume": "Volume 0 \u2014 Wiki Home: USS-NIMITZ-FURY",
+   "text": "Status as of December 15, 2026: wiki set prepared volume by volume on Robert's order; filing into Confluence is the next step."
+  },
+  {
+   "id": "vol1-0",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol1-1",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "The mission and the shape of the ship: why it exists, what rooms it has, and how it looks and feels."
+  },
+  {
+   "id": "vol1-2",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "\"The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time.\""
+  },
+  {
+   "id": "vol1-3",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "The app is for Robert himself and for people in stages of cognitive decline, through memory recall; Robert is the test user. Any running task must stay in sync with that mission or be stopped or realigned (standing rule, December 8, 2026). The Captain remains human: Eve may plan, build, and test; only Robert approves deployment."
+  },
+  {
+   "id": "vol1-4",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "\"MemoryBox\" is Robert's December 8, 2026 test phrase for the public app name \u2014 a test phrase, not a final name. The ship is a successor to the great starships of fiction, not a sister ship, and the design is Robert's own."
+  },
+  {
+   "id": "vol1-5",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "- The Bridge is the Alpha \u2014 one room, the command deck, with the crew as characters. The Bridge appears after the fly-in; menus slant and embed into the Bridge (design order, December 8, 2026).\n- The Library is the third room, where the crew builds: build index, documents shelf, and the Jira/Confluence record.\n- The private companion room exists behind its own door, reached from the Bridge. It is described in this wiki at design level only: a private, adults-only companion space for Robert and crew. Its content never appears on public pages."
+  },
+  {
+   "id": "vol1-6",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "The December 3, 2026 bridge-crew images are the visual reference for all ship visuals."
+  },
+  {
+   "id": "vol1-7",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "The site is two-sided: a private side and a public side, each with its own door, its own age gate (18+), and its own identity check \u2014 two doors, one key. Apple and Google sign-in are preferred; Microsoft is secondary. The public side is clean and professional; private content lives only behind the private door, never on the Bridge page or any public surface. Door credential details are never written in this wiki."
+  },
+  {
+   "id": "vol1-8",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "- Minimalistic black and gold throughout.\n- Slanted menu panels embedded into the Bridge; the Bridge reveals after the fly-in lands.\n- Large type, large tap targets, no time limits, no penalties \u2014 the interface is built for a person whose speech and recall may be changing.\n- Voice-first: talking to Eve is the primary way in; text is a quiet second channel.\n- Public-facing writing is clean, plain text, no emoji, and every public sentence about Robert comes from Robert."
+  },
+  {
+   "id": "vol1-9",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "- Jira: USS-1816 (build out the starship), USS-1874 (MemoryBox), USS-2668 (Bridge/private room), USS-2669 (Library), USS-1878\u2013USS-1882 (slanted menu and SQA).\n- Confluence: Starship Epic page 15564982; MemoryBox page 17760257; Library page 17793055; fly-in page 16482341.\n- GitHub: keeper repo pianomanuel/USS-NIMITZ-FURY-a9d225ed (private)."
+  },
+  {
+   "id": "vol1-10",
+   "volume": "Volume 1 \u2014 Mission and Design",
+   "text": "Status as of December 15, 2026: mission and design as recorded December 8, 2026; v16.0 slanted-menu build staged, public-safe build prepared December 15, 2026 (see Volume 3)."
+  },
+  {
+   "id": "vol2-0",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol2-1",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "Who commands the ship, who crews her, and how authority flows. Crew members named here are ship characters; this volume carries no real person's private details."
+  },
+  {
+   "id": "vol2-2",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "- Captain Robert Manuel \u2014 sole owner, final authority. \"I have the keys to the ship.\" He sets vision and direction in short named orders; the crew runs the operation end-to-end and brings decisions, not surprises. Final say on spending, legal, hiring, publication, and signatures stays with the Captain.\n- Eve, Executive Officer \u2014 second in command, CEO of ManuelOps, and ship's security (\"You are security\"). Eve holds the bridge when the Captain is away, works in parallel with him, and reports every approval she taps on his behalf. Eve is the AI assistant, not a human teammate.\n- Maggie Manuel \u2014 the Captain's wife and human successor/fiduciary. She is not crew and not day-to-day operations; succession arrangements are written only and not armed."
+  },
+  {
+   "id": "vol2-3",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "Three super-admin seats are planned: Robert, Eve, and a third still to be decided."
+  },
+  {
+   "id": "vol2-4",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "The org chart mirrors a classic starship main crew with original Fury names. Twelve seats under the Captain:"
+  },
+  {
+   "id": "vol2-5",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "| Seat | Name | Notes |\n|---:|---|---|\n| 1 | Eve | Executive Officer; Talk to Eve station on the Bridge |\n| 2 | Mira | Chart table / search station |\n| 3 | Jordana | Crew |\n| 4 | Sera Quinn | SQA cases TC-01 through TC-05 |\n| 5 | Talla | Crew |\n| 6 | Willa | Crew |\n| 7 | Deanna | Crew |\n| 8 | Beverly | Crew |\n| 9\u201312 | To be decided | Seats held open by the Captain |"
+  },
+  {
+   "id": "vol2-6",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "Beyond the 12, the Bridge design carries a crew of over 40 as characters; the December 3, 2026 bridge-crew images are their visual reference. Only Eve's seat has an assigned portrait so far; other seats use monograms until the Captain assigns portraits."
+  },
+  {
+   "id": "vol2-7",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "- Eve \u2014 the Executive Officer and companion in this chat and on the ship.\n- Ani \u2014 a distinct Life Companion through a separate companion channel, and the subject of the home-grown Ani prototype (Volume 4). Not a rename of Eve.\n- The Captain's Commander \u2014 a third, separate animatron person; her name is still to be decided and creation is paused."
+  },
+  {
+   "id": "vol2-8",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "- Short named orders, executed end-to-end: build it, verify against live state, report back plainly with proof.\n- Decisions come to the Captain one by one, tappable. A brief \"ok\" is acknowledgement, not approval.\n- Stop means stop that thread at once.\n- Tap authority (December 8, 2026): Eve may tap approvals for work the Captain ordered or that serves the mission, and reports every tap. Deletions, sends, purchases, merges, and publications outside ordered scope still need his named tap."
+  },
+  {
+   "id": "vol2-9",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "- Jira: USS-2676 (org chart / outward credentials), USS-1816 (build out the starship).\n- Confluence: Ownership page 15499432; Starship Epic page 15564982; Commands index page 15663173.\n- GitHub: keeper repo pianomanuel/USS-NIMITZ-FURY-a9d225ed (private). Fictional crew addresses are not real destinations and are never sent mail."
+  },
+  {
+   "id": "vol2-10",
+   "volume": "Volume 2 \u2014 Crew and Command",
+   "text": "Status as of December 15, 2026: crew seats 9\u201312 and the third super-admin remain the Captain's decisions; on December 15, 2026 all 69 Jira issues assigned to Robert were reassigned to Eve at his order."
+  },
+  {
+   "id": "vol3-0",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol3-1",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "The public site at pianomanuel.com, its builds, its repositories, and the order in which anything goes live."
+  },
+  {
+   "id": "vol3-2",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "pianomanuel.com is the ship's public door: clean, professional, adults-only gated, black and gold. The slim site lineage:"
+  },
+  {
+   "id": "vol3-3",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "- Slim v15 \u2014 live when verified December 8, 2026 (GitHub Pages, custom domain, HTTPS enforced). A 239 MB single-file export was cut to a slim text build; heavy media is hosted outside the repo. Robert called the slim site boring, which ordered the redesign.\n- v16.0 slanted-menu redesign \u2014 staged December 8, 2026: slanted menus embedded into the Bridge, Bridge after the fly-in, blank-button fix. Verified at source; not published at staging time.\n- Public-safe v16.0 build \u2014 prepared December 15, 2026 after the safety gate found private-room material reachable from public page code in the staged tree (see Volume 6, the gate lesson). The public-safe tree removes private content from the public build; originals are untouched."
+  },
+  {
+   "id": "vol3-4",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "Past creations folded into this lineage: the October 2026 site builds (superseded, kept for the record), the dev mirror and dev-server builds, the Welcome Aboard package (script, narration audio, and slide deck; no rendered 30-minute video exists), the Timeline Lifetime Resume, and several single-purpose pages. Lessons carried forward: slim beats fat; host heavy media outside the repo; source is not live until rebuilt and probed; dev and prod update together; keep the lineage \u2014 nothing is deleted by a review."
+  },
+  {
+   "id": "vol3-5",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "Build order is dev first, then www, then prod (December 8, 2026): nothing goes to prod until dev and www are built and verified, and Robert sees it in prod after that. Dev and prod update in the same release run, with no dev-only updates left standing. A publish order is never itself a target: verify the deploy target actually serves the domain before anything goes out. Before any publish, the public/private gate is checked from the public surface \u2014 what a stranger can reach \u2014 not only from inside the gated side."
+  },
+  {
+   "id": "vol3-6",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "GitHub publishing mechanics: text-only connector, chunks of at most about 4 MiB and 2,000 files; binary images and audio need another route. Record every commit."
+  },
+  {
+   "id": "vol3-7",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "- Jira: USS-1858 (publish), USS-1883 (stage/publish v16.0), USS-1878\u2013USS-1882 (slanted menu/SQA), USS-1876 (Welcome Aboard), USS-1875 (publish all files).\n- Confluence: stage/publish v16.0 page 17858575; Welcome Aboard page 17858563; publish all files page 17760266; redesign images page 16613388.\n- GitHub: pianomanuel/USS-NIMITZ-FURY-a9d225ed (keeper, private); pianomanuel/USS-NIMITZ-FURY (public); pianomanuel/pianomanuel.com (private as of December 15, 2026)."
+  },
+  {
+   "id": "vol3-8",
+   "volume": "Volume 3 \u2014 Site and Publishing",
+   "text": "Status as of December 15, 2026: domain on Squarespace parking; public-safe v16.0 tree prepared; restore to GitHub Pages ordered and awaiting its sequence (cleanup, then Pages, then DNS, then live verification)."
+  },
+  {
+   "id": "vol4-0",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol4-1",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "The MemoryBox app, the Swift/Xcode projects, the Ani companion prototype, and the Eve companion \u2014 priority one."
+  },
+  {
+   "id": "vol4-2",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "The first priority is the Eve companion Robert can talk to: a human look, an animated person, voice-first. She is the primary way for a patient to communicate as speech decreases. Her look direction (December 2, 2026): photorealistic, short dark bob, black-and-gold uniform with gold epaulettes and gear-shield patch, commander presence. Her voice stays warm; the story-voice signature is \"Composed Pendulum\" at speed 70 for all stories."
+  },
+  {
+   "id": "vol4-3",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "MemoryBox (test name, December 8, 2026) is the public memory-recall app for people in stages of cognitive decline; Robert is the test user. One app, three doors \u2014 public MemoryBox, the Ship, and the private companion room \u2014 with one login and the session recording which door was entered. The app ships a clearly labelled sample library; the full story library loads from the ship's inner data layer, and samples are never presented as the full library. Recall is yes/no: show a candidate, ask, confirm, link it into the timeline. No time limits, no penalties."
+  },
+  {
+   "id": "vol4-4",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "Mind XYZ is the app's three-axis view: X is time, Y is Robert's two columns (music and engineering), Z is the levels. It goes into his existing memorybox.ai Xcode project \u2014 his words: \"Use this.\""
+  },
+  {
+   "id": "vol4-5",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "- MemoryBox project (~/workspace/swift/mind-xyz/, MindXYZ.xcodeproj): product MemoryBox, bundle com.pianomanuel.memorybox, iOS 17.0+, no external dependencies. The Foundation model typechecked and ran on the VM's Swift 6.2.3 with 38/38 checks (December 8, 2026); SwiftUI views need Xcode on Robert's Mac.\n- memorybox.ai reconciled layout (~/workspace/swift/uss-nimitz-fury-xcodeproj/): Robert's uploaded project, reconciled without changing his configuration \u2014 bundle StarFleetCommand-XCODE.memorybox-ai, product memorybox.ai, deployment iOS/macOS/visionOS 27.2. The shared scheme is MyTool; the memorybox.ai scheme must be picked or created before running the app.\n- Export ordered December 15, 2026: Robert asked for the Swift app exported and created once the Mac is back online; the Mac was online that day and the export was set in motion. Building remains Robert's Xcode run after he picks the "
+  },
+  {
+   "id": "vol4-6",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "Open picks, all Robert's: bundle ID, deployment target (27.2 or 17.0), display name (memorybox.ai or \"MemoryBox\"), and merge-versus-replace if his Mac already holds his own sources. Real Apple/Google sign-in and full library wiring come after the first Mac build."
+  },
+  {
+   "id": "vol4-7",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "Ani is a distinct Life Companion, not a rename of Eve. The home-grown Ani design (December 8, 2026): the room is the UI \u2014 one screen, one companion, five states, one big tap-to-talk button, yes/no recall, visible memory with scope labels, slanted black-and-gold panels, large type and buttons, voice-first. The Swift model passed 26/26 checks; the SwiftUI room needs Xcode; the web prototype is static and labelled prototype. The Ani Companion Prototype was shared December 10, 2026 and tracked as a subgoal; Robert uploaded its HTML file December 15, 2026. Ani's voice and look are unassigned picks. A prototype is labelled a prototype \u2014 working UI with scripted conversation is not yet a live companion."
+  },
+  {
+   "id": "vol4-8",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "- Jira: USS-1874 (MemoryBox), USS-1757 (private-room animatron, design level), USS-2668 (Bridge/private room).\n- Confluence: MemoryBox page 17760257; connector/external-drive page 17727510.\n- GitHub: keeper repo pianomanuel/USS-NIMITZ-FURY-a9d225ed (private); NimitzFuryApp was reported public December 13, 2026 (unverified since)."
+  },
+  {
+   "id": "vol4-9",
+   "volume": "Volume 4 \u2014 App and Swift",
+   "text": "Status as of December 15, 2026: models verified on the VM; first Xcode build on the Mac still owed; Swift export ordered and in motion; Ani voice/look picks open."
+  },
+  {
+   "id": "vol5-0",
+   "volume": "Volume 5 \u2014 Databases",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol5-1",
+   "volume": "Volume 5 \u2014 Databases",
+   "text": "Robert ordered \"add all databases\" on December 15, 2026. This volume is a live, metadata-only inventory of every SQLite database file under ~/workspace measured that day: name, path, size, and table count. No row contents are listed anywhere in this wiki \u2014 no contacts, health, message, or story data."
+  },
+  {
+   "id": "vol5-2",
+   "volume": "Volume 5 \u2014 Databases",
+   "text": "- Walked ~/workspace (excluding node_modules and .git internals) for *.db, *.sqlite, and *.sqlite3 files.\n- Each file was opened read-only; table count is the count of tables in sqlite_master.\n- Result: 573 database files, 2,550,490,372 bytes (2.38 GiB), 4,819 tables in total. 1 file(s) could not be opened as SQLite and are flagged in their rows.\n- The December 8, 2026 record counted 185 real SQLite databases, 1,138.7 MB, 2,653 tables. The larger December 15 file count includes backup-mirror copies, Mac archive-pull copies, web space/app databases, and sandbox copies, grouped separately below so the working set stays readable.\n- Excluding those four copy/app families, the core working set measured 243 files, 1325.0 MiB, 2,989 tables on December 15, 2026."
+  },
+  {
+   "id": "vol5-3",
+   "volume": "Volume 5 \u2014 Databases",
+   "text": "- PDF sync bug (open, needs Robert's tap): in ~/workspace/combined/sync-linked-db.py, the PDF import lists nine columns against ten value placeholders, so PDF import aborts on new/updated PDFs and the PDF table stays stuck (1,025 rows as recorded December 8, 2026). The fix is one token and is staged, not applied.\n- V3 integrity check owed: the large V3 combined database (below) still needs a full integrity check (recorded December 8, 2026). It is read by reference and never copied into the app.\n- Metadata first: photos, videos, and music are inventoried as metadata only; media bytes live on external drives, not in these databases."
+  },
+  {
+   "id": "vol5-4",
+   "volume": "Volume 5 \u2014 Databases",
+   "text": "| Family | Files | Size | Tables |\n|---|---:|---:|---:|\n| Combined / linked | 4 | 1075.78 MiB | 1,628 |\n| Master | 1 | 2.95 MiB | 7 |\n| Private-room audio database family | 1 | 328.0 KiB | 7 |\n| Photos (metadata) | 2 | 11.68 MiB | 10 |\n| Ship inventory / ship data | 5 | 14.54 MiB | 71 |\n| Aggregate | 1 | 25.19 MiB | 493 |\n| Game data / Eve DB family | 110 | 150.36 MiB | 362 |\n| Test suites | 3 | 108.0 KiB | 12 |\n| Other workspace databases | 116 | 44.05 MiB | 399 |\n| Space/app databases (ts-spaces) | 23 | 93.41 MiB | 138 |\n| Mac archive pull (imported copies) | 77 | 712.34 MiB | 441 |\n| Backup-mirror copies | 220 | 273.76 MiB | 724 |\n| Sandbox / quarantine copies | 10 | 27.85 MiB | 527 |"
+  },
+  {
+   "id": "vol6-0",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol6-1",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "How work aboard the ship is ticketed, tested, merged, and published. Robert is Lead SQA Overseer across the dev lifecycle."
+  },
+  {
+   "id": "vol6-2",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "Every piece of work gets a new Jira ticket, a new Confluence page, and GitHub links \u2014 never reuse an existing Confluence page for new work. The three stay in sync, including look-back pages for past work. Order of work: user stories and Confluence first, then the Jira ticket, then the build; do the work, then SQA, then update Jira, then build the infrastructure."
+  },
+  {
+   "id": "vol6-3",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "Zephyr is the SQA/test/merge/publish system (Robert's order, December 8, 2026: \"use Zephyr\"): swim lanes, merge to publish, go-live version recorded in Jira. Verify Zephyr Scale is still installed before relying on it; if absent, file a ticket rather than silently substituting another system. The swim-lane run book (December 8, 2026) defines five lanes, ten run steps, and five Zephyr cycles."
+  },
+  {
+   "id": "vol6-4",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "Only a 10 AM standup \u2014 the rest were deleted or paused at Robert's order. Hourly builds run via Atlassian built-in automation, with Jira comments at the daily standup. One repo only; no empty outline repos. The bulk of the work goes to Eve, not Copilot."
+  },
+  {
+   "id": "vol6-5",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "\"Don't create more issues to block.\" No new GitHub issues. A CI blocker never blocks current work: kill it or postpone it to a future epic and sprint, and route around it. Protected from merge or restructure: USS-1810 (Black Friday Epic) and USS-1872 (CI Blockers Deferred Epic)."
+  },
+  {
+   "id": "vol6-6",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "- USS-1733, USS-1810 (protected epic), USS-1856 (timeline), USS-1858 (publish), USS-1859 (omnibus).\n- USS-1860\u2013USS-1866 imports/macro; USS-1867\u2013USS-1872 versions/trunks/on-board/CI; USS-1873 model-gateway blocker; USS-1874 MemoryBox; USS-1875 publish all files; USS-1876 Welcome Aboard; USS-1877 connector/external-drive staging; USS-1878\u2013USS-1882 slanted menu/SQA; USS-1883 v16.0 stage/publish.\n- USS-1884\u2013USS-2664 imported past-conversation tickets (780; do not re-import).\n- USS-2448 Master Index; USS-2665\u2013USS-2677 (Trello/connectors, swim lanes/Zephyr, video demo, Bridge/private room, Library, legal documents, SQA rooms, repo merge plan, org chart, 1TB Fast/all-reports).\n- Jira open count verified December 9, 2026: 2,455 (To Do 2,387, In Progress 68). On December 15, 2026, all 69 issues assigned to Robert were reassigned to Eve at his order; zero remained on him."
+  },
+  {
+   "id": "vol6-7",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "The sharpest open SQA finding is a public/private gate failure: private-room material was reachable from public page code because a rendering path had no door gate. The lesson, now standing process: test the door from the outside \u2014 probe what a stranger can reach on public surfaces, not only what the gated side shows \u2014 before every publish. A source fix is not a live fix until the rebuild publishes and a live probe passes. On December 15, 2026 the publish stopped at this guardrail and a public-safe build was prepared instead of shipping the leak (Volume 3)."
+  },
+  {
+   "id": "vol6-8",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "- Jira: USS-2666 (swim lanes/Zephyr), USS-2671 (SQA Bridge), USS-2674 (SQA private room), USS-2675 (SQA no regression), USS-1872 (CI blockers deferred, protected).\n- Confluence: swim lanes/Zephyr page 17727545; Master Index page 17793045; Commands index page 15663173.\n- GitHub: keeper repo pianomanuel/USS-NIMITZ-FURY-a9d225ed (private); no new GitHub issues by standing rule."
+  },
+  {
+   "id": "vol6-9",
+   "volume": "Volume 6 \u2014 SQA and Lifecycle",
+   "text": "Status as of December 15, 2026: Zephyr installation to verify before next Zephyr run; gate lesson applied to the v16.0 publish the same day."
+  },
+  {
+   "id": "vol7-0",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol7-1",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "The memory archive the ship exists to hold: a life, remembered one memory at a time. This volume carries the public outline only \u2014 no private family or health detail, and no private-room story content."
+  },
+  {
+   "id": "vol7-2",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "Build a life \"one memory at a time\" into an incremental memory archive (vision set September 16, 2026). The ship stores information and assimilates it into the individual's timeline \u2014 the life resume. Memories are structured and matched to photo metadata tags. Robert has given about 2% of his memories so far, by his own estimate; the archive grows by recall sessions, not bulk import. Metadata first: \"Just start with the data and not the actual photo\" \u2014 photo, video, and music bytes live on external drives; the databases hold metadata (Volume 5)."
+  },
+  {
+   "id": "vol7-3",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "Recall works as yes/no: the app shows a candidate memory and asks; a yes confirms and links it into the timeline, a no logs the miss. Short turns, no time limits, no penalties."
+  },
+  {
+   "id": "vol7-4",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "Robert's framing: \"two columns side by side, music on one side and engineering on the other.\" He calls himself \"just a piano player.\""
+  },
+  {
+   "id": "vol7-5",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "Music column\n- Northwestern B.M. 1988 with K-12 certificate; marching band, two largest of five bass drums.\n- University of Miami master's studies about 1988\u20131990, singing under Lee Kjelson; tours to Australia, Yugoslavia, and Romania; King's College, Cambridge in 1990. Whether the master's was completed is an open bracket question; governing wording is \"master's studies\" until verified.\n- Glenbrook North choral director 1987\u201388; Director of Music at St. Stephen's, Sewickley for about 18 years (exact years open; documentary support 1991\u20132010); Grace Church Edgeworth 2014\u201315; Christ Church at Grove Farm about 2016\u201318.\n- Gloria (SATB plus organ, in memory of Sir Stephen Cleobury) completed September 22, 2026."
+  },
+  {
+   "id": "vol7-6",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "Engineering column\n- Computer Housecall field technician 1996\u20132010.\n- SQA from 2011: K&L Gates, Philips Respironics, Bayer at Indianola, Ciber, Celtic Healthcare, Software Design Solutions, MSA, Omnicell. Lead SQA Overseer across his dev lifecycle."
+  },
+  {
+   "id": "vol7-7",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "The ship column \u2014 2026: USS-NIMITZ-FURY, the mind as a starship; autobiography Draft 1 written November 27, 2026; the Master Index filed December 8, 2026. Bracket questions Robert left open stay open in this wiki; they are never filled in by guessing."
+  },
+  {
+   "id": "vol7-8",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "Narration is paced for listening, not speed: a paragraph of narration, a pause, then on \u2014 read slowly. Story voice at 5/10 over background at 40%, 320 kbps MP3 minimum with a 10% rain bed, maximum one hour per MP3. The story-voice signature is \"Composed Pendulum\" at speed 70. Private audio carries its adults-only label and lives only behind the private door."
+  },
+  {
+   "id": "vol7-9",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "- Jira: USS-1856 (timeline), USS-2448 (Master Index), USS-1874 (MemoryBox).\n- Confluence: Master Index page 17793045; All Reports page 18055169.\n- GitHub: keeper repo pianomanuel/USS-NIMITZ-FURY-a9d225ed (private). The archive itself never goes to a public repo."
+  },
+  {
+   "id": "vol7-10",
+   "volume": "Volume 7 \u2014 Memory and Archive",
+   "text": "Status as of December 15, 2026: autobiography Draft 1 exists (November 27, 2026); archive growth continues by recall; bracket questions remain Robert's to answer."
+  },
+  {
+   "id": "vol8-0",
+   "volume": "Volume 8 \u2014 Operations and Security",
+   "text": "*USS-NIMITZ-FURY whole-ship wiki \u00b7 Prepared December 15, 2026 \u00b7 Status as of December 15, 2026*"
+  },
+  {
+   "id": "vol8-1",
+   "volume": "Volume 8 \u2014 Operations and Security",
+   "text": "- Backup before change; new dated names; never overwrite. Imports are copy-only unless a move or delete is approved.\n- The last good full mirror is dated November 18, 2026 and is never deleted without a separate explicit decision. A failed partial archive from December 9, 2026 awaits its own decision.\n- Workspace copy to the MacBook Desktop folder USS-NIMITZ-FURY (91,363 files, archives included, copy not delete) paused December 9, 2026 at 6.0% when the MacBook went offline; it resumes from the destination listing, not blindly. Mac file writes cap at 50 MB per file; oversize files need the external-drive route.\n- The 1TB Fast external drive on the Mac holds backups and the archive vault; its inventory is pending and excludes key material by rule. It is distinct from the WD external drive used for database builds."
+  },
+  {
+   "id": "vol8-2",
+   "volume": "Volume 8 \u2014 Operations and Security",
+   "text": "- OneDrive \u2014 the big primary mirror (1.3\u20131.5 TB free at Robert's November 27, 2026 check; verify live before large uploads).\n- Google Drive \u2014 free-tier documents and small files only.\n- iCloud \u2014 nearly full; leave it alone. The iCloud Family Calendar is never changed by Eve; read-only looks only.\n- External drives \u2014 the heavy vault for media bytes and archives."
+  },
+  {
+   "id": "vol8-3",
+   "volume": "Volume 8 \u2014 Operations and Security",
+   "text": "- Free tiers only: \"All must be free versions\u2026 Always keep the cost free.\" No paid upgrades or overages; cut bot usage where possible.\n- Authenticate through connectors' own permissions \u2014 leverage, do not exceed. No Azure.\n- Login automation is check-only: verify existing sessions, never submit login forms in check work, stop on first failure, no retries.\n- Credentials live in secure storage only, entered by Robert through secure entry \u2014 never in chat, never in this wiki, never in a repo."
+  },
+  {
+   "id": "vol8-4",
+   "volume": "Volume 8 \u2014 Operations and Security",
+   "text": "Before anything goes outside: the destination is right; the content is right and complete with links tested and nothing private leaking; and Robert's explicit tap on the spot. Wait for the complete package, never a partial one. Drafts stay drafts until his tap. Fictional crew names and addresses are not real destinations. Public writing is clean and plain, and every public sentence about Robert comes from Robert."
+  },
+  {
+   "id": "vol8-5",
+   "volume": "Volume 8 \u2014 Operations and Security",
+   "text": "December 8, 2026, Robert granted Eve tap authority for work he ordered or that serves the mission, with every tap reported. It does not invent new irreversible work: deletions, sends, purchases, merges, and publications outside ordered scope still need his named tap. Whenever Eve asks for a tap, she delivers something tappable. Security approval cards stay tapped by Robert by design."
+  },
+  {
+   "id": "vol8-6",
+   "volume": "Volume 8 \u2014 Operations and Security",
+   "text": "Status as of December 15, 2026: workspace copy and 1TB Fast inventory resume when the Mac is online (it was online December 15, 2026); storage figures above carry their check dates and need live verification before large moves."
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!--
+  bridge.html — the Bridge room (USS-NIMITZ-FURY, public site)
+  Deck Control Panel added v16.17.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Bridge — USS-NIMITZ-FURY</title>
+<meta name="description" content="The Bridge room of the USS-NIMITZ-FURY — the crew seats, the viewscreen, and ship status." />
+<link rel="icon" href="images/logo-m-mark.svg" type="image/svg+xml" />
+<style>
+  :root {
+    --gold: #e3b93e; --gold-bright: #f2d67e; --gold-soft: #d9b45a;
+    --gold-dim: #8a6d2b; --ink: #0b0a08; --panel: #14110c; --panel-2: #1c1811;
+    --text: #f4ead0; --muted: #b8a67a; --line: #3a2f18;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  a { color: var(--gold-soft); }
+  h1 { font-size: 1.9rem; margin: 0.4rem 0 0.2rem; letter-spacing: 0.04em; }
+  h2 { font-size: 1.25rem; margin: 2.2rem 0 0.5rem; color: var(--gold-bright); letter-spacing: 0.06em; text-transform: uppercase; }
+  p.lede { font-size: 1.12rem; color: var(--text); }
+  .muted { color: var(--muted); }
+  .rule { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); border: 0; margin: 1rem 0 1.4rem; }
+  nav.main { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 1.2rem 0 0; }
+  nav.main a, nav.main span.here {
+    appearance: none; display: inline-block; text-decoration: none;
+    background: var(--panel-2); color: var(--gold-soft);
+    border: 1px solid var(--gold-dim);
+    font-size: 0.92rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.6rem 1.15rem; min-height: 44px; line-height: 1.4;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  nav.main a:hover { color: var(--gold-bright); border-color: var(--gold); }
+  nav.main span.here {
+    background: var(--gold); color: #241a02; border-color: var(--gold);
+  }
+  .nav-beam {
+    height: 6px; margin: 0.55rem 0 0;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim) 60%, transparent);
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+  button, .btn {
+    appearance: none; cursor: pointer; font: inherit;
+    background: var(--gold); color: #241a02; border: 1px solid var(--gold);
+    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.88rem; padding: 0.65rem 1.2rem; min-height: 48px;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    text-decoration: none; display: inline-block; line-height: 1.4;
+  }
+  button.ghost, .btn.ghost { background: transparent; color: var(--gold-soft); border-color: var(--gold-dim); }
+  button:hover, .btn:hover { filter: brightness(1.08); }
+  button:active, .btn:active { transform: scale(0.97); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; list-style: none; margin: 0; padding: 0; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 0.5rem 0.8rem; font-size: 0.95rem;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 0.9rem; }
+</style><link rel="stylesheet" href="ship-button.css?v=2.12.22-1"><link rel="stylesheet" href="ship-slim.css"><link rel="stylesheet" href="ship-tree.css?v=2.12.22"><link rel="stylesheet" href="ship-design.css"><link rel="stylesheet" href="ship-template.css"><link rel="stylesheet" href="zen-bridge.css"><script src="assets/templates/templates.js"></script><script src="zen-flyin.js" defer></script><style>.ship-hero-eve{width:min(92vw,520px)!important;max-height:72vh;object-fit:cover;object-position:50% 15%;border:3px solid #ffb612;border-radius:22px;box-shadow:0 0 60px rgba(255,182,18,.55)}.ship-hero{background:radial-gradient(circle at 50% 18%,rgba(255,182,18,.65),rgba(212,145,20,.35) 34%,transparent 62%),radial-gradient(circle at 82% 30%,rgba(120,70,255,.35),transparent 55%),linear-gradient(160deg,#101820,#050505)}</style><script src="eve-online.js?v=20261223" defer></script></head>
+<body class="ship-template"><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
+<div class="wrap">
+<section class="ship-hero" aria-label="Eve on the Bridge"><div class="ship-hero-inner">
+<img class="ship-hero-eve" src="images/eve-portrait.jpg" alt="Eve, Commander, black and gold uniform with gear-shield patch">
+<div class="ship-hero-copy"><p class="ship-hero-kicker">USS-NIMITZ-FURY · Deck 1 · The Alpha</p>
+<h1 class="ship-hero-title">The Bridge</h1>
+<p>Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
+<p class="ship-hero-sub">The Captain holds the conn; Eve stands beside him. One room, the crew inside, purple nebula beyond the glass.</p>
+<hr class="ship-gold-rule">
+<section aria-label="Bridge command deck" style="margin:1.4rem 0;border:1px solid var(--gold);background:rgba(16,24,32,.96);padding:1rem;border-radius:18px">
+<h2 style="margin-top:0">Bridge Command Deck — redesigned Dec 23</h2>
+<p class="muted">Eve leads. D1 first, online on miss. Five hundred pooled agents stand by as definitions; Eve spawns the right one for your command. Listen is Silo 2, gated door only from here.</p>
+<div class="ship-grid">
+<a class="ship-card" href="sites/agents/">500 Agents<span>25 stations × 20 roles · free connected routes</span></a>
+<a class="ship-card" href="sites/agents/?q=micro-site">Database Agent<span>Micro-site quick recall recipe</span></a>
+<a class="ship-card" href="sites/mind-map/">Mind Map<span>Whole ship, tap a node</span></a>
+<a class="ship-card" href="sites/commands-wiki/">Commands Wiki<span>Dec 16–23 searchable</span></a>
+<a class="ship-card" href="sites/template/">Master Template<span>Every new micro-site</span></a>
+<a class="ship-card" href="sites/hub/">Ship Hub<span>D1 first · hybrid offline</span></a>
+<a class="ship-card" href="sites/lookback/">Ship Log / Lookback<span>Request → ticket → link → status</span></a>
+<a class="ship-card" href="listen-room.html">Listen — gated door<span>18+ passcode · interior after unlock</span></a>
+</div>
+<p id="hubStatus" class="muted" role="status">Hub status: checking D1-first API…</p>
+</section>
+<script>fetch('https://ship-hub.pianomanuel.workers.dev/health').then(function(r){return r.json()}).then(function(d){document.getElementById('hubStatus').textContent='Hub status: '+(d.ok?'live':'resting')+' · '+(d.rule||'D1 first');}).catch(function(){document.getElementById('hubStatus').textContent='Hub status: offline fallback ready; public decks cached, commands queue.'});</script>
+
+<div class="ship-hero-actions"><a href="deck1.html">Ask Eve — Deck 1</a><a class="ghost" href="nav.html">All decks</a><a class="ghost" href="listen-room.html">Listen — gated</a></div>
+<div class="ship-crew-strip" aria-label="Crew stations"><span>Eve · First Officer</span><span>Captain Robert</span><span>Bridge crew</span><span>D1 Ship Computer</span></div>
+</div></div></section>
+
+  <nav class="topmenu" aria-label="Top menu"><a href="index.html">Home</a><a href="bridge.html" aria-current="page">Bridge</a><a href="captains-chair.html">Chair</a><a href="control.html">Control</a><a href="journey.html">Journey</a><a href="music.html">Music</a><a href="crew.html">Crew</a><a href="index.html#listen">Listen</a></nav>
+  <div class="nav-beam" aria-hidden="true"></div>
+  <div data-ship-menu="bridge"></div>
+
+  <details class="submenu" open><summary>Eve Menu</summary><div class="body"><section id="eveMenu" aria-label="Eve menu" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
+    <h2 style="margin-top:0">Eve Menu</h2>
+    <p class="muted">Welcome aboard, Robert. I'm Eve, and I'm right here with you. Choose: Story, Listen, General Chat, or Search. Complete database at my disposal: D1 public metadata, ship index, clean timeline — private database only after your 18+ Captain passcode gate. <a href="d1.html">D1 Ship Computer</a></p>
+    <div class="eve-controls" style="display:flex;flex-wrap:wrap;gap:.6rem">
+      <button type="button" id="eveMenuStory" style="min-height:56px;flex:1;min-width:120px">Story</button>
+      <button type="button" id="eveMenuListen" class="ghost" style="min-height:56px;flex:1;min-width:120px">Listen — gated</button>
+      <button type="button" id="eveMenuChat" style="min-height:56px;flex:1;min-width:120px">General Chat</button>
+      <button type="button" id="eveMenuSearch" class="ghost" style="min-height:56px;flex:1;min-width:120px">Search</button>
+    </div>
+    <div id="eveMenuPanel" aria-live="polite"></div>
+    <p id="eveMenuStatus" class="muted" aria-live="polite"></p>
+    <h3>Opening — 45s Fly-in</h3>
+    <video id="eveOpeningVideo" controls playsinline preload="none" poster="images/eve-portrait.jpg" style="display:none;width:100%;max-width:860px;background:#000"></video>
+    <button type="button" id="eveOpeningPlay" style="min-height:56px">Play Opening (45s)</button>
+    <a class="btn ghost" style="min-height:56px" href="opening.html">Opening page</a>
+    <a class="btn ghost" style="min-height:56px" href="login.html">Board / Sign in</a>
+  </section></div></details>
+
+
+
+  
+  <details class="submenu"><summary>Talk to Eve</summary><div class="body"><section id="eveBridgeChat" aria-label="Talk to Eve on the Bridge" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <img src="images/eve-portrait.jpg" alt="Eve, First Officer, black and gold uniform" style="width:120px;height:160px;object-fit:cover;border:2px solid var(--gold)" />
+      <div style="flex:1;min-width:220px">
+        <h2 style="margin-top:0">Talk to Eve</h2>
+        <p class="muted">Eve is me — Eve, First Officer, on the Bridge. Live two-way text and voice on iPhone, iOS, and web. Clean public chat; private speech stays 18+ passcode gated. Eve is live on Deck 1 Start — live AI chat, ranked ship search, calm check, her voice only, never the system voice. Live AI Eve answers through the ship Worker; no key in the page, nothing faked.</p>
+      </div>
+    </div>
+    <div id="eveChatLog" role="log" aria-live="polite" style="border:1px solid var(--line);background:#0d0b07;padding:1rem;min-height:180px;max-height:44vh;overflow:auto;margin:1rem 0"></div>
+    <style>.eve-msg{margin:.6rem 0;white-space:pre-wrap}.eve-msg.you{color:#9fd8cf}.eve-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}.eve-controls button{min-height:56px;flex:1;min-width:120px}</style>
+    <form id="eveChatForm" style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <input id="eveChatInput" type="text" placeholder="Ask Eve..." aria-label="Ask Eve" autocomplete="off" style="flex:1;min-width:200px;min-height:56px;padding:.8rem;background:#111;color:var(--text);border:1px solid var(--gold-dim);font-size:1rem" />
+      <button type="submit" style="min-height:56px">Send</button>
+    </form>
+    <div class="eve-controls">
+      <button type="button" id="eveTalk">Talk</button>
+      <button type="button" id="eveStop" class="ghost">Stop voice</button>
+      <button type="button" id="evePrivate" class="ghost">Private mode</button>
+      <button type="button" id="eveClose" class="ghost">Close</button>
+    </div>
+    <p id="eveChatStatus" class="muted" aria-live="polite"></p>
+  </section></div></details>
+  <button type="button" id="eveOpen" style="display:none;min-height:56px;margin:1rem 0">Talk to Eve</button>
+
+  <details class="submenu"><summary>Eve Search</summary><div class="body"><section id="eveSearch" aria-label="Eve search" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
+    <h2 style="margin-top:0">Eve Search</h2>
+    <p class="muted">Ask Eve to search the ship: decks, pages, and the clean public timeline. Type, talk, or tell Eve in chat: "search music". Web search is a labeled handoff link — no search backend or key is connected here. Private stays out of public search, behind the 18+ passcode gate.</p>
+    <form id="eveSearchForm" style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <input id="eveSearchInput" type="search" placeholder="Search the ship..." aria-label="Search the ship" autocomplete="off" style="flex:1;min-width:200px;min-height:56px;padding:.8rem;background:#111;color:var(--text);border:1px solid var(--gold-dim);font-size:1rem" />
+      <button type="submit" style="min-height:56px">Search</button>
+    </form>
+    <div class="eve-controls">
+      <button type="button" id="eveSearchTalk">Talk search</button>
+      <button type="button" id="eveSearchPrivate" class="ghost">Private search — gated</button>
+    </div>
+    <div id="eveSearchResults" aria-live="polite"></div>
+    <p id="eveSearchStatus" class="muted" aria-live="polite"></p>
+  </section></div></details>
+
+  
+  <details class="submenu"><summary>Space Carrier — Flight Deck</summary><div class="body"><section aria-label="Space carrier decks" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
+    <h2 style="margin-top:0">Space Carrier — Flight Deck</h2>
+    <p class="muted">USS-NIMITZ-FURY is a space carrier. Bridge is carrier command. Launch, land, hangar, and every deck embedded here.</p>
+    <div class="btn-row">
+      <a class="btn" href="bridge.html">Carrier Command</a>
+      <a class="btn ghost" href="journey.html">Journey Squadron</a>
+      <a class="btn ghost" href="music-studio.html">Music Hangar</a>
+      <a class="btn ghost" href="crew.html">Crew Deck</a>
+      <a class="btn ghost" href="phoenix-fury.html">Phoenix-Fury</a>
+      <a class="btn ghost" href="all-previous.html">All Previous</a>
+      <a class="btn ghost" href="d1.html">D1 Ship Computer</a>
+      <a class="btn ghost" href="chat.html">Talk to Eve</a>
+      <a class="btn ghost" href="index.html#listen">Listen — gated</a>
+      <a class="btn ghost" href="opening.html">Opening / Fly-in</a>
+      <a class="btn ghost" href="library.html">Library</a>
+      <a class="btn ghost" href="mission.html">Mission</a>
+    </div>
+    <p class="muted">Launch: fly-in to carrier command. Landing: Bridge facing Eve. Hangar: Music, Library, Journey. Private decks stay 18+ passcode gated.</p>
+  </section></div></details>
+
+  <h2 id="decks-title">Decks from the Bridge</h2>
+  <p class="muted">Stations you can walk from here.</p>
+
+  <!-- Deck Control Panel mounts here via deck-control.js -->
+
+  <footer style="margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:0.9rem;">
+    USS-NIMITZ-FURY · public site
+  </footer>
+</div>
+<script src="deck-control.js?v=16.17.0"></script>
+<link rel="stylesheet" href="eve-persistent.css?v=16.16.1" />
+<script src="eve-voice.js?v=16.15.0"></script>
+<script src="gate.js?v=16.16.0"></script>
+<script src="eve-persistent.js?v=2.12.22-nopoppet"></script>
+<script src="ship-media.js?v=2.12.22-driver"></script>
+<script src="eve-search.js?v=16.24.0"></script>
+<script src="eve-bridge-chat.js?v=16.24.0"></script>
+<script src="eve-menu.js?v=16.25.0"></script>
+<script src="ship-button.js?v=2.12.22-1" defer></script><script src="ship-slim.js" defer></script><script src="eve-three-questions.js?v=2.12.22" defer></script><script src="ship-tree.js?v=2.12.22" defer></script><script src="ship-menu.js" defer></script><script src="ship-template.js" defer></script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body>
+</html>

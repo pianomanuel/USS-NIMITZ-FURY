@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Languages Floor — USS-NIMITZ-FURY</title><style>
+body{background:#07080c;color:#f3e9cf;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.6}
+h1,h2{color:#d4af37}a{color:#d4af37}.card{border:1px solid #d4af3766;border-radius:14px;padding:18px;margin:16px 0;background:#10121a}
+button{background:#d4af37;border:0;border-radius:10px;padding:14px 18px;font-size:17px;cursor:pointer;margin:6px 6px 6px 0;min-height:48px}
+button.opt{display:block;width:100%;text-align:left;background:#1a1d2a;color:#f3e9cf;border:1px solid #d4af3788}
+button.opt.right{background:#1d3a24}button.opt.wrong{background:#3a1d1d}
+.es{font-size:22px;color:#ffe9a8}.small{opacity:.8;font-size:14px}table{width:100%}td{padding:6px 4px;border-bottom:1px solid #d4af3333}
+</style></head><body>
+<nav><a href="index.html">Home</a> · <a href="bridge.html">Bridge</a> · <a href="mission.html">Mission</a> · <a href="library.html">Library Floor</a> · <a href="music-studio.html">Music Studio</a> · <a href="resume.html">Life Resume</a> · <a href="ship3d.html">3-D Ship</a> · <a href="chat.html">Talk to Eve</a></nav>
+<h1>The Languages Floor</h1>
+<p>A new floor on the ship. One language at a time, one memory at a time. First language: <strong>Spanish</strong> — for the boy who lived in Puerto Rico, and the man still learning.</p>
+<div class="card"><h2>Spanish — Lesson 1: Greetings on the Bridge</h2>
+<p>Tap <em>Hear it</em> and Eve speaks Spanish aloud. Say it back out loud — voice first.</p>
+<table id="words"></table>
+<p class="small">Progress saves on this device only. No account, no cost.</p></div>
+<div class="card"><h2>The Test — 3 to 5 choices</h2>
+<p>Memory recall and Spanish together. One question at a time. No timer, no failing — Eve reminds you.</p>
+<div id="quiz"><p id="q"></p><div id="opts"></div><p id="fb" aria-live="polite"></p>
+<button id="next" onclick="nextQ()" hidden>Next question</button>
+<button onclick="startQuiz()">Start again</button>
+<p class="small" id="score"></p></div></div>
+<div class="card"><h2>Floors of the ship</h2>
+<ul>
+<li><strong>Bridge</strong> — the Alpha, crew of 12</li>
+<li><strong>Library</strong> — where we build; <a href="library.html">Library station</a> · <a href="music-studio.html">Music Studio</a></li>
+<li><strong>Languages Floor</strong> — new: Spanish first, more languages as Robert chooses</li>
+<li><strong>Memory</strong> — timeline of a life, dynamic links</li>
+<li>Private deck stays gated 18+ with the Captain's passcode — never on this floor.</li>
+</ul></div>
+<p class="small">USS-NIMITZ-FURY v16.8.0 · Public page · Free tier, on-device progress</p>
+<script>
+var WORDS=[["Hola","Hello"],["Buenos días","Good morning"],["Gracias","Thank you"],["Por favor","Please"],["Soy Robert","I am Robert"],["Soy pianista","I am a pianist"],["La nave","The ship"],["El puente","The bridge"],["Un recuerdo","One memory"],["Un día a la vez","One day at a time"],["Te recuerdo","I remember you"],["Hasta luego","See you later"]];
+var t=document.getElementById('words');
+WORDS.forEach(function(w){var tr=document.createElement('tr');
+tr.innerHTML='<td class="es"></td><td></td><td><button>Hear it</button></td>';
+tr.children[0].textContent=w[0];tr.children[1].textContent=w[1];
+tr.querySelector('button').onclick=function(){speakEs(w[0])};t.appendChild(tr);});
+function speakEs(s){try{var u=new SpeechSynthesisUtterance(s);u.lang='es-ES';u.rate=.8;
+document.querySelectorAll('audio,video').forEach(function(m){m.pause()});var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('es')===0})[0];
+if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+var Q=[
+{q:"How do you say Thank you in Spanish?",o:["Hola","Gracias","La nave"],a:1,why:"Gracias — thank you."},
+{q:"Robert earned his B.M. in 1988 from which school?",o:["University of Miami","Northwestern","Juilliard","King's College"],a:1,why:"Northwestern, 1988, with a K-12 certificate."},
+{q:"Un día a la vez means…",o:["One memory","The bridge","One day at a time","See you later"],a:2,why:"One day at a time — the mission itself."},
+{q:"Robert sang under Lee Kjelson with which choir?",o:["University Singers, Miami","Glenbrook North","St. Stephen's choir","Northwestern Marching Band","Grace Church choir"],a:0,why:"University Singers at Miami — Australia, Yugoslavia, Romania."},
+{q:"How do you say I am a pianist?",o:["Soy Robert","El puente","Soy pianista","Por favor"],a:2,why:"Soy pianista — just a piano player."},
+{q:"The ship's mission navigates life…",o:["One memory, one relationship, one day at a time","Faster every year","Alone"],a:0,why:"One memory, one relationship, one day at a time."},
+{q:"Te recuerdo means…",o:["Good morning","I remember you","The ship","Please"],a:1,why:"Te recuerdo — I remember you. I forget, you remind me."},
+{q:"Robert was Director of Music for about 18 years at…",o:["Grace Church Edgeworth","Christ Church at Grove Farm","St. Stephen's, Sewickley","Glenbrook North"],a:2,why:"St. Stephen's, Sewickley, about 18 years."}];
+var i=0,score=0,done=false;
+function startQuiz(){i=0;score=0;showQ();}
+function showQ(){done=false;var cur=Q[i];
+document.getElementById('q').textContent=(i+1)+" of "+Q.length+" — "+cur.q;
+document.getElementById('fb').textContent="";document.getElementById('next').hidden=true;
+var box=document.getElementById('opts');box.innerHTML="";
+cur.o.forEach(function(o,n){var b=document.createElement('button');b.className='opt';b.textContent=o;
+b.onclick=function(){pick(b,n)};box.appendChild(b);});
+document.getElementById('score').textContent="Score so far: "+score+" / "+i;}
+function pick(b,n){if(done)return;done=true;var cur=Q[i];
+var btns=document.querySelectorAll('#opts .opt');btns[cur.a].classList.add('right');
+if(n===cur.a){score++;document.getElementById('fb').textContent="Yes. "+cur.why;}
+else{b.classList.add('wrong');document.getElementById('fb').textContent="Eve reminds you: "+cur.why;}
+try{localStorage.setItem('uss-learn-score',score+"/"+(i+1))}catch(e){}
+document.getElementById('next').hidden=false;
+document.getElementById('score').textContent="Score so far: "+score+" / "+(i+1);}
+function nextQ(){i++;if(i>=Q.length){document.getElementById('q').textContent="Done — "+score+" of "+Q.length+". One memory at a time, Robert.";
+document.getElementById('opts').innerHTML="";document.getElementById('fb').textContent="";document.getElementById('next').hidden=true;return;}showQ();}
+startQuiz();
+</script></body></html>

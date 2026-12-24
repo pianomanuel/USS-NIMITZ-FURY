@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130" role="img" aria-label="USS-NIMITZ-FURY wordmark">
+  <title>USS-NIMITZ-FURY — wordmark</title>
+  <desc>USS-NIMITZ-FURY in gold capitals, MEMORYBOX below. Test-phrase name for the app, not final. Dec 8, 2026.</desc>
+  <rect width="640" height="130" fill="none"/>
+  <text x="320" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="42" font-weight="700" letter-spacing="8" fill="#e3b93e">USS-NIMITZ-FURY</text>
+  <text x="320" y="100" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" letter-spacing="13" fill="#f2d67e">MEMORYBOX</text>
+</svg>

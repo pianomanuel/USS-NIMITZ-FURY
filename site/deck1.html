@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deck 1 — Eve — USS-NIMITZ-FURY</title>
+<link rel="prefetch" href="bridge.html"><link rel="prefetch" href="quickstart.html"><link rel="prefetch" href="studio.html"><link rel="prefetch" href="nav.html">
+<link rel="stylesheet" href="ship-design.css"><link rel="stylesheet" href="ship-template.css">
+<style>
+*{box-sizing:border-box}body{background:#03060b;color:#fff;font-family:system-ui;margin:0}
+main{max-width:980px;margin:auto;padding:12px 14px 48px}
+h1,h2{color:#ffb612}a,button{color:#ffb612;display:block;width:100%;padding:16px;border:1px solid #ffb612;border-radius:14px;margin:8px 0;text-decoration:none;min-height:56px;background:rgba(16,24,32,.92);font-size:17px;text-align:left;cursor:pointer}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#stage{position:relative;border:1px solid #ffb612;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 60px rgba(255,182,18,.25)}
+canvas{display:block;width:100%;height:68vh;min-height:420px}
+#hud{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(5,8,13,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,182,18,.7);border-radius:14px;padding:12px}
+#phase{font-size:19px;font-weight:650}#caption{color:#ffe9b0;min-height:24px;margin-top:4px}
+#bar{height:10px;background:#333;border-radius:6px;overflow:hidden;margin-top:8px}#fill{height:100%;width:0;background:linear-gradient(90deg,#b8860b,#ffb612,#ffe9b0);transition:width .2s linear}
+#skip{position:absolute;top:10px;right:10px;width:auto;padding:14px 18px;background:rgba(5,8,13,.85);z-index:3}
+#inside{display:block;position:relative;border:1px solid #ffb612;border-radius:20px;overflow:hidden;margin-top:14px;background:#05080d}
+#inside.on{display:block;animation:arrive 1.2s ease both}
+@keyframes arrive{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+#inside .bg{position:absolute;inset:0;background:url(images/bridge-viewport.jpg) center/cover;opacity:.38;filter:saturate(1.1)}
+#inside .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 28%,transparent 0,rgba(3,6,11,.55) 55%,rgba(3,6,11,.94) 100%)}
+#inside .content{position:relative;padding:22px 16px}
+.evewrap{text-align:center}
+.eveportrait{width:min(300px,72vw);aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:24px;border:2px solid #ffb612;box-shadow:0 0 70px rgba(255,182,18,.45);animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+.glass{background:rgba(10,16,24,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,182,18,.65);border-radius:18px;padding:16px;margin-top:14px}
+#liveLog{max-height:36vh;overflow:auto}
+input{width:100%;padding:16px;border-radius:12px;border:1px solid #ffb612;background:#101820;color:#fff;font-size:17px;min-height:56px}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.person{text-align:center}.face{width:64px;height:64px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd98a,#b8860b);display:grid;place-items:center;font-size:26px;color:#101820;font-weight:700}
+body.eveonly #decks,body.eveonly #crewsec{display:none}
+@media(prefers-reduced-motion:reduce){.eveportrait,#inside.on{animation:none}}
+body.opening #inside,body.opening #crewsec,body.opening #decks{display:none}
+#replayStage{position:absolute;top:10px;left:10px;width:auto;padding:14px 18px;background:rgba(5,8,13,.85);z-index:3}
+</style><link rel="stylesheet" href="zen-bridge.css"><script src="assets/templates/templates.js"></script><script src="eve-voice.js"></script><script src="zen-flyin.js" defer></script><script src="ship-media.js"></script><script src="ship-menu.js" defer></script><script src="eve-online.js?v=20261223" defer></script></head><body>
+<main>
+<h1>Deck 1 — the Bridge</h1>
+<p>Welcome aboard, Robert. The 68-second zen opening plays by itself every time you open Deck 1 (was 10 seconds, plus 58). Soft minimalistic orchestra only — tap Begin with soft music. Skip any time, replay any time.</p>
+<div id="stage" aria-label="Opening fly-in">
+<canvas id="c" aria-label="Fly-in from outer space, around the ship, through the doors to Eve on the Bridge"></canvas>
+<button id="replayStage" type="button">Replay opening</button><button id="skip" type="button">Skip opening</button>
+<div id="hud"><div id="phase">Outer space</div><div id="caption">Approaching USS-NIMITZ-FURY…</div><div id="bar"><div id="fill"></div></div></div>
+</div>
+<div class="row"><button id="fly" type="button">Replay opening</button><button id="toggle" type="button" aria-pressed="false">Eve only</button></div>
+
+<section id="inside" aria-label="Inside the Bridge with Eve">
+<div class="bg"></div><div class="veil"></div><div class="content">
+<div class="evewrap">
+<img class="eveportrait" src="images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h2>Eve</h2>
+<p>“Welcome aboard, Robert. I'm Eve, and I'm right here with you.”</p>
+<div class="row"><button id="eve" type="button">Eve welcomes you</button><button id="stop" type="button">Stop voice</button></div>
+</div>
+<div data-ship-menu="bridge"></div>
+<section id="start" class="glass" aria-label="Start — Eve live">
+<h2>Talk with Eve — live AI</h2>
+<p>Talk or type. Eve searches the ship, opens decks, checks calm — one voice at a time. Live AI now: Eve answers, searches every deck, and speaks in her own voice — never the system voice. Private stays behind the 18+ Captain passcode gate.</p>
+<div id="liveLog" aria-live="polite"></div>
+<form id="liveForm"><label for="liveInput">Ask Eve</label><input id="liveInput" autocomplete="off" placeholder="mission, music, memory, search studio…">
+<div class="row"><button type="submit">Ask Eve</button><button type="button" id="liveTalk">Talk</button><button type="button" id="liveStop">Stop</button></div></form>
+<p id="liveStatus" role="status">Live AI · Eve voice · private gated</p><div class="row"><button type="button" data-ask="What is the mission?">Mission</button><button type="button" data-ask="Find the choir studio">Choir studio</button></div><div class="row"><button type="button" data-ask="Help me remember">Help me remember</button><button type="button" data-ask="I feel anxious">I feel anxious</button></div>
+<p>Calm check, Robert — tap one:</p>
+<div class="row"><button data-calm="2" type="button">2</button><button data-calm="5" type="button">5</button><button data-calm="8" type="button">8</button><button data-calm="10" type="button">10</button></div>
+</section>
+</div></section>
+
+<section id="crewsec"><h2>Crew — turning to greet you</h2>
+<p>Original crew, no cast, no likeness. Tap a character; Eve speaks, one voice only.</p>
+<div class="crew" id="crew"></div></section>
+
+<section id="decks"><h2>Decks</h2>
+<a href="bridge.html">Bridge — Talk to Eve</a><a href="nav.html">All decks — Ship Navigation</a><a href="quickstart.html">Quick Start</a><a href="studio.html">Studio Room</a><a href="choir-studio.html">Choir + Studio</a><a href="education.html">Education Floor</a><a href="documentary.html">Documentary</a><a href="christmas.html">Merry Christmas — Bridge greeting and recording</a><a href="groups.html">Email and personalized groups</a><a href="locations.html">Locations — smart links</a><a href="crew-operations.html">Crew book and video</a><a href="listen-room.html">Listen — gated</a>
+<p>© 2026 Joseph Robert Manuel IV · Original ship. The mind is a starship.</p></section>
+</main>
+<script>
+const crew=[["Eve","Commander"],["Aria Vale","Helm"],["Mira Solace","Memory"],["Jordana Reyes","Music"],["Sera Quinn","Library"],["Talla Brooks","Engineering"],["Willa Hart","Medical"],["Deanna Cross","Counsel"],["Beverly Lane","Records"],["Calla Reed","Studio"],["Jonah Pike","Operations"],["Robert","Captain"]];
+const box=document.getElementById('crew');
+crew.forEach(([n,r])=>{const b=document.createElement('button');b.className='person';b.innerHTML='<div class="face">'+n[0]+'</div><b>'+n+'</b><br>'+r;b.onclick=()=>{window.ShipMedia?ShipMedia.speak(n+', '+r+', reporting, Robert.'):window.EveVoice&&EveVoice.speak(n+', '+r+', reporting, Robert.')};box.appendChild(b)});
+
+const cv=document.getElementById('c'),x=cv.getContext('2d'),phase=document.getElementById('phase'),caption=document.getElementById('caption'),fill=document.getElementById('fill'),inside=document.getElementById('inside');
+const DURATION=matchMedia('(prefers-reduced-motion: reduce)').matches?5000:10000, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stars=Array.from({length:340},()=>({a:Math.random()*6.283,d:Math.random(),s:.3+Math.random()}));
+let raf=null,prog=0,done=false;
+function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;draw(prog)}
+addEventListener('resize',resize);
+function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
+function ship(cx,cy,u,glow){
+  x.save();x.shadowColor='rgba(255,182,18,.9)';x.shadowBlur=glow;
+  const g=x.createLinearGradient(cx-u*2,cy,cx+u*2,cy);g.addColorStop(0,'#2a3542');g.addColorStop(.5,'#8fa3b8');g.addColorStop(1,'#2a3542');
+  x.fillStyle=g;x.strokeStyle='#ffb612';x.lineWidth=Math.max(2,u*.03);
+  x.beginPath();x.ellipse(cx,cy,u*1.9,u*.52,0,0,6.283);x.fill();x.stroke();
+  x.beginPath();x.ellipse(cx,cy-u*.42,u*.62,u*.34,0,0,6.283);x.fill();x.stroke();
+  x.beginPath();x.moveTo(cx-u*.35,cy+u*.25);x.lineTo(cx-u*1.7,cy+u*1.25);x.lineTo(cx-u*1.15,cy+u*1.3);x.lineTo(cx-u*.1,cy+u*.45);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(cx+u*.35,cy+u*.25);x.lineTo(cx+u*1.7,cy+u*1.25);x.lineTo(cx+u*1.15,cy+u*1.3);x.lineTo(cx+u*.1,cy+u*.45);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#ffe9b0';for(let i=-6;i<=6;i++){x.beginPath();x.arc(cx+i*u*.24,cy+Math.sin(i)*u*.05,Math.max(2,u*.035),0,6.283);x.fill()}
+  x.restore();
+}
+function draw(p){
+  const W=cv.width,H=cv.height,e=ease(p);
+  const bg=x.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.75);
+  bg.addColorStop(0,'#0a1420');bg.addColorStop(.55,'#04070d');bg.addColorStop(1,'#000');
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  stars.forEach(s=>{const d=(s.d+e*1.15)%1,r=d*Math.max(W,H)*.72,px=W/2+Math.cos(s.a)*r,py=H/2+Math.sin(s.a)*r*.62;
+    x.strokeStyle='rgba(255,255,255,'+(.2+d*.8)+')';x.lineWidth=1+d*2.4;
+    x.beginPath();x.moveTo(px,py);x.lineTo(px-Math.cos(s.a)*(4+d*26*e),py-Math.sin(s.a)*(4+d*16*e));x.stroke()});
+  const hover=p>.42&&p<.74,sway=hover?Math.sin(p*26)*W*.055:0;
+  const scale=.14+e*1.5,cx=W/2+sway,cy=H*.46+Math.sin(p*14)*H*.012,u=Math.min(W,H)*.17*scale;
+  if(p<.9)ship(cx,cy,u,18+e*38);
+  x.fillStyle='#ffb612';x.textAlign='center';x.font='700 '+Math.max(16,Math.min(W,H)*.045)+'px system-ui';
+  if(p<.86)x.fillText('USS-NIMITZ-FURY',W/2,H*.84);
+  if(p>=.74){ // doors open into the Bridge
+    const open=Math.min((p-.74)/.26,1),gap=open*W*.52;
+    x.fillStyle='rgba(8,13,20,.96)';x.fillRect(0,0,W/2-gap,H);x.fillRect(W/2+gap,0,W/2-gap,H);
+    x.strokeStyle='#ffb612';x.lineWidth=3;x.strokeRect(W/2-gap,H*.06,gap*2,H*.88);
+    const glow=x.createRadialGradient(W/2,H*.42,10,W/2,H*.42,W*.4);
+    glow.addColorStop(0,'rgba(255,217,138,'+(.25+open*.55)+')');glow.addColorStop(1,'rgba(255,182,18,0)');
+    x.fillStyle=glow;x.fillRect(0,0,W,H);
+    x.fillStyle='#fff';x.font='700 '+Math.max(20,Math.min(W,H)*.06)+'px system-ui';
+    x.fillText(open<1?'Deck 1':'Welcome aboard, Robert',W/2,H*.5);
+  }
+  fill.style.width=(p*100)+'%';
+  const label=p<.42?['Outer space','Approaching USS-NIMITZ-FURY…']:p<.74?['Hovering around the ship','She is a lady, Robert. Coming around to Deck 1…']:p<1?['Doors opening','Landing on the Bridge — Eve is waiting…']:['Bridge — Deck 1','Welcome aboard, Robert. Eve is right here with you.'];
+  phase.textContent=label[0];caption.textContent=label[1];
+}
+function arrive(focus){
+  if(done)return;done=true;prog=1;draw(1);inside.classList.add('on');
+  document.body.classList.remove('opening');
+  if(timer){clearInterval(timer);timer=null}cancelAnimationFrame(raf);raf=null;
+  inside.scrollIntoView({behavior:'auto'});
+  if(focus)setTimeout(()=>document.getElementById('liveInput').focus({preventScroll:true}),350);
+}
+let startAt=0,timer=null,forceMotion=false;
+function tick(){
+  if(done)return;
+  const now=performance.now();
+  prog=Math.min((now-startAt)/DURATION,1);draw(prog);
+  if(prog>=1)arrive(false);
+}
+function play(force){
+  forceMotion=!!force;
+  cancelAnimationFrame(raf);if(timer)clearInterval(timer);
+  done=false;inside.classList.remove('on');prog=0;
+  document.body.classList.add('opening');
+  document.getElementById('stage').scrollIntoView({behavior:'auto'});
+  draw(0);
+  /* Reduced motion: gentle captioned opening, still visible, then inside.
+     Replay (force) always plays the full opening — Robert asked. */
+  startAt=performance.now();
+  const loop=()=>{tick();if(!done)raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+  timer=setInterval(tick,100); /* iOS rAF can stall; interval keeps opening moving */
+}
+document.getElementById('fly').onclick=()=>play(true);
+document.getElementById('replayStage').onclick=()=>play(true);
+document.getElementById('skip').onclick=()=>arrive(true);
+document.getElementById('eve').onclick=()=>window.ShipMedia?ShipMedia.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.'):window.EveVoice&&EveVoice.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.');
+document.getElementById('stop').onclick=()=>window.ShipMedia?ShipMedia.stopAll():window.EveVoice&&EveVoice.stop&&EveVoice.stop();
+const tg=document.getElementById('toggle');
+tg.onclick=()=>{const on=document.body.classList.toggle('eveonly');tg.textContent=on?'Show menu':'Eve only';tg.setAttribute('aria-pressed',on)};
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=performance.now()}else if(hiddenAt&&!done){startAt+=performance.now()-hiddenAt;hiddenAt=0;tick()}});
+resize();play();
+addEventListener('pageshow',e=>{if(e.persisted)play()}); /* iPhone back-cache restore replays opening */
+</script><script src="eve-live.js?v=2026-12-23"></script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

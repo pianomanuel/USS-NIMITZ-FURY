@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!--
+  journey.html — The Journey Deck (USS-NIMITZ-FURY, public site)
+
+  WHY THIS PAGE EXISTS
+  --------------------
+  Robert asked on Dec 18, 2026: take the CSS and HTML ideas already
+  aboard and try a new room that is also a deck, reached from the
+  Bridge, for personal-journey use cases. Create and heavily comment.
+
+  A ROOM THAT IS ALSO A DECK
+  --------------------------
+  On this ship a room is a place you stand (the Bridge is the Alpha,
+  one room). A deck is a floor you walk (Deck 1 is the Bridge; the
+  Languages Floor is a later deck). This page is both: you enter a
+  room, and the room is the whole deck — one screen, one journey,
+  one memory at a time. That is the Ani idea ("the room is the UI")
+  reused for a public journey, not a private companion.
+
+  HOW YOU GET HERE
+  ----------------
+  From the Bridge room (bridge.html): the main menu has a Journey
+  tile, and the Journey station sits with the other deck stations
+  under "Decks from the Bridge." From Home's Bridge menu after the
+  fly-in, a Journey tile leaves the one-page ship and opens this
+  deck. Every other public page can still reach the Bridge first.
+
+  PUBLIC RULES
+  ------------
+  Rated E for everyone. No private material, no private story titles,
+  no private photos, no family details. Listen stays gated.
+  The mission, verbatim, never alter:
+  "Eve you and I will make the world a better place one like at a time."
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Journey Deck — USS-NIMITZ-FURY</title>
+<meta name="description" content="The Journey Deck of the USS-NIMITZ-FURY — a public room that is also a deck, for one memory, one relationship, and one day at a time." />
+<meta property="og:title" content="The Journey Deck — USS-NIMITZ-FURY" />
+<meta property="og:description" content="A public room that is also a deck: one memory, one relationship, and one day at a time." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pianomanuel.com/journey.html" />
+<link rel="icon" href="images/logo-m-mark.svg" type="image/svg+xml" />
+<!-- Earlier CSS idea, never linked from a public page until now:
+     ship-design-system.css holds the tokens, the 14px slant, the
+     gold beam, the who-chooser chips, and the blank-button lesson. -->
+<link rel="stylesheet" href="ship-design-system.css" />
+<!-- Page styles: Bridge look, heavily commented, same black and gold. -->
+<link rel="stylesheet" href="journey.css" />
+<link rel="stylesheet" href="eve-persistent.css?v=16.15.0" />
+</head>
+<body>
+<!-- Starfield canvas: same quiet field as the Bridge. Decorative. -->
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <!-- Slanted menu, same 14px angle as the Bridge. Journey is the
+       room you are standing in, so it is a span, not a link. -->
+  <nav class="main" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="bridge.html">Bridge</a>
+    <span class="here" aria-current="page">Journey</span>
+    <a href="mission.html">Mission</a>
+    <a href="chat.html">Talk to Eve</a>
+    <a href="index.html#listen">Listen</a>
+  </nav>
+  <!-- Gold beam: carries the menu's angle down into the room. -->
+  <div class="nav-beam" aria-hidden="true"></div>
+
+  <p class="kicker">A room that is also a deck</p>
+  <h1>The Journey Deck</h1>
+  <p class="lede">You left the Bridge and stepped onto this deck. The room is the journey: one memory, one relationship, and one day at a time. Nothing here is timed. Nothing here is private.</p>
+  <hr class="rule" />
+
+  <!-- Viewscreen: a public ship image already used on the Bridge.
+       The piano is the root of the personal journey; no private photo. -->
+  <figure class="viewport-frame">
+    <img src="images/bridge-crew/captain-at-piano.jpg" alt="The Captain at the grand piano in the ship's rest lounge, sheet music on the stand, a nebula glowing through the wide viewport behind him" />
+    <figcaption>The rest lounge — the Captain at the piano. The piano is the root of the journey.</figcaption>
+  </figure>
+
+  <!-- Who-chooser: earlier CSS idea from ship-design-system.css.
+       Me / Eve / the ship. Gold when ON. Large tap targets. -->
+  <h2 id="who-title">Who walks this step</h2>
+  <p class="muted">Pick one. The chip turns gold when it is yours.</p>
+  <div class="who-row" role="group" aria-labelledby="who-title">
+    <button type="button" class="ship-who-chip journey-who" data-who="me" aria-pressed="false">Me</button>
+    <button type="button" class="ship-who-chip journey-who" data-who="eve" aria-pressed="false">Eve</button>
+    <button type="button" class="ship-who-chip journey-who ship-who-chip--on" data-who="ship" aria-pressed="true">The ship</button>
+  </div>
+  <p class="muted" id="whoLine">The ship holds the record. One memory, one relationship, one day.</p>
+
+  <!-- Three stations of the public mission. Each station is a slanted
+       panel, same 14px angle as the Bridge seats. -->
+  <h2 id="stations-title">Three stations</h2>
+  <p class="muted">The mission, walked as a deck: memory, relationship, day.</p>
+  <ul class="station-grid">
+    <li class="station">
+      <span class="station-num">Station 1</span>
+      <span class="station-name">One memory</span>
+      <p class="muted">Look back, then recall. The Lookback holds the public count of the work. The Mission page holds the life timeline already published.</p>
+      <div class="btn-row">
+        <a class="btn ghost" href="lookback.html">Open Lookback</a>
+        <a class="btn ghost" href="mission.html">Open Mission</a>
+      </div>
+    </li>
+    <li class="station">
+      <span class="station-num">Station 2</span>
+      <span class="station-name">One relationship</span>
+      <p class="muted">Talk to Eve. She carries the ship's public knowledge from the start. A relationship, one conversation at a time.</p>
+      <div class="btn-row">
+        <a class="btn" href="chat.html">Talk to Eve</a>
+      </div>
+    </li>
+    <li class="station">
+      <span class="station-num">Station 3</span>
+      <span class="station-name">One day</span>
+      <p class="muted">The Languages Floor is a day you can practice. Spanish first, no timer, Eve reminds you. One day at a time.</p>
+      <div class="btn-row">
+        <a class="btn ghost" href="learn.html">Languages Floor</a>
+      </div>
+    </li>
+  </ul>
+
+  <!-- Two columns: Robert's own framing, already on the Life Resume.
+       Public career facts only. No family details. -->
+  <h2 id="columns-title">Two columns of a life</h2>
+  <p class="muted">“I think of my life as two columns side by side, music on one side and engineering on the other.”</p>
+  <div class="two-col">
+    <section class="card" aria-labelledby="music-title">
+      <h3 id="music-title">Music — the right brain</h3>
+      <ul>
+        <li>Northwestern University — B.M. 1988, K-12 certificate</li>
+        <li>University of Miami — master's studies; University Singers under Lee Kjelson</li>
+        <li>Glenbrook North — choral director</li>
+        <li>St. Stephen's, Sewickley — Director of Music, about 18 years</li>
+        <li>Grace Church, Edgeworth, and Christ Church at Grove Farm</li>
+      </ul>
+      <p class="muted">The full printable page is the <a href="resume.html">Life Resume</a>.</p>
+    </section>
+    <section class="card" aria-labelledby="eng-title">
+      <h3 id="eng-title">Engineering — the left brain</h3>
+      <ul>
+        <li>Computer Housecall — field technician, 1996–2010</li>
+        <li>SQA from 2011 — quality work across several houses</li>
+        <li>Lead SQA Overseer across the development lifecycle</li>
+        <li>2026 — USS-NIMITZ-FURY: a starship for memory recall</li>
+      </ul>
+      <p class="muted">The ship as a resume is the <a href="starship-resume.html">Starship Resume</a>.</p>
+    </section>
+  </div>
+
+  <!-- One memory at a time. Same public facts as the Mission test.
+       Ask, then show. No score, no timer. -->
+  <h2 id="recall-title">One memory at a time</h2>
+  <div class="card recall">
+    <p class="recall-q" id="recallQ">Ask for one memory.</p>
+    <p class="recall-a" id="recallA" role="status" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" id="recallAsk">Ask me</button>
+      <button type="button" class="ghost" id="recallShow">Show answer</button>
+      <button type="button" class="ghost" id="speakMission">Hear the mission</button>
+    </div>
+    <p id="journeySaid" role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- Other public decks this journey already uses. Named as they
+       are named elsewhere, so continuity holds. -->
+  <h2 id="decks-title">Decks this journey already uses</h2>
+  <div class="two-col">
+    <section class="card">
+      <h3>Lookback</h3>
+      <p class="muted">The ship's public memory of the work so far. Counts and themes only.</p>
+      <div class="btn-row"><a class="btn ghost" href="lookback.html">Lookback</a></div>
+    </section>
+    <section class="card">
+      <h3>Hundred pages</h3>
+      <p class="muted">Rooms, timeline, music, and engineering — one tap from the hundred-page index. Each room still says: one tap back to the Bridge.</p>
+      <div class="btn-row"><a class="btn ghost" href="pages100/pages/index.html">Hundred Pages</a></div>
+    </section>
+  </div>
+
+  <div class="btn-row" style="margin-top: 2rem;">
+    <a class="btn ghost" href="bridge.html">Back to the Bridge</a>
+    <a class="btn" href="index.html">Home</a>
+  </div>
+
+  <footer>
+    <p>USS-NIMITZ-FURY — the Journey Deck. A public room, rated E. Mission: “Eve you and I will make the world a better place one like at a time.”</p>
+  </footer>
+
+</div>
+<!-- Public helpers already used on the Bridge: Eve's voice, then the
+     persistent dock so she stays with you room to room. -->
+<script src="eve-voice.js?v=16.12.0"></script>
+<script src="journey.js"></script>
+<script src="eve-persistent.js?v=16.22.0"></script>
+<!-- deck-nav v16.16.0 internal links, plus Journey so this deck is
+     named the same way the other decks are named. -->
+<nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
+<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="journey.html">Journey</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
+</nav>
+</body>
+</html>

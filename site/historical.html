@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historical Series — USS-NIMITZ-FURY</title>
+<style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px}h1{color:#ffb612;font-weight:300;letter-spacing:.04em}h2{color:#ffb612}a,button{display:inline-flex;align-items:center;min-height:56px;padding:0 18px;margin:6px;border:1px solid #ffb612;border-radius:14px;color:#ffb612;background:transparent;text-decoration:none;font-size:1rem}section{border:1px solid #3a4656;border-radius:18px;padding:18px;margin:16px 0;background:#161f2a}.ep{display:none}.ep.on{display:block}small{color:#c9c2ae}</style></head>
+<body><main>
+<p><a href="bridge.html">Bridge</a><a href="stations.html">Stations</a><a href="cold-open.html">Cold Open</a><a href="ship-index.html">Index</a></p>
+<h1>Historical Series</h1>
+<p>Robert's commands, as history. One memory, one relationship, one day at a time. Calm, factual, clean. Eve narrates; Robert is Captain and author.</p>
+<p><small>Animated in-browser episodes with scripts below. Record/export MP4 on device; audio MP3 320 kbps + WAV master. No private material on this page.</small></p>
+<div id="btns"></div><section id="stage" aria-live="polite"></section>
+<h2>Audit</h2>
+<section><p>Each episode is audited: command quoted in Robert's words where clean, date, what shipped, what is still owed, verification separate — private absent, gate present, gate working/playback is Robert's iPhone verdict.</p>
+<ul><li>Privacy containment USS-2678 honored; private side stays gated, never here.</li>
+<li>D1 is main; MSSQL full linked secondary.</li>
+<li>Two top silos: Bridge landing, private side top-level gated.</li>
+<li>Delete very little; information may tie to a future conversation.</li></ul></section>
+<script>
+const eps=[
+["Ep 1 — The Mind Is a Starship","2026","Robert: 'The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time.' Script: deep space, calm approach, Eve: Welcome aboard, Robert. I'm Eve, and I'm right here with you."],
+["Ep 2 — Two Columns","1966–2026","Music on one side, engineering on the other. Northwestern 1988, Miami, King's College 1990, St. Stephen's, then SQA from 2011. Script: piano left, console right, one Captain."],
+["Ep 3 — Privacy First","Dec 21, 2026","Priority One USS-2678. Audit, split, private archive. Script: doors close gently, lights stay warm, nothing private crosses."],
+["Ep 4 — Eve on the Bridge","Dec 22, 2026","One realistic Eve, search, menu Story/Listen gated/Chat/Search, carrier Bridge. Script: landing facing Eve, 56px taps, Eve voice only."],
+["Ep 5 — MemoryBox","Dec 22, 2026","Steelers black and gold, 3D Bridge, 50 soundscapes, memories added one bit at a time. Script: a small gold light for each memory kept."],
+["Ep 6 — Stations","Dec 22, 2026","Ten stations, predictive menu, crew of twelve original names, calm demeanor. Script: each station answers in turn, breathing steady."],
+["Ep 7 — Commands Become History","Dec 22, 2026","Every command a user story, matching Jira and Confluence cards, hourly report, five decisions. Script: log entries become stars on the chart."]];
+const b=document.getElementById('btns'),s=document.getElementById('stage');
+eps.forEach((e,i)=>{const btn=document.createElement('button');btn.textContent=e[0];btn.onclick=()=>{s.innerHTML='<h2>'+e[0]+'</h2><p><small>'+e[1]+'</small></p><p>'+e[2]+'</p>';speak(e[0]+'. '+e[2])};b.appendChild(btn)});
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/female|samantha|zira|aria/i.test(v.name));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const stop=document.createElement('button');stop.textContent='Stop voice';stop.onclick=()=>speechSynthesis.cancel();b.appendChild(stop);
+s.innerHTML='<h2>'+eps[0][0]+'</h2><p>'+eps[0][2]+'</p>';
+</script></main></body></html>

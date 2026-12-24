@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ship Locations and Smart Links</title><style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}main{max-width:900px;margin:auto;padding:20px}h1,h2{color:#ffb612}.card{display:block;min-height:56px;padding:14px;margin:10px 0;background:#1b2733;border:1px solid #ffb612;border-radius:14px;color:#fff;text-decoration:none}.card span{display:block;color:#d8c98a;font-size:.85em;word-break:break-all}input{width:100%;min-height:56px;font-size:18px;border-radius:12px;padding:10px;box-sizing:border-box}a:focus-visible,input:focus-visible{outline:3px solid #ffb612}</style><link rel="stylesheet" href="ship-template.css"><script src="ship-template.js" defer></script></head><body class="ship-template"><main>
+<h1>Ship Locations</h1><p>One list. Internal decks and external systems. Listen stays behind its gated door.</p><p>New sites publish as subfolders under <a href="sites/">sites/</a> — pianomanuel.com/sites/&lt;slug&gt;/. Top-level originals still work.</p>
+<label>Find a location<input id="q" type="search" placeholder="Try eve, bridge, book, jira"></label>
+<h2>On the ship</h2><div id="internal"><a class="card" href="deck1.html">Deck 1 Start (fly-in, Eve)<span>deck1.html</span></a>
+<a class="card" href="bridge.html">Bridge<span>bridge.html</span></a>
+<a class="card" href="first-rooms.html">First Rooms<span>first-rooms.html</span></a>
+<a class="card" href="nav.html">All decks / Navigation<span>nav.html</span></a>
+<a class="card" href="sites/christmas/">Merry Christmas — Bridge greeting and recording<span>sites/christmas/</span></a>
+<a class="card" href="sites/groups/">Email and Personalized Groups<span>sites/groups/</span></a>
+<a class="card" href="listen-room.html">Listen Room (gated)<span>listen-room.html</span></a>
+<a class="card" href="listen-room.html">Room 13 (gated)<span>listen-room.html</span></a>
+<a class="card" href="build-status.html">Build Status<span>build-status.html</span></a>
+<a class="card" href="sites/crew-operations/">Crew Book & Video<span>sites/crew-operations/</span></a>
+<a class="card" href="sites/card-factory/">Card Factory — Instant Personalized Site</a>
+<a class="card" href="sites/crew-org/">Crew Org Chart</a>
+<a class="card" href="sites/lookback/">Lookback — Request to Ticket to Link</a>
+<a class="card" href="sites/">Sites — Subfolder Registry<span>sites/</span></a>
+<a class="card" href="sites/christmas-video/">Merry Christmas Video<span>sites/christmas-video/</span></a>
+<a class="card" href="sites/locations/">Locations &amp; Smart Links<span>sites/locations/</span></a>
+<a class="card" href="sites/owners-manual/">Owners Manual — USS-NIMITZ-FURY<span>sites/owners-manual/</span></a>
+<a class="card" href="sites/music-room/">Music Room — Sheet Music Catalog<span>sites/music-room/</span></a>
+<a class="card" href="sites/brain/">Brain — D1 Memory Graph<span>sites/brain/</span></a>
+<a class="card" href="sites/wiki/">Ship Wiki<span>sites/wiki/</span></a>
+<a class="card" href="sites/legal/">Acknowledgement and Legal<span>sites/legal/</span></a>
+<a class="card" href="sites/login/">Board the Ship — Standard Login<span>sites/login/</span></a>
+<a class="card" href="crew.html">Crew Rooms<span>crew.html</span></a><a class="card" href="studio.html">Studio<span>studio.html</span></a>
+<a class="card" href="translator.html">Translator<span>translator.html</span></a>
+<a class="card" href="welcome.html">Welcome<span>welcome.html</span></a>
+<a class="card" href="login.html">Login doors<span>login.html</span></a>
+<a class="card" href="index.html">Home<span>index.html</span></a></div>
+<a class="card" href="sites/agents/">500 Agents<span>sites/agents/</span></a>
+<a class="card" href="sites/mind-map/">Ship Mind Map<span>sites/mind-map/</span></a>
+<a class="card" href="sites/commands-wiki/">Commands Wiki<span>sites/commands-wiki/</span></a>
+<a class="card" href="sites/template/">Master Site Template<span>sites/template/</span></a>
+<h2>External systems</h2><div id="external"><a class="card" href="https://github.com/pianomanuel/pianomanuel.com">GitHub ship repo<span>https://github.com/pianomanuel/pianomanuel.com</span></a>
+<a class="card" href="https://github.com/pianomanuel/pianomanuel.com/pulls">GitHub pull requests<span>https://github.com/pianomanuel/pianomanuel.com/pulls</span></a>
+<a class="card" href="https://pianomanuel.atlassian.net/browse/USS-3685">Jira epic USS-3685<span>https://pianomanuel.atlassian.net/browse/USS-3685</span></a>
+<a class="card" href="https://pianomanuel.atlassian.net/browse/USS-2678">Jira containment USS-2678<span>https://pianomanuel.atlassian.net/browse/USS-2678</span></a>
+<a class="card" href="https://pianomanuel.atlassian.net/wiki/spaces/USS/pages/21626882">Confluence ship index<span>https://pianomanuel.atlassian.net/wiki/spaces/USS/pages/21626882</span></a>
+<a class="card" href="https://ship-pipe.pianomanuel.workers.dev/health">Cloudflare pipe health<span>https://ship-pipe.pianomanuel.workers.dev/health</span></a>
+<a class="card" href="https://dash.cloudflare.com/">Cloudflare dashboard<span>https://dash.cloudflare.com/</span></a></div>
+<h2>Smart links</h2><p>Use <code>locations.html?go=eve</code>, <code>?go=bridge</code>, <code>?go=book</code>, <code>?go=listen</code> (gated door), <code>?go=jira</code>, <code>?go=github</code>, <code>?go=wiki</code>, <code>?go=legal</code>, <code>?go=login</code>, <code>?go=brain</code>, <code>?go=music</code>, <code>?go=manual</code>.</p>
+<p><a class="card" href="deck1.html">Back to Eve on Deck 1</a></p></main>
+<script>var SMART={"deck": "deck1.html", "bridge": "bridge.html", "first": "first-rooms.html", "all": "nav.html", "listen": "listen-room.html", "room": "listen-room.html", "build": "build-status.html", "crew": "sites/crew-operations/", "locations": "sites/locations/", "studio": "studio.html", "translator": "translator.html", "welcome": "welcome.html", "login": "sites/login/", "doors": "login.html", "wiki": "sites/wiki/", "legal": "sites/legal/", "brain": "sites/brain/", "music": "sites/music-room/", "manual": "sites/owners-manual/", "home": "index.html", "eve": "deck1.html", "start": "deck1.html", "decks": "nav.html", "book": "sites/crew-operations/#book", "video": "sites/crew-operations/#video", "ios": "sites/crew-operations/#ios", "jira": "https://pianomanuel.atlassian.net/browse/USS-3685", "groups": "sites/groups/", "christmas": "sites/christmas/", "card": "sites/christmas-video/", "sites": "sites/", "github": "https://github.com/pianomanuel/pianomanuel.com", "factory": "sites/card-factory/", "org": "sites/crew-org/", "lookback": "sites/lookback/", "agents": "sites/agents/", "mindmap": "sites/mind-map/", "commands": "sites/commands-wiki/", "template": "sites/template/"};var go=new URLSearchParams(location.search).get('go');if(go&&SMART[go.toLowerCase()])location.replace(SMART[go.toLowerCase()]);
+document.getElementById('q').addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(function(c){c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'})});</script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

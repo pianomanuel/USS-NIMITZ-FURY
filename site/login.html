@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- login.html — Atlassian-style boarding template, USS-NIMITZ-FURY.
+     Honest state: real OAuth is NOT configured on this static site.
+     No credentials are collected, stored, or sent by this page.
+     Buttons are labeled template/not connected until a backend exists. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Board the Ship — USS-NIMITZ-FURY</title>
+<style>
+  :root{--gold:#e3b93e;--gold-soft:#d9b45a;--gold-dim:#8a6d2b;--ink:#0b0a08;--panel:#14110c;--text:#f4ead0;--muted:#b8a67a;--line:#3a2f18}
+  *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--text);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:520px;margin:0 auto;padding:2rem 1rem 3rem}
+  .card{background:var(--panel);border:1px solid var(--gold-dim);padding:1.4rem}
+  h1{font-size:1.6rem;margin:.2rem 0}.muted{color:var(--muted)} a{color:var(--gold-soft)}
+  label{display:block;margin:1rem 0 .3rem;font-weight:600}
+  input[type=email]{width:100%;min-height:56px;padding:.8rem;background:#111;color:var(--text);border:1px solid var(--gold-dim);font-size:1rem}
+  button,.btn{display:block;width:100%;min-height:56px;margin:.6rem 0;padding:.8rem 1rem;font:inherit;font-weight:700;
+    background:var(--gold);color:#241a02;border:1px solid var(--gold);cursor:pointer;text-align:center;text-decoration:none}
+  button.ghost,.btn.ghost{background:transparent;color:var(--gold-soft);border-color:var(--gold-dim)}
+  .or{display:flex;align-items:center;gap:.8rem;color:var(--muted);margin:1.1rem 0}
+  .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+  .doors{display:flex;gap:.6rem;flex-wrap:wrap}.doors .btn{flex:1;min-width:150px}
+  .check{display:flex;gap:.7rem;align-items:flex-start;margin:.8rem 0}.check input{width:26px;height:26px;flex:none}
+  #loginStatus{min-height:1.5em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="bridge.html">← Bridge</a></p>
+  <div class="card">
+    <h1>Board USS-NIMITZ-FURY</h1>
+    <p class="muted">Welcome aboard, Robert. I'm Eve, and I'm right here with you.
+    Sign-in template, Atlassian-style. <strong>Real OAuth is not connected yet</strong> —
+    nothing here collects or stores your password.</p>
+
+    <form id="emailForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+      <button type="submit">Continue with email</button>
+    </form>
+
+    <div class="or">or continue with</div>
+    <button type="button" class="ghost" data-provider="Google">Google — template, not connected</button>
+    <button type="button" class="ghost" data-provider="Apple">Apple — template, not connected</button>
+    <button type="button" class="ghost" data-provider="Microsoft">Microsoft — template, not connected</button>
+    <button type="button" class="ghost" data-provider="Passkey">Passkey — placeholder, not connected</button>
+
+    <h2>Age and identity</h2>
+    <label class="check"><input type="checkbox" id="age18" />
+      <span>I am 18 or older. (Required for both doors.)</span></label>
+    <label class="check"><input type="checkbox" id="identity" />
+      <span>I am the patient boarding my own ship. Identity check connects with real sign-in.</span></label>
+
+    <h2>Two doors, one key</h2>
+    <div class="doors">
+      <a class="btn" id="doorPublic" href="deck1.html">Public door — Deck 1 Start</a>
+      <button type="button" class="btn ghost" id="doorPrivate" style="width:auto">Private door — gated</button>
+    </div>
+    <p class="muted">Private door: 18+ plus Captain passcode gate, then Listen.
+    Public door: Deck 1 start page after fly-in, Eve live onboard. Clean and professional.</p>
+    <p id="loginStatus" class="muted" aria-live="polite"></p>
+  </div>
+</div>
+<script src="gate.js?v=16.16.0"></script>
+<script>
+(function(){
+  "use strict";
+  var status=document.getElementById("loginStatus");
+  function ready(){
+    if(!document.getElementById("age18").checked){status.textContent="Confirm 18+ first, Robert.";return false;}
+    if(!document.getElementById("identity").checked){status.textContent="Confirm identity boarding first.";return false;}
+    return true;
+  }
+  document.getElementById("emailForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var email=document.getElementById("email").value.trim();
+    if(!email){status.textContent="Enter your email to continue.";return;}
+    status.textContent="Template only: email sign-in backend not connected. No password asked, nothing sent or stored. Use the Public door, or Private gated door.";
+  });
+  document.querySelectorAll("[data-provider]").forEach(function(b){
+    b.addEventListener("click",function(){
+      status.textContent=b.getAttribute("data-provider")+" sign-in is a template here — not connected, no fake success. Real OAuth connects in a later build.";
+    });
+  });
+  document.getElementById("doorPublic").addEventListener("click",function(e){
+    if(!ready())e.preventDefault();
+  });
+  document.getElementById("doorPrivate").addEventListener("click",function(){
+    if(!ready())return;
+    if(window.HARD_LOCK&&!HARD_LOCK.unlocked()){HARD_LOCK.require();status.textContent="Private door: unlock 18+ Captain passcode, then open Listen from the Bridge menu.";}
+    else location.href="index.html#listen";
+  });
+})();
+</script>
+<p class="muted" style="text-align:center">Standard login page: <a href="sites/login/">sites/login/</a></p><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body>
+</html>

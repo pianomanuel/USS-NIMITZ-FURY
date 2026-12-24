@@ -1,0 +1,1215 @@
+{
+ "source": "pianomanuel/pianomanuel.com",
+ "trunk": "USS-NIMITZ-FURY",
+ "sha": "e7021eb",
+ "pr": 109,
+ "date": "2026-12-23",
+ "included_count": 213,
+ "excluded_count": 120,
+ "excluded": [
+  ".github/scripts/jira-link.py",
+  ".github/workflows/ci.yml",
+  "CNAME",
+  "ONBOARD-MSSQL-SCHEMA.sql",
+  "SCALABLE-DB-D1.sql",
+  "SCALABLE-DB-MSSQL.sql",
+  "gate.js",
+  "listen-fix.js",
+  "listen-long.js",
+  "listen-room.html",
+  "listen-story.js",
+  "novel.html",
+  "pages100/manifest.json",
+  "pages100/pages/about.html",
+  "pages100/pages/app-accessibility.html",
+  "pages100/pages/app-iphone-and-ipad.html",
+  "pages100/pages/app-memory-recall.html",
+  "pages100/pages/app-memorybox-app.html",
+  "pages100/pages/app-swift-and-xcode.html",
+  "pages100/pages/app-talk-to-eve.html",
+  "pages100/pages/archive-bookmarks.html",
+  "pages100/pages/archive-command-ledger.html",
+  "pages100/pages/archive-databases.html",
+  "pages100/pages/archive-photo-metadata.html",
+  "pages100/pages/archive-ships-log.html",
+  "pages100/pages/archive-web-archive.html",
+  "pages100/pages/bridge.html",
+  "pages100/pages/chat.html",
+  "pages100/pages/crew-beverly.html",
+  "pages100/pages/crew-deanna.html",
+  "pages100/pages/crew-eve.html",
+  "pages100/pages/crew-jordana.html",
+  "pages100/pages/crew-mira.html",
+  "pages100/pages/crew-seat-09.html",
+  "pages100/pages/crew-seat-10.html",
+  "pages100/pages/crew-seat-11.html",
+  "pages100/pages/crew-seat-12.html",
+  "pages100/pages/crew-sera-quinn.html",
+  "pages100/pages/crew-talla.html",
+  "pages100/pages/crew-willa.html",
+  "pages100/pages/crew.html",
+  "pages100/pages/engineering-bug-free-public.html",
+  "pages100/pages/engineering-daily-builds.html",
+  "pages100/pages/engineering-dev-to-prod.html",
+  "pages100/pages/engineering-field-technician.html",
+  "pages100/pages/engineering-reindex-daily.html",
+  "pages100/pages/engineering-sqa-overseer.html",
+  "pages100/pages/engineering-test-design.html",
+  "pages100/pages/engineering-zephyr-cycles.html",
+  "pages100/pages/index.html",
+  "pages100/pages/library.html",
+  "pages100/pages/listen-01.html",
+  "pages100/pages/listen-02.html",
+  "pages100/pages/listen-03.html",
+  "pages100/pages/listen-04.html",
+  "pages100/pages/listen-05.html",
+  "pages100/pages/listen-06.html",
+  "pages100/pages/listen-07.html",
+  "pages100/pages/listen-08.html",
+  "pages100/pages/listen-09.html",
+  "pages100/pages/listen-10.html",
+  "pages100/pages/listen-11.html",
+  "pages100/pages/listen-12.html",
+  "pages100/pages/listen-13.html",
+  "pages100/pages/listen-14.html",
+  "pages100/pages/listen-15.html",
+  "pages100/pages/listen.html",
+  "pages100/pages/mission.html",
+  "pages100/pages/music-audience-of-one.html",
+  "pages100/pages/music-choral-conducting.html",
+  "pages100/pages/music-church-music.html",
+  "pages100/pages/music-gloria.html",
+  "pages100/pages/music-marching-band.html",
+  "pages100/pages/music-piano.html",
+  "pages100/pages/music-pipe-organ.html",
+  "pages100/pages/music-university-singers.html",
+  "pages100/pages/room-bridge-room.html",
+  "pages100/pages/room-captains-quarters.html",
+  "pages100/pages/room-chart-room.html",
+  "pages100/pages/room-comms.html",
+  "pages100/pages/room-engineering.html",
+  "pages100/pages/room-helm.html",
+  "pages100/pages/room-library-room.html",
+  "pages100/pages/room-life-support.html",
+  "pages100/pages/room-observation.html",
+  "pages100/pages/room-science.html",
+  "pages100/pages/rooms.html",
+  "pages100/pages/sqa-fix-all.html",
+  "pages100/pages/sqa-regression.html",
+  "pages100/pages/sqa-standup.html",
+  "pages100/pages/sqa-swim-lanes.html",
+  "pages100/pages/sqa-tickets-and-pages.html",
+  "pages100/pages/sqa-user-stories-first.html",
+  "pages100/pages/timeline-1966-baltimore.html",
+  "pages100/pages/timeline-childhood.html",
+  "pages100/pages/timeline-glenbrook.html",
+  "pages100/pages/timeline-grace-christ.html",
+  "pages100/pages/timeline-housecall.html",
+  "pages100/pages/timeline-miami.html",
+  "pages100/pages/timeline-northwestern.html",
+  "pages100/pages/timeline-ship-launch.html",
+  "pages100/pages/timeline-sqa-years.html",
+  "pages100/pages/timeline-st-stephens.html",
+  "pages100/pages/timeline.html",
+  "pages100/pages/wiki-vol-0.html",
+  "pages100/pages/wiki-vol-1.html",
+  "pages100/pages/wiki-vol-2.html",
+  "pages100/pages/wiki-vol-3.html",
+  "pages100/pages/wiki-vol-4.html",
+  "pages100/pages/wiki-vol-5.html",
+  "pages100/pages/wiki-vol-6.html",
+  "pages100/pages/wiki-vol-7.html",
+  "pages100/pages/wiki-vol-8.html",
+  "pages100/search-index.json",
+  "pages100/search.js",
+  "pages100/site.css",
+  "pages100/site.js",
+  "room13.html",
+  "specs/tonight-2026-12-16.md",
+  "templates/audio-story-template.md"
+ ],
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 600,
+   "sha256": "e600ea070521b5af171efa2c739e627c07aca31c6704f2b65bab6749de59f869"
+  },
+  {
+   "path": "SECURITY.md",
+   "bytes": 137,
+   "sha256": "b8c42b919409fd34c14533368c0b86cb023a1db98bd5002622693ae915691750"
+  },
+  {
+   "path": "site/AUDIO-FORMAT.md",
+   "bytes": 619,
+   "sha256": "613d8a559a1582190b63ed9d86b9efd960d80bc4747433e917a6a7f54a55d666"
+  },
+  {
+   "path": "site/BACKUP-DAILY.md",
+   "bytes": 700,
+   "sha256": "66bafb1f7a0386ec32c1d1c3f6234aaffc09c909f0e4e81e69a1f516fa29c54c"
+  },
+  {
+   "path": "site/CHANGELOG.md",
+   "bytes": 396,
+   "sha256": "2449f93d002edd57d27751762ebe0ae0207051a7dbf68c9e072d6a58a66c2c89"
+  },
+  {
+   "path": "site/MUSIC-STUDIO.md",
+   "bytes": 1286,
+   "sha256": "ade3517b6067aacdaf3340f0ef4d3f7f1d465f2e4bbac43d4aeccd2fdf6ea12f"
+  },
+  {
+   "path": "site/SHIP-LOG.md",
+   "bytes": 287,
+   "sha256": "bcc4f05a39958738babd4cb0a58fc443104ee7457e0106c8c610a705262018ad"
+  },
+  {
+   "path": "site/SHIP-SITES.md",
+   "bytes": 3020,
+   "sha256": "8ff32ffa31c0c8e3e41abcdec756016eb702ea0c914cb8feba6b3239dac11edf"
+  },
+  {
+   "path": "site/TRUNKS.md",
+   "bytes": 618,
+   "sha256": "9d94ebd728377fabf917d4b53128f0875265cbdcd5af85b398036388abd2ccc6"
+  },
+  {
+   "path": "site/VERSION",
+   "bytes": 10,
+   "sha256": "f7c42c65a6a6c02b13de06da9a39c6cfe3987026a898b1f1f076313221de0f01"
+  },
+  {
+   "path": "site/ai-bridge.css",
+   "bytes": 1954,
+   "sha256": "7a0c19c96b86bd1dba6fb7ef77044ea6c0ea67eeb9799ab950f3823ef5bc6494"
+  },
+  {
+   "path": "site/ai-bridge.js",
+   "bytes": 9826,
+   "sha256": "22654ba95a1dc504698201e4ffa88e41e464740d950087ea29a3a0211c54c434"
+  },
+  {
+   "path": "site/all-previous.html",
+   "bytes": 2121,
+   "sha256": "1203d8f97076643f0cff73379c94216229c832f1de009f579fd44dfd6bd909f3"
+  },
+  {
+   "path": "site/ani-overlay.js",
+   "bytes": 4745,
+   "sha256": "ec07b8a8797a559e5e2f110bd1021c1bbf90778518873ad75d4a9ffdc1c5b7b2"
+  },
+  {
+   "path": "site/assets/templates/manifest.json",
+   "bytes": 1835,
+   "sha256": "14dd2fe8a2ed9eb1a9eb32f734dc548ac2eadafd4bd7a9cbdfc87c4e37edfb84"
+  },
+  {
+   "path": "site/assets/templates/templates.js",
+   "bytes": 384099,
+   "sha256": "a9cc382e1af87000b88abf8c54f3bf1b42cd84c1fe4cb9f84e9c284aded51069"
+  },
+  {
+   "path": "site/audit.html",
+   "bytes": 2760,
+   "sha256": "97c18f600c84e12a387afd500c0ba544275243862d87f4dda41d15946d859aa4"
+  },
+  {
+   "path": "site/backup.html",
+   "bytes": 2796,
+   "sha256": "8a7ce732b30cbca06169e8493eb5f580aa461a4ed0767beba18ba6cb943a8100"
+  },
+  {
+   "path": "site/blueprints.html",
+   "bytes": 5317,
+   "sha256": "05779dfb60c551bb4daf78d42ad9e1c8b10be4538949a0dd3f4da1d5c003c69a"
+  },
+  {
+   "path": "site/bridge.html",
+   "bytes": 16909,
+   "sha256": "250f8f7a1b3da2704aa2bdf563ffb606319b6dbe72d0135f3cbc83748236a266"
+  },
+  {
+   "path": "site/bridge.js",
+   "bytes": 12680,
+   "sha256": "94bee57975bb649f953d9d6e627272a25c83c644b987a2967e8f9a9ac0c2ed97"
+  },
+  {
+   "path": "site/bridge3d.js",
+   "bytes": 2427,
+   "sha256": "0a59a0c27c892f091912d3639087364cd139829bba2c1a981203d997085b7f1c"
+  },
+  {
+   "path": "site/build-status.html",
+   "bytes": 2174,
+   "sha256": "480426c5a302bdb3f544c483b45a80ad8bbcb9899d75fbecc17f85f868b14a62"
+  },
+  {
+   "path": "site/captains-chair.html",
+   "bytes": 3128,
+   "sha256": "5caf2f3391c4f2b26c5b7a3d76b8000e99a236fef5ab2efe1492204d2cf66493"
+  },
+  {
+   "path": "site/captains-chair.js",
+   "bytes": 1748,
+   "sha256": "a97f2645b7898db5722226374a096ef798cdf4cddf12746d8fc301d1ac5638dc"
+  },
+  {
+   "path": "site/care.html",
+   "bytes": 14817,
+   "sha256": "eb6c402d619897e89bd354f9e34df383fda959496d5aa49aa0456951d3bcd629"
+  },
+  {
+   "path": "site/chat.html",
+   "bytes": 3846,
+   "sha256": "e206a6deaeae83e92f9ab23c0e504014a6d10cd3089b06be78bb7222f5d1c137"
+  },
+  {
+   "path": "site/chat.js",
+   "bytes": 1561,
+   "sha256": "09f77218ff43322db6a931cdad23001b7349f5a2decb9cead116f21bd673efe0"
+  },
+  {
+   "path": "site/choir-studio.html",
+   "bytes": 5959,
+   "sha256": "54411bde7df351042034b09c568f86cdce9f15627f8676138ea540fc64d483e6"
+  },
+  {
+   "path": "site/christmas-video.html",
+   "bytes": 8148,
+   "sha256": "1dfef25f70579c83dfd7c81716407911aaf6ee64229b13dd77c37dab6e287252"
+  },
+  {
+   "path": "site/christmas.html",
+   "bytes": 9430,
+   "sha256": "bc83e19b0ce828a7f747ab4f8d6aabab4ff8d468660a868add5fd4436f0baa8a"
+  },
+  {
+   "path": "site/cold-open.html",
+   "bytes": 4952,
+   "sha256": "036c6e355e3cfb76d26a59a0148a9a153425404f8dda23102a74d11fa178cb6c"
+  },
+  {
+   "path": "site/collapsible.css",
+   "bytes": 1932,
+   "sha256": "15d456e6c5816e078b81433b6408c6c2dc1ec1de3bc796e928bf98af141134b3"
+  },
+  {
+   "path": "site/collapsible.js",
+   "bytes": 1827,
+   "sha256": "37e74772d6859b9e69b11a6ed3dafd5d6385479ff09245c25ba92b03cab9731a"
+  },
+  {
+   "path": "site/control-panel.js",
+   "bytes": 9652,
+   "sha256": "7746a64cb2d9b425a384cb4d1f6ce6d305617eda4d6df10e10a1fd1c36cddb6d"
+  },
+  {
+   "path": "site/control.html",
+   "bytes": 4038,
+   "sha256": "3967e305a7b706b4bd4add9d887690028f55782acfd4ecaccf21f795ecd75c29"
+  },
+  {
+   "path": "site/crew-monograms.css",
+   "bytes": 1481,
+   "sha256": "f3989d680c9b9ed9566b50e98e803bc8f0389a0f9be9899ee8e99288b69682d9"
+  },
+  {
+   "path": "site/crew-offline.html",
+   "bytes": 1974,
+   "sha256": "6a0fc4f03ce197af6230b80bdd300d99bde81f2bc1553dddfe60ac64423f3a1f"
+  },
+  {
+   "path": "site/crew-operations.html",
+   "bytes": 2441,
+   "sha256": "90747f03840d3075ac708594f56416f1d2db741d8a69e4b59f809fea6ee6783c"
+  },
+  {
+   "path": "site/crew-org.html",
+   "bytes": 4462,
+   "sha256": "b689c147b827501b8bc02f978e5a3203d0a04ddbb7a07c5f8af6d561fe4c8dad"
+  },
+  {
+   "path": "site/crew-toggle.js",
+   "bytes": 13272,
+   "sha256": "2977d14bbf5b6956206a6e0f90106ac8a7c8f7e89a057d1d880481a0d7849413"
+  },
+  {
+   "path": "site/crew.html",
+   "bytes": 5885,
+   "sha256": "35762f22112cf00c9f56bbc8e7368e0441c58ca1e5eeff4efd24c6be2c9d8106"
+  },
+  {
+   "path": "site/crew.js",
+   "bytes": 9661,
+   "sha256": "5b7b0b8e9bdce5ff9c695b89be4ffc0248919eb55f097f56150a2e466d6515ae"
+  },
+  {
+   "path": "site/d1.html",
+   "bytes": 1243,
+   "sha256": "c3bc0746e71dc53c025f05d87bd3153788499208d481d45fe1b884c61f93b3b1"
+  },
+  {
+   "path": "site/data/public-main-catalog.json",
+   "bytes": 1532,
+   "sha256": "9eaa184bace81e95adb1d80e47d7a2efec26280387e63b734652271b970ff151"
+  },
+  {
+   "path": "site/deck-control.js",
+   "bytes": 3776,
+   "sha256": "15add5d4f627871e2db75d3cccd7e398336cc60fc9579611426fc43b385432cc"
+  },
+  {
+   "path": "site/deck1.html",
+   "bytes": 15230,
+   "sha256": "3c64fbf9c68a092d52d4fe9806939455b245da0b33635bad9d852380eaac5036"
+  },
+  {
+   "path": "site/documentary.html",
+   "bytes": 5169,
+   "sha256": "7b89e709424f4a40b70c52cf1503fc346e6b9ecb34ff707925b8192955c896ab"
+  },
+  {
+   "path": "site/education.html",
+   "bytes": 1441,
+   "sha256": "a437ea22976073254422218add4a8f6e2edd0feaf4f4f1b1a03ae956048fde35"
+  },
+  {
+   "path": "site/eve-animate.css",
+   "bytes": 4458,
+   "sha256": "a974aa235d3e5bc7a175574ec49905dd101f52757b50261d362209c66ec92cfd"
+  },
+  {
+   "path": "site/eve-animate.js",
+   "bytes": 6259,
+   "sha256": "ae17ca2bddcef209da7d22b9c8bcc8c4c008aafe979d7d7925189436fa4ebf1d"
+  },
+  {
+   "path": "site/eve-bridge-chat.js",
+   "bytes": 5630,
+   "sha256": "25736c4063625e79b8df75825639084eec0b4acfd7626c4736fe4a85f2572367"
+  },
+  {
+   "path": "site/eve-character.json",
+   "bytes": 1038,
+   "sha256": "42194a0a4b9159156a8aab4e5251913f0fa64d73ffa58221cbe03baed16fe050"
+  },
+  {
+   "path": "site/eve-live.js",
+   "bytes": 9598,
+   "sha256": "3eeede7c979d00632e4d9f5ea26f98c0e7afa60db59d2dd9ca4de906205bb671"
+  },
+  {
+   "path": "site/eve-menu.js",
+   "bytes": 5656,
+   "sha256": "581828b04f80982b34f3049f95f89610d27ce3b05249a32e165388edb16d24eb"
+  },
+  {
+   "path": "site/eve-narrate.js",
+   "bytes": 3079,
+   "sha256": "471e06e9e96eec025b81b329cf4bac89a66657609741efd35deeaf00c66e1405"
+  },
+  {
+   "path": "site/eve-online.js",
+   "bytes": 97576,
+   "sha256": "8c8becae767fc1f5b93d3e3e53cb1223420a2e8d6606803c4de0ea8286e7a913"
+  },
+  {
+   "path": "site/eve-overlay.js",
+   "bytes": 4634,
+   "sha256": "f1e00ba547e94712832613a7ca2732dc9419574fbc6d012537f3e17a68f588bd"
+  },
+  {
+   "path": "site/eve-persistent.css",
+   "bytes": 105,
+   "sha256": "842c663940065452f239681e13d763b6ac2ab93f5f43575a844a183ed9357f9e"
+  },
+  {
+   "path": "site/eve-persistent.js",
+   "bytes": 2912,
+   "sha256": "b40b5443dbf15e1332b7ed099a2d712934ae20ee30ecee28555149b5f6f05ee7"
+  },
+  {
+   "path": "site/eve-search.js",
+   "bytes": 6637,
+   "sha256": "cea7a76c07ed11f735b7659374a8d524f8282402f1b4dd2614bf408660cc8536"
+  },
+  {
+   "path": "site/eve-three-questions.js",
+   "bytes": 3644,
+   "sha256": "8c7ca6a71a9fb0b9b0ba24a079b04810e26399f5a1e0eb441fd602415f531058"
+  },
+  {
+   "path": "site/eve-voice.js",
+   "bytes": 4105,
+   "sha256": "03055807770634ec825b253394d712ffeb259f64da20781cee1c5137c8e55641"
+  },
+  {
+   "path": "site/eve.js",
+   "bytes": 18568,
+   "sha256": "2be6d3c5b603d7709869967b4c89bea56259698fd77edaf2622d55e62dfcf56d"
+  },
+  {
+   "path": "site/files.html",
+   "bytes": 4554,
+   "sha256": "075b03d330d6640f70c2802714d34baa3f6b33d8f4167837f61ddca7e0a42b8a"
+  },
+  {
+   "path": "site/first-rooms.html",
+   "bytes": 4190,
+   "sha256": "48c940b6443fd13e2bb2fcdd52442d43992d205c311231595eb57cfdee5c3648"
+  },
+  {
+   "path": "site/floot-template.html",
+   "bytes": 3025,
+   "sha256": "6e3a920bd7d30e9c8b3813df96c504a43b1c332be6fdcecab1824e099f6d53d1"
+  },
+  {
+   "path": "site/flyin.js",
+   "bytes": 67326,
+   "sha256": "af605973aba0bca6938665e2e3c873f990a9e589daf9a38081f837de0be826b8"
+  },
+  {
+   "path": "site/foundation.html",
+   "bytes": 7805,
+   "sha256": "b48f94c347eb096d7b78519a545e61f1230e9a1d7c28273fc9e9ccb528b833e6"
+  },
+  {
+   "path": "site/gallery.html",
+   "bytes": 1502001,
+   "sha256": "a5d2805ef6539e2af6c6350f39a485d8850406c54dfe94b03b3b00c8078c2b16"
+  },
+  {
+   "path": "site/gate.js",
+   "bytes": 125,
+   "sha256": "65f7342ec4dcd6768f0ef57cfb20c4ffd2c3d620d37482311d2c136ca4c15d61"
+  },
+  {
+   "path": "site/groups.html",
+   "bytes": 8902,
+   "sha256": "def65f92eb1e02bc98477c27df8cf71513d6cfbe6a8909fe7af1fe44015d1ca9"
+  },
+  {
+   "path": "site/historical.html",
+   "bytes": 4086,
+   "sha256": "e25069cc7ab78cfe2549a87bfb07d163052d265e744e6f04c7ca4076a9fb01e6"
+  },
+  {
+   "path": "site/images/bridge-crew/bridge-empty.jpg",
+   "bytes": 273042,
+   "sha256": "264b9533a0b0eb11008a93d91fcaa3304c3ee0b1fdc1e55102e3bc4cae943980"
+  },
+  {
+   "path": "site/images/bridge-crew/captain-and-officer.jpg",
+   "bytes": 314924,
+   "sha256": "8313bac1811d57afaabc5c86e3150cf2ac979ddbead52e0ff34fbf8b00f44841"
+  },
+  {
+   "path": "site/images/bridge-crew/captain-at-piano.jpg",
+   "bytes": 317647,
+   "sha256": "c95c5971e32fb134f1cd27b5ecc981920c4c044ed9665b89a1e512c44ce495df"
+  },
+  {
+   "path": "site/images/bridge-crew/captain-standing.jpg",
+   "bytes": 314249,
+   "sha256": "0b3b6242a671f23ebdf97994b1b79a1d69548a097324c6b9db4c7122ab3ef9d1"
+  },
+  {
+   "path": "site/images/bridge-crew/captain-star-chart.jpg",
+   "bytes": 310567,
+   "sha256": "ad17f0aa2e244e14cf897d70af10cdd815596dbd002846b78f5224348b85986a"
+  },
+  {
+   "path": "site/images/bridge-crew/comms-officer-eve.jpg",
+   "bytes": 503966,
+   "sha256": "1388ef1439958774e7706e4e50a0c5a7ef926c784ee66d94168a76ab0f1a9b08"
+  },
+  {
+   "path": "site/images/bridge-crew/corridor-crew.jpg",
+   "bytes": 270749,
+   "sha256": "cb59ae9c526acac10b614b6965535385b1e0d884c5cf617101c7559e5c7254fe"
+  },
+  {
+   "path": "site/images/bridge-crew/corridor-pink-door.jpg",
+   "bytes": 187531,
+   "sha256": "8a4db393c0bd8805f523972e92cbd51c96e42f5a99f4edb5f450aa837a4a793b"
+  },
+  {
+   "path": "site/images/bridge-crew/engineer-bun.jpg",
+   "bytes": 440105,
+   "sha256": "019975b1e032e8c42e86d18b5b6c1835b738b4e938345b0b85a5da7d3bb13ee3"
+  },
+  {
+   "path": "site/images/bridge-crew/medical-officer.jpg",
+   "bytes": 452083,
+   "sha256": "cc56985f4a5022ea44d9fb27cd02afc6c607f00d5cf720a79bee9b3a11ddd0d0"
+  },
+  {
+   "path": "site/images/bridge-viewport.jpg",
+   "bytes": 270749,
+   "sha256": "cb59ae9c526acac10b614b6965535385b1e0d884c5cf617101c7559e5c7254fe"
+  },
+  {
+   "path": "site/images/crew-data.jpg",
+   "bytes": 123542,
+   "sha256": "35bc7e6a9974456639b0faca407cd5b06986744e03bf341d600c18b4cd913573"
+  },
+  {
+   "path": "site/images/crew-eve.jpg",
+   "bytes": 452083,
+   "sha256": "cc56985f4a5022ea44d9fb27cd02afc6c607f00d5cf720a79bee9b3a11ddd0d0"
+  },
+  {
+   "path": "site/images/crew-monograms/aurelia-voss.svg",
+   "bytes": 526,
+   "sha256": "7cefc433af4fae3a4b8d3e0bc3eebf4eb7ba4cd8ad2e050f747f64ff153a859c"
+  },
+  {
+   "path": "site/images/crew-monograms/celeste-marlowe.svg",
+   "bytes": 534,
+   "sha256": "3c655ea737e37e3e9a424488089ba53e686ee795e42f47c50217d6121741c16b"
+  },
+  {
+   "path": "site/images/crew-monograms/kaia-solenne.svg",
+   "bytes": 531,
+   "sha256": "95c4252c4dddacc075d5d1b6345643f8af9012ff9567cdf532740b6ca43f5fb1"
+  },
+  {
+   "path": "site/images/crew-monograms/noor-amara.svg",
+   "bytes": 526,
+   "sha256": "c34c6a47c64db547de9bd1a43ac746fbbb70924eb1238ddfcf359f8f985ed840"
+  },
+  {
+   "path": "site/images/crew-navigator.jpg",
+   "bytes": 147508,
+   "sha256": "1a545f5c53e2468cd41290f651fdf583a2c9f4605a826e06b1b1cbd9422bfde1"
+  },
+  {
+   "path": "site/images/crew-scotty.jpg",
+   "bytes": 160934,
+   "sha256": "278f7a2a15ed05ce6b2784f0083174c65744ac280dd4f3f2edaa88a10c8cd644"
+  },
+  {
+   "path": "site/images/crew-uhura.jpg",
+   "bytes": 137175,
+   "sha256": "37c86a73c87304f7f22137d1248c910184070c2e849e4c42eb44251dce4cc4a1"
+  },
+  {
+   "path": "site/images/eve-portrait.jpg",
+   "bytes": 440105,
+   "sha256": "019975b1e032e8c42e86d18b5b6c1835b738b4e938345b0b85a5da7d3bb13ee3"
+  },
+  {
+   "path": "site/images/home-viewport.jpg",
+   "bytes": 314249,
+   "sha256": "0b3b6242a671f23ebdf97994b1b79a1d69548a097324c6b9db4c7122ab3ef9d1"
+  },
+  {
+   "path": "site/images/listen-viewport.jpg",
+   "bytes": 317647,
+   "sha256": "c95c5971e32fb134f1cd27b5ecc981920c4c044ed9665b89a1e512c44ce495df"
+  },
+  {
+   "path": "site/images/logo-gear-shield.svg",
+   "bytes": 1707,
+   "sha256": "11f42bdaf71349c01e62da74fa80b6786d1abd5eb0f87fbacf55c0f275045763"
+  },
+  {
+   "path": "site/images/logo-m-mark.svg",
+   "bytes": 1041,
+   "sha256": "2b05b116b95ca528797a2fcada5b5c9ceb9cdcc93acbde08ae71b0a127fb88cc"
+  },
+  {
+   "path": "site/images/logo-wordmark.svg",
+   "bytes": 722,
+   "sha256": "648913326ffd94f6b27e06942f04c1a74b13dcfa6fcefc8f629ac8d7f7ede8e4"
+  },
+  {
+   "path": "site/index.html",
+   "bytes": 101274,
+   "sha256": "e8aa526f6ddbab2cdc865965f3f82b46be3aae08b2bd5c300206c214409bfcf2"
+  },
+  {
+   "path": "site/journey.css",
+   "bytes": 13849,
+   "sha256": "56a3e375c5616b1f0d0608560c1de53c7e77a4897496c7bf5def6af8a725dd92"
+  },
+  {
+   "path": "site/journey.html",
+   "bytes": 11626,
+   "sha256": "e3a25fab88cc57e41d4856a072ff43a5ee049f65ac52d57839b6977505114ab3"
+  },
+  {
+   "path": "site/journey.js",
+   "bytes": 4980,
+   "sha256": "7ac11b68f7a7afc13824d2ad54ab6b6209de8c0d13b7d904b143487b0a847632"
+  },
+  {
+   "path": "site/knowledge.json",
+   "bytes": 35679,
+   "sha256": "9ddc6ff0c40331d81e352f459e5e6bd1c96a7b784d5bb47bd8717a7f95e26e12"
+  },
+  {
+   "path": "site/learn.html",
+   "bytes": 6633,
+   "sha256": "76cfa1e624ba4a48b33757404ddfccd1d31e20bbbb95d24635478efdea8e541d"
+  },
+  {
+   "path": "site/library.html",
+   "bytes": 5757,
+   "sha256": "32b313801d695402e99dcf7efe76f8999584595baca5cfaa85fd55cd18d1c54f"
+  },
+  {
+   "path": "site/listen-room.html",
+   "bytes": 579,
+   "sha256": "2ecf61f519bf5c0b29f69a16e2dd0b70d1bfbb387aba5d539cac73f71a489570"
+  },
+  {
+   "path": "site/locations.html",
+   "bytes": 8212,
+   "sha256": "3387c6cfc00e27f416d4994289f52c1b072c63e3f7e74739ff7e0300e405d9ae"
+  },
+  {
+   "path": "site/login.html",
+   "bytes": 6577,
+   "sha256": "1b1f8ded06dccaff366c7748c56f603461ffed0537bc37c48c6c750c3d2778c2"
+  },
+  {
+   "path": "site/lookback.html",
+   "bytes": 4724,
+   "sha256": "85be8ff38dd53613de31b89aa68a7596be098dd1201d7ca75828fe83e150c0a7"
+  },
+  {
+   "path": "site/lookback.json",
+   "bytes": 1150,
+   "sha256": "546292919435696980f2cbe83d81ba7d61461cfef6e1829c5ea30808e98745e3"
+  },
+  {
+   "path": "site/maiden.html",
+   "bytes": 2943,
+   "sha256": "dd3aba6da62e1c86347e55cd056c53d2d6a1c42342a20ffe8a60e0c48644ecab"
+  },
+  {
+   "path": "site/mail-rules.html",
+   "bytes": 2465,
+   "sha256": "4c80e9da29eca267717d1c1fd34e53ec8701d2bd6b927301adf165569196589e"
+  },
+  {
+   "path": "site/manifest.webmanifest",
+   "bytes": 379,
+   "sha256": "5ff472ebe5534323f93c648a1272be6e93d67e2cdb6589321057f3324b46984d"
+  },
+  {
+   "path": "site/marketing.html",
+   "bytes": 6000,
+   "sha256": "dc38bbee84a02ff1669e04ac753f994c5b7e6fda606c39e9984b4452bcbd3ba7"
+  },
+  {
+   "path": "site/media-test.html",
+   "bytes": 2259,
+   "sha256": "a3b72d74cd4988fbedd08bd4dec0960ac7c9dd9781c8a7d9346086a592522a4b"
+  },
+  {
+   "path": "site/media/opening45-0.b64",
+   "bytes": 900000,
+   "sha256": "9559fc24abc723b7b34e110a48651351993e0892de7b30026a85d8109978262c"
+  },
+  {
+   "path": "site/media/opening45-1.b64",
+   "bytes": 900000,
+   "sha256": "8574fc7a7311873282d835838043f9564af77cc632d3aaac646b17ddc72306cc"
+  },
+  {
+   "path": "site/media/opening45-2.b64",
+   "bytes": 900000,
+   "sha256": "a02394f73b956ce7c3a4d432362b48275eb6c3869d96b97bad121d371de89064"
+  },
+  {
+   "path": "site/media/opening45-3.b64",
+   "bytes": 900000,
+   "sha256": "58fb799fb1c8ba533e5e9d5f66ab399b46df1772b93121bc86eb8b95e2233ae2"
+  },
+  {
+   "path": "site/media/opening45-4.b64",
+   "bytes": 900000,
+   "sha256": "c5dbb7e3ae89fdc76a53b54c440baec9174dde1bd3dfd4125b96d524bf992d33"
+  },
+  {
+   "path": "site/media/opening45-5.b64",
+   "bytes": 718456,
+   "sha256": "ebda2876d06a950ed6728f52c6e17bb5f10cdc2873bec94dbafc7e41acd3d911"
+  },
+  {
+   "path": "site/media/studio/studio-etude-320.mp3.b64",
+   "bytes": 430556,
+   "sha256": "b1f757cc12fcd699621a2bf4f47df2153304b2507b9b67556d2797025417a75a"
+  },
+  {
+   "path": "site/media/studio/studio-etude.mp3",
+   "bytes": 35548,
+   "sha256": "1e9b941291d13d51d178a39bdf093c779d1321d08c7f63cc8a5297b9c7bbec57"
+  },
+  {
+   "path": "site/media/studio/studio-etude.wav.b64",
+   "bytes": 940904,
+   "sha256": "7a01fdcf0a7bbb320d65562c171399d3f805b759054048b27b8ede6f67887152"
+  },
+  {
+   "path": "site/media/studio/studio-slate.jpg",
+   "bytes": 10642,
+   "sha256": "35cea984cd2df2cdcea9588b9cac57fd7eaee00940925b073d4f85832c79442a"
+  },
+  {
+   "path": "site/media/studio/studio-slate.mp4",
+   "bytes": 88483,
+   "sha256": "27a6ddae90bc4fd4731961b2964c4ac57f2634aa3cbce3e30492c796836c6d0a"
+  },
+  {
+   "path": "site/memorybox.html",
+   "bytes": 8845,
+   "sha256": "9fa54e9a88b2b55b1f4018cccf3412ee43bf4e26cf8ba9b6d86093f92d06472b"
+  },
+  {
+   "path": "site/mission.html",
+   "bytes": 7305,
+   "sha256": "0742bb483983b2074d72a7877acde8467aa19d8c42c1a7cfcc292dca20e2c214"
+  },
+  {
+   "path": "site/music-studio.html",
+   "bytes": 8361,
+   "sha256": "0a8597f0b957ba3cccaa6432d3829bc104443f1b9cf53849accdb1e7af1e172d"
+  },
+  {
+   "path": "site/music-studio.js",
+   "bytes": 7899,
+   "sha256": "4b8eb3fda5142b2e5044ce5aed702baa1d563295385f7193532e0e70678e1b96"
+  },
+  {
+   "path": "site/music.html",
+   "bytes": 2542,
+   "sha256": "ca37ffb06e4ad8107861cdd514efb56b03607647e4a0b27993e325ffd2775b2c"
+  },
+  {
+   "path": "site/nav.html",
+   "bytes": 7590,
+   "sha256": "6c8ad579980d071be1bc58f092b8bbc0049a404c3be7e86c9ae34b756a39abf8"
+  },
+  {
+   "path": "site/offline.html",
+   "bytes": 1455,
+   "sha256": "6116fcab2f94b7e5b407f573790cf4a57ae8a7944f26e1c927028d8d0f4b2ace"
+  },
+  {
+   "path": "site/onboard-computer.html",
+   "bytes": 2470,
+   "sha256": "a43a78f75298144104c9d360717486581f21f073bdca38da87c3b68baad57da9"
+  },
+  {
+   "path": "site/opening.css",
+   "bytes": 3226,
+   "sha256": "4e0b9ade348b29fc416fde8a14b792fbdd309c7e538125fb18abb1df2f9b5be5"
+  },
+  {
+   "path": "site/opening.html",
+   "bytes": 2363,
+   "sha256": "e724bccd0851e80f8e71f2c24e7bd6849b7159bbbd5ba907b2a81ec6047f05fc"
+  },
+  {
+   "path": "site/opening.js",
+   "bytes": 5578,
+   "sha256": "9acd531078ba2001e5f88a6a34b1f6b327895a117b083ce35786e34b96379d3d"
+  },
+  {
+   "path": "site/phoenix-fury.html",
+   "bytes": 4421,
+   "sha256": "92d4aa4426af5a7e9aedf01930095ba4535f66dcadd9f161548d58ca6fb1e290"
+  },
+  {
+   "path": "site/projects.html",
+   "bytes": 4419,
+   "sha256": "3b6d57b9130acafff49343c55e9f89254bfffb5d0dda7db3530dd115046be7b2"
+  },
+  {
+   "path": "site/quickstart.html",
+   "bytes": 6613,
+   "sha256": "28df4e90820a566fc8cafaa1227c531ba4aeb7a9bdfa777465f85113e4ff9401"
+  },
+  {
+   "path": "site/resume.html",
+   "bytes": 3677,
+   "sha256": "d33e6371a2c2c0c5c1c56c98c8a3659a5f65cba85c76575dc9ac30d8229488dc"
+  },
+  {
+   "path": "site/scalable-db.html",
+   "bytes": 5747,
+   "sha256": "f309244d541c12d611dbeae6acce7e8f9f341097f1a6202c854da3380068b51e"
+  },
+  {
+   "path": "site/ship-audio-controller.js",
+   "bytes": 18398,
+   "sha256": "22044e5577cfd98d9746b613954a72d0176cf94f02b127ba6de12a5975581ede"
+  },
+  {
+   "path": "site/ship-button.css",
+   "bytes": 1632,
+   "sha256": "1b2093cfe3c5ce47f2f6e950dd5cdf37d8b32730cb1e55e837874b328e510fb0"
+  },
+  {
+   "path": "site/ship-button.js",
+   "bytes": 1402,
+   "sha256": "0b212321174dbe638624661b6cb54b318a8d5f95b1ff97387723d45a3dae7c62"
+  },
+  {
+   "path": "site/ship-design-system.css",
+   "bytes": 7284,
+   "sha256": "a1e08004c8767c1467fe8d6c612e4355a60812c6304943ecc2dc407b37c24b2d"
+  },
+  {
+   "path": "site/ship-design.css",
+   "bytes": 1186,
+   "sha256": "96b6a5b7d511d6523d36ac2cbcd1a0db8b0f65fb9f2cf2f59a2b420b4c58b8dc"
+  },
+  {
+   "path": "site/ship-files.js",
+   "bytes": 9577,
+   "sha256": "cca64b811fef9f73d1dc329afeeb90428af65393e46b837fafd9a6db828e7aae"
+  },
+  {
+   "path": "site/ship-hub.js",
+   "bytes": 1577,
+   "sha256": "9777f4d29c08b2e445168f87c76a4a809993a9e3d6805dfb72c88269ef0b3452"
+  },
+  {
+   "path": "site/ship-index.html",
+   "bytes": 3178,
+   "sha256": "67303560c05990998bb1e8e78fad23d27eed7060b0c29a11c42a19e582dd4fb2"
+  },
+  {
+   "path": "site/ship-media.js",
+   "bytes": 4660,
+   "sha256": "d696e719102181b9ec55e308e51a4872d971ab1c36430e111e469fb89e409686"
+  },
+  {
+   "path": "site/ship-menu.js",
+   "bytes": 4416,
+   "sha256": "4131b81aae1c24280f4d16d35e78d0975053944f1d09beb7fc40a990f3ef50f4"
+  },
+  {
+   "path": "site/ship-slim.css",
+   "bytes": 2972,
+   "sha256": "b9573233bd38c2ec84aab43fed1f2bef4bf0ed39160d150cbb86aefeb714dbb7"
+  },
+  {
+   "path": "site/ship-slim.js",
+   "bytes": 1138,
+   "sha256": "735da1f39feccf8dba0b189c0db6088ce10f892241527502e384e13518cd96ca"
+  },
+  {
+   "path": "site/ship-template.css",
+   "bytes": 5882,
+   "sha256": "67b73a9e1647fcd10c6910e16266b2d6e4789bfa39cf92d08060fdb69838660d"
+  },
+  {
+   "path": "site/ship-template.js",
+   "bytes": 2022,
+   "sha256": "efd7ae1ef9755b3873d04e9a41005b116e1376210f7f42835af0e67a0c0a218c"
+  },
+  {
+   "path": "site/ship-tree.css",
+   "bytes": 2445,
+   "sha256": "56587e35cf943fdcc325e87310b7758441a3c2d36a5d4b8a64bf3b9c3f8ee257"
+  },
+  {
+   "path": "site/ship-tree.js",
+   "bytes": 8569,
+   "sha256": "fcb68b32fd036a26c823dfd095c14f3a59cf462b193cb8364f0e73ac7d25364e"
+  },
+  {
+   "path": "site/ship3d.html",
+   "bytes": 5554,
+   "sha256": "3904209053d6cd03d5e7c30a36d112c06635d5d5ce638052a13e993962d47a6b"
+  },
+  {
+   "path": "site/sites.html",
+   "bytes": 5852,
+   "sha256": "16286ec4b3f8036d2465325dbc0aa4e0cbbd5eebc9f79dee46c9168d7bbe1a26"
+  },
+  {
+   "path": "site/sites.json",
+   "bytes": 5116,
+   "sha256": "d9278d8f7c43fd641631f5b95166a51a4a251ab1768819bd7d1a9b952149147c"
+  },
+  {
+   "path": "site/sites/agents/agents.json",
+   "bytes": 504354,
+   "sha256": "e3b6ed0ca9eb0e55c18ffc2690717fb42b6a1d8f446e8cac6facc853805b55d3"
+  },
+  {
+   "path": "site/sites/agents/index.html",
+   "bytes": 4822,
+   "sha256": "61a00fb0d65dd4f4e649ae4877fa0252884a5d92f73e7102074011e4ab0f0959"
+  },
+  {
+   "path": "site/sites/ani-live/index.html",
+   "bytes": 3923,
+   "sha256": "e08ecae8cf5e04eb080ea4bfccb2513ebd03295c1558eb0b9161dda04d868e8a"
+  },
+  {
+   "path": "site/sites/atlassian-transfer/index.html",
+   "bytes": 1685,
+   "sha256": "00dc516d912119b7181be65b40eb9aaf4f288af418f0477cb76d3d7838517d6b"
+  },
+  {
+   "path": "site/sites/atlassian-transfer/transfer.json",
+   "bytes": 602,
+   "sha256": "fc2cd5656044da4412f95c5bb3eb27adbddb14de0d7e4921f792254df3a764b4"
+  },
+  {
+   "path": "site/sites/brain/index.html",
+   "bytes": 6126,
+   "sha256": "806829f992f4a3f17a4c4034651c9085102bdee601b34f875b4a686fa801ce24"
+  },
+  {
+   "path": "site/sites/card-factory/index.html",
+   "bytes": 8525,
+   "sha256": "e0cfaeaefd3fc0710e30c8d697f2f66c9494d709a3e74c94be6e8dc955e8ef18"
+  },
+  {
+   "path": "site/sites/card/index.html",
+   "bytes": 3998,
+   "sha256": "f6239d6492556e7853e5726485a4df73973c3b5228f39e785ec2e1c01b198299"
+  },
+  {
+   "path": "site/sites/christmas-video-5min/index.html",
+   "bytes": 10272,
+   "sha256": "86d58607021c977d267fcd6789ee291cedbe37ccd03c28dcfc6f4c405ea877cf"
+  },
+  {
+   "path": "site/sites/christmas-video/index.html",
+   "bytes": 8172,
+   "sha256": "1475bd7f4749ab527b53cc029795bd88fad927d3ca8f4ccb191815f20b6b4b7f"
+  },
+  {
+   "path": "site/sites/christmas/index.html",
+   "bytes": 8468,
+   "sha256": "7c03bc1afac148b5fc7ed5eff4adcd86a63ad2d569f0f61d8d335e88fdf2e102"
+  },
+  {
+   "path": "site/sites/commands-wiki/commands.json",
+   "bytes": 46006,
+   "sha256": "2c23f3cad2a9a4baf92888ec04d1561446147762d2cc1be250132c7b851dedfb"
+  },
+  {
+   "path": "site/sites/commands-wiki/index.html",
+   "bytes": 3332,
+   "sha256": "0ab7d9cade448522cec579f25b05d047f6b2fab2791b248bf31d552bfc2f2788"
+  },
+  {
+   "path": "site/sites/connectors/index.html",
+   "bytes": 7461,
+   "sha256": "ec7005edbedd9e63fb534aca9aae76091de53b5d7d479778a089da459c8b23e4"
+  },
+  {
+   "path": "site/sites/crew-operations/index.html",
+   "bytes": 2452,
+   "sha256": "ce340ef43a4f639756fe8b922389416bdcf339c5aba6414f5d619dc949b1eb76"
+  },
+  {
+   "path": "site/sites/crew-org/index.html",
+   "bytes": 4584,
+   "sha256": "92b6b2c894e1c805b3ac61332b014f2d5ca416bcb706dbd43a0bab5dcd0bee84"
+  },
+  {
+   "path": "site/sites/crew-toggle/index.html",
+   "bytes": 1266,
+   "sha256": "0c596e8ecf0f04a499944eef25330c5ba587f69a70b64f913c114475b2a417ba"
+  },
+  {
+   "path": "site/sites/demo/index.html",
+   "bytes": 4350,
+   "sha256": "8ca90d3afdd60f15937478d1073bd8026434c059e485eaed0f8537311a97981b"
+  },
+  {
+   "path": "site/sites/eve-ai/index.html",
+   "bytes": 2317,
+   "sha256": "85f91c8a15e104348262bda5802603f5112ddbbc4dfc0cf9788400f4bd56106f"
+  },
+  {
+   "path": "site/sites/eve-live/index.html",
+   "bytes": 1625,
+   "sha256": "efbf3b329a4f015aeb53fc9aae78344063e221690f96e92180b7edf1b009a9fc"
+  },
+  {
+   "path": "site/sites/groups/index.html",
+   "bytes": 7946,
+   "sha256": "61ae90ec4030e98c8505d0d446671ce74d96ae186190876f4ee4cae474946ba3"
+  },
+  {
+   "path": "site/sites/hub/index.html",
+   "bytes": 6109,
+   "sha256": "c8cdb493733f35132339b912c0dc623f8736b8fcbfd21cc3a53cf3cd0cf10232"
+  },
+  {
+   "path": "site/sites/index.html",
+   "bytes": 4130,
+   "sha256": "1c6576fa8b6f7f5d9af390ac02d017718dd9079bb4293af3dd2384a3666dbd13"
+  },
+  {
+   "path": "site/sites/legal/index.html",
+   "bytes": 4342,
+   "sha256": "f06583fb03f0e56a6dad5edc766f228f5a2ebd7d90ad30b0a0b4c678663b3568"
+  },
+  {
+   "path": "site/sites/locations/index.html",
+   "bytes": 5677,
+   "sha256": "92e2ea98f64b6e8da783bb539b5d6b83e38ef4b9e7526c67c746cf61fab109bf"
+  },
+  {
+   "path": "site/sites/login/index.html",
+   "bytes": 4998,
+   "sha256": "ab7d05f484552f91189a73e77abb0361ad59758f0e440ea891fbc9930b07774e"
+  },
+  {
+   "path": "site/sites/lookback/index.html",
+   "bytes": 4316,
+   "sha256": "1da1fef91004c01a8b4d84c5da7a972bb19ef5008946409df4494520ca6aa7bd"
+  },
+  {
+   "path": "site/sites/mind-map/index.html",
+   "bytes": 6098,
+   "sha256": "67a0d0bb60a066fa9399151b2304da556f2579dc777f2d5e80ccaea82708f4ec"
+  },
+  {
+   "path": "site/sites/music-room/index.html",
+   "bytes": 5769,
+   "sha256": "610ad3ea1c969964521b6149d2f2a13c5b8827d5350e01014d862c708f403045"
+  },
+  {
+   "path": "site/sites/owners-manual/index.html",
+   "bytes": 5784,
+   "sha256": "0a2d6c00fa6f59fa7ac7b72ada7b11cec99dd819e7db2c5e4b40cacbecfacf0a"
+  },
+  {
+   "path": "site/sites/sandbox/index.html",
+   "bytes": 9086,
+   "sha256": "47712bc0d284aba180d2f4a5664b91187b70f7a187b782dd5b148b0d2f24c060"
+  },
+  {
+   "path": "site/sites/ship-map/index.html",
+   "bytes": 7632,
+   "sha256": "4bfb931b2e88786dd48a9a7d47ea75d70e13fe5c2722e43e1af4ca9d0a09db57"
+  },
+  {
+   "path": "site/sites/ships-log/index.html",
+   "bytes": 6072,
+   "sha256": "1b9fa0ee8507cb7b68e1e499e6580fddf6aaf78685daf86c81afd858d3a18c69"
+  },
+  {
+   "path": "site/sites/template/index.html",
+   "bytes": 4048,
+   "sha256": "cf37c7686dcbf6f67e1ad7b0c7c18cbec1b029a31eb1ae76560bdcaf23d74303"
+  },
+  {
+   "path": "site/sites/trifecta-index/index.html",
+   "bytes": 8582,
+   "sha256": "024513cf4658ba9f3bf7d66bf110ed41b2813d1c907c8f1344cd72be588a58d3"
+  },
+  {
+   "path": "site/sites/wiki/index.html",
+   "bytes": 5129,
+   "sha256": "54695b3d617af34e99cc10453b86f10ee180c47cf141c22ffc01a2099a9bbcbb"
+  },
+  {
+   "path": "site/sites/zen-bridge/index.html",
+   "bytes": 3365,
+   "sha256": "2cb10d3a1c096e5ce621e06a2de10abc8fded66c420c561e27b3c017fab36f2e"
+  },
+  {
+   "path": "site/soundscapes.js",
+   "bytes": 3119,
+   "sha256": "be1528b17b358ef3cb1acfd8d06c28390b084a3445486891c76651d1429b72fa"
+  },
+  {
+   "path": "site/standup.html",
+   "bytes": 1075,
+   "sha256": "3d2994cee2294dd05a792db670928e6f5910cf638663c976860a512d7abf01d1"
+  },
+  {
+   "path": "site/starship-resume.html",
+   "bytes": 10586,
+   "sha256": "12c443a4a9673056abba400a1bf3b85a0934f6225367d09ac097248f2b6a508d"
+  },
+  {
+   "path": "site/stations.html",
+   "bytes": 5608,
+   "sha256": "9f4ff4bad6cb5f8df76fd764671a04be30ed7880cac5e19cbb14375bc21537dc"
+  },
+  {
+   "path": "site/steelers-theme.css",
+   "bytes": 2031,
+   "sha256": "e0d847898f0f7c9969e740da4e29f8f698223bafd0859aaa1b1eaba25f95e1fa"
+  },
+  {
+   "path": "site/studio.html",
+   "bytes": 7202,
+   "sha256": "f0b5a18c9228f509b186e83433021d09215b326f55ec465b77e61345fa657a91"
+  },
+  {
+   "path": "site/sw.js",
+   "bytes": 2151,
+   "sha256": "1950b653660164b10529fc97687ffc9e7a3192244d39ffd6abcea04bb1a73438"
+  },
+  {
+   "path": "site/three.js",
+   "bytes": 669656,
+   "sha256": "af52afc49e2c10e0aed485b5d0a349709a5d0e9326cb0a1f38b1f9e44c4eb996"
+  },
+  {
+   "path": "site/tracks.js",
+   "bytes": 34040,
+   "sha256": "78b03c4c9b9a2221bd9f7a0c172c69c759b0b5aa85dab16ad7ca3175bd812897"
+  },
+  {
+   "path": "site/translator.html",
+   "bytes": 10503,
+   "sha256": "0448f24ba6190a536bfb0715d11414879438c2a1d94f8fda46fbad03c25a8b24"
+  },
+  {
+   "path": "site/tree.html",
+   "bytes": 1280,
+   "sha256": "f985468e30d9f3c049be19b5c26168789d2312e4c3e852df614ab4a783f779d6"
+  },
+  {
+   "path": "site/ui.html",
+   "bytes": 5090,
+   "sha256": "7687f55178f866b66b284aeb3d57b3859bbc63c8fac3da40619dc510d7e4677f"
+  },
+  {
+   "path": "site/vip-tour.html",
+   "bytes": 9109,
+   "sha256": "40d6d1732ccae118c0aff30c507bd5a22760d6a38c0a90ce9451db92d2c6b0ed"
+  },
+  {
+   "path": "site/welcome.html",
+   "bytes": 3226,
+   "sha256": "e535ba454a3361ca8d5e18bacd1444e091c365fa45040b6ccf33a799cfe6d2d2"
+  },
+  {
+   "path": "site/zen-bridge.css",
+   "bytes": 2885,
+   "sha256": "3c6c86b08a67e50ae8d0408fb5bd82efd4480a7fbc4f61c4623d8c0f499d82e6"
+  },
+  {
+   "path": "site/zen-flyin.js",
+   "bytes": 9047,
+   "sha256": "d6281088f828f73f09fe57a2daf7879a2e6e16114bf1a1f854b1523e62ef2977"
+  }
+ ],
+ "total_bytes": 16751353,
+ "file_count": 215,
+ "sqa": {
+  "private_absent": "PASS: listen-story/long/fix, room13, novel, pages100, sql, workflows excluded; PASSCODE_SHA256/hash 0; tts-room 0",
+  "gate_present": "PASS door stub site/listen-room.html + gate.js stub, no hash/tracks/titles",
+  "secret_scan": "sk/ghp/github_pat/private-key/xai 0; AKIA pattern only inside base64 media/templates (false positive)"
+ }
+}

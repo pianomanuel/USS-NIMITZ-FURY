@@ -1,0 +1,494 @@
+/* ==========================================================================
+   journey.css — The Journey Deck (a room that is also a deck)
+   USS-NIMITZ-FURY public site · rated E for everyone
+
+   WHY THIS FILE EXISTS
+   --------------------
+   Robert asked (Dec 18, 2026) to take the CSS and HTML ideas already
+   aboard and try them on a new room that is also a deck, reached from
+   the Bridge, for personal-journey use cases. This stylesheet is those
+   ideas gathered in one place so the Journey page can stay readable
+   and the Bridge page does not have to grow another inline <style>.
+
+   IDEAS REUSED (do not invent a new visual language)
+   -------------------------------------------------
+   1. Black-and-gold tokens from ship-design-system.css and bridge.html.
+      Gold is the only accent. Gold means "active" or "yours."
+   2. One angle everywhere: 14px clip-path parallelogram. Labels stay
+      horizontal and readable. clip-path shapes the tile; it never
+      slants the type. (Bridge "Slanted menu", Dec 5 / Dec 8, 2026.)
+   3. Drop-shadow, not box-shadow, on slanted panels. A box-shadow is
+      a rectangle and gets clipped; drop-shadow follows the slant.
+      (ship-design-system.css rule 5; index.html Bridge-menu tiles.)
+   4. Blank-button lesson: an active control's gold background AND its
+      dark label live in ONE rule, so they cannot split into an
+      unreadable pair. (ship-design-system.css rule 3.)
+   5. The gold nav-beam under the menu, same 14px angle, so the menu
+      reads as embedded into the room. (bridge.html .nav-beam.)
+   6. Large tap targets: 44px minimum, 48px on primary buttons.
+      (Bridge buttons; Languages Floor; Ani companion design.)
+   7. The room is the UI: one screen, large type, one clear next step.
+      (Ani design, Dec 8, 2026 — public, labelled as a journey deck,
+      not as a live companion.)
+   8. Two columns side by side: music and engineering.
+      (Life Resume / Starship Resume — Robert's own framing.)
+   9. Who-chooser chips (Me / Eve / the ship) from ship-design-system
+      .ship-who-chip — gold when ON, dark when OFF.
+  10. Visible focus rings, reduced-motion, no emoji on the public deck.
+  11. Starfield + nebula wash from the Bridge "visually stunning" pass,
+      kept quiet so the type stays the thing you read.
+
+   PUBLIC RULES THIS FILE OBEYS
+   ----------------------------
+   - Rated E. No private material, no private story titles, no private
+     photos, no family details.
+   - Listen stays gated; this deck never links a private path.
+   - Contrast: gold on black; dark gold-ink (#241a02) on gold.
+   ========================================================================== */
+
+/* --- 1. Tokens ------------------------------------------------------------
+   These match ship-design-system.css. The Journey page also links that
+   file, so the classes .ship-slant / .ship-beam / .ship-who-chip work.
+   Local aliases (--ink, --gold-soft) keep this page readable next to
+   bridge.html, which uses the same names. */
+:root {
+  --gold: #e3b93e;
+  --gold-bright: #f2d67e;
+  --gold-soft: #d9b45a;
+  --gold-dim: #8a6d2b;
+  --gold-ink: #241a02;
+  --ink: #0b0a08;
+  --panel: #14110c;
+  --panel-2: #1c1811;
+  --text: #f4ead0;
+  --muted: #b8a67a;
+  --line: #3a2f18;
+  --slant: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  /* Room under the last deck-nav so the fixed Eve dock cannot cover
+     those links. The deck-nav sits outside .wrap, so wrap padding
+     alone would not clear it. */
+  padding-bottom: 7rem;
+  color: var(--text);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  /* Nebula wash from the Bridge stunning pass: gold at the top, a
+     cooler glow at the edges, ink underneath. Quiet on purpose. */
+  background:
+    radial-gradient(1200px 700px at 75% -10%, rgba(227, 185, 62, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 10% 20%, rgba(80, 60, 160, 0.18), transparent 60%),
+    radial-gradient(700px 500px at 90% 85%, rgba(30, 90, 120, 0.14), transparent 60%),
+    var(--ink);
+}
+
+/* Starfield canvas sits behind the room, same as bridge.html. */
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.85;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 3rem;
+}
+
+a { color: var(--gold-soft); }
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  margin: 0.4rem 0 0.2rem;
+  letter-spacing: 0.04em;
+  /* Gold gradient title, same treatment as the Bridge h1. */
+  background: linear-gradient(92deg, #fff3cf, var(--gold) 55%, var(--gold-dim));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.5rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h3 {
+  margin: 0 0 0.4rem;
+  color: var(--gold-bright);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+p.lede { font-size: 1.12rem; color: var(--text); }
+.muted { color: var(--muted); }
+.kicker {
+  margin: 1.1rem 0 0;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+}
+
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border: 0;
+  margin: 1rem 0 1.4rem;
+}
+
+/* --- 2. Slanted menu ------------------------------------------------------
+   Same 14px angle as the Bridge. The current page is a <span class="here">
+   so it is not a link to itself. Labels stay uppercase and horizontal. */
+nav.main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.2rem 0 0;
+}
+
+nav.main a,
+nav.main span.here {
+  appearance: none;
+  display: inline-block;
+  text-decoration: none;
+  /* Fill and slant live on ::before so clip-path cannot clip the
+     keyboard focus outline on the control itself. */
+  background: transparent;
+  color: var(--gold-soft);
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.15rem;
+  min-height: 44px;
+  line-height: 1.4;
+  position: relative;
+  isolation: isolate;
+}
+
+nav.main a::before,
+nav.main span.here::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--panel-2);
+  border: 1px solid var(--gold-dim);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  /* drop-shadow follows the slant; box-shadow would be clipped. */
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+}
+
+nav.main a:hover {
+  color: var(--gold-bright);
+}
+
+nav.main a:hover::before {
+  border-color: var(--gold);
+}
+
+/* Blank-button lesson: gold fill AND dark label in this one rule. */
+nav.main span.here {
+  color: var(--gold-ink);
+}
+
+nav.main span.here::before {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.nav-beam {
+  height: 6px;
+  margin: 0.55rem 0 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-dim) 60%, transparent);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+/* --- 3. Buttons -----------------------------------------------------------
+   Gold primary, ghost secondary. Same slant, same 48px tap height.
+   Scope these rules to the Journey page controls. An unscoped
+   `button` rule would clip the persistent Eve dock: her orb is a
+   round <button>, and eve-persistent.css does not reset clip-path.
+   Who-chooser chips keep their own design-system look. */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.btn-row button,
+.recall button,
+.btn {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  /* Same lesson as the menu: keep clip-path off the control so the
+     focus outline stays visible for keyboard users. */
+  background: transparent;
+  color: var(--gold-ink);
+  border: 1px solid transparent;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+  padding: 0.65rem 1.2rem;
+  min-height: 48px;
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1.4;
+  position: relative;
+  isolation: isolate;
+}
+
+.btn-row button::before,
+.recall button::before,
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.btn-row button.ghost,
+.recall button.ghost,
+.btn.ghost {
+  color: var(--gold-soft);
+}
+
+.btn-row button.ghost::before,
+.recall button.ghost::before,
+.btn.ghost::before {
+  background: transparent;
+  border-color: var(--gold-dim);
+}
+
+.btn-row button:hover,
+.recall button:hover,
+.btn:hover { filter: brightness(1.08); }
+
+.btn-row button:disabled,
+.recall button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* --- 4. Glass cards -------------------------------------------------------
+   Bridge cards: translucent panel, gold hairline, inset highlight.
+   Used for the three journey stations and the two life columns. */
+.card,
+.station,
+.viewport-frame {
+  background: linear-gradient(160deg, rgba(255, 240, 200, 0.06), rgba(20, 17, 12, 0.92));
+  border: 1px solid var(--line);
+  padding: 0.9rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(242, 214, 126, 0.14);
+}
+
+.viewport-frame { margin: 1rem 0 0; padding: 0; }
+.viewport-frame img { display: block; width: 100%; height: auto; }
+.viewport-frame figcaption {
+  padding: 0.6rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* On a narrow screen the Eve dock sits in the lower-right corner.
+   Keep caption text clear of that orb. */
+@media (max-width: 640px) {
+  .viewport-frame figcaption { padding-right: 5.2rem; }
+}
+
+/* Three journey stations: memory, relationship, day. Auto-fill so a
+   phone stacks them and a wide screen keeps them in one row. */
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  /* clip-path on the station would clip descendant focus rings.
+     Paint the slant on ::before so the inner buttons keep a full outline. */
+  position: relative;
+  isolation: isolate;
+  clip-path: none;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+  /* The shared card rule still blurs the full rectangle. Turn that
+     off here so only the slanted ::before panel frosts the stars. */
+  backdrop-filter: none;
+}
+
+.station::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(255, 240, 200, 0.06), rgba(20, 17, 12, 0.92));
+  border: 1px solid var(--line);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  backdrop-filter: blur(6px);
+}
+
+.station-num {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.station-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+.card ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.card li { margin: 0.35rem 0; }
+
+/* --- 5. Who-chooser -------------------------------------------------------
+   Reuses the Me / Eve / ship idea from ship-design-system.css.
+   The ON chip is gold; the OFF chip is dark. JS toggles aria-pressed
+   and the --on class together so the blank-button lesson holds. */
+.who-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.6rem 0 0;
+}
+
+.ship-who-chip.journey-who {
+  font: inherit;
+  /* Design-system chips clip themselves; lift the slant onto ::before
+     so a keyboard focus ring is not cut off. */
+  position: relative;
+  isolation: isolate;
+  clip-path: none;
+  background: transparent;
+  border-color: transparent;
+  filter: none;
+}
+
+.ship-who-chip.journey-who::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #2c2740 0%, #17141f 100%);
+  border: 1px solid var(--line);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+.ship-who-chip.journey-who.ship-who-chip--on {
+  color: var(--gold-ink);
+}
+
+.ship-who-chip.journey-who.ship-who-chip--on::before {
+  background: linear-gradient(
+    180deg,
+    #ffe083 0%,
+    #ffd964 34%,
+    #e3b93e 62%,
+    #c1922c 100%
+  );
+  border-color: #96762a;
+}
+
+/* --- 6. One memory at a time ---------------------------------------------
+   Public recall, same spirit as the Mission page test: ask, then show.
+   No timer, no score penalty. Large type so the question is the room. */
+.recall {
+  margin-top: 0.6rem;
+}
+
+.recall-q {
+  font-size: 1.2rem;
+  color: var(--gold-bright);
+  min-height: 1.6em;
+  margin: 0.4rem 0;
+}
+
+.recall-a {
+  color: var(--gold-soft);
+  min-height: 1.4em;
+  margin: 0.4rem 0 0;
+}
+
+#journeySaid {
+  color: var(--gold-soft);
+  font-style: italic;
+  min-height: 1.4em;
+}
+
+/* --- 7. Focus and reduced motion -----------------------------------------
+   Outline sits on the unclipped control. The slant is painted on
+   ::before, so the ring stays visible while tabbing. */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+footer {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .station,
+  nav.main a,
+  nav.main span.here,
+  .btn-row button,
+  .recall button,
+  .btn {
+    transition: none;
+  }
+}

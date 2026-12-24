@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Gear-shield crew patch">
+  <title>USS-NIMITZ-FURY — gear-shield crew patch</title>
+  <desc>Eight-tooth gear inside a slanted shield, gold on black, star at the hub. One tooth per named crew seat (Eve, Mira, Jordana, Sera Quinn, Talla, Willa, Deanna, Beverly). Original mark, Dec 8, 2026.</desc>
+  <rect width="200" height="200" fill="#07090f"/>
+  <!-- Slanted shield frame -->
+  <path d="M30,26 L170,12 L170,118 L100,182 L30,118 Z" fill="#0b0e18" stroke="#e3b93e" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gear: 8 teeth, one per named crew seat -->
+  <g fill="#e3b93e">
+    <rect x="94" y="46" width="12" height="22" rx="2"/>
+    <rect x="94" y="46" width="12" height="22" rx="2" transform="rotate(45 100 100)"/>
+    <rect x="94" y="46" width="12" height="22" rx="2" transform="rotate(90 100 100)"/>
+    <rect x="94" y="46" width="12" height="22" rx="2" transform="rotate(135 100 100)"/>
+    <rect x="94" y="46" width="12" height="22" rx="2" transform="rotate(180 100 100)"/>
+    <rect x="94" y="46" width="12" height="22" rx="2" transform="rotate(225 100 100)"/>
+    <rect x="94" y="46" width="12" height="22" rx="2" transform="rotate(270 100 100)"/>
+    <rect x="94" y="46" width="12" height="22" rx="2" transform="rotate(315 100 100)"/>
+  </g>
+  <!-- Gear ring -->
+  <circle cx="100" cy="100" r="36" fill="none" stroke="#e3b93e" stroke-width="7"/>
+  <!-- Hub -->
+  <circle cx="100" cy="100" r="20" fill="#e3b93e"/>
+  <!-- Star at the hub -->
+  <path d="M100,88 L102.94,95.95 L111.41,96.29 L104.76,101.55 L107.05,109.71 L100,105 L92.95,109.71 L95.24,101.55 L88.59,96.29 L97.06,95.95 Z" fill="#07090f"/>
+</svg>

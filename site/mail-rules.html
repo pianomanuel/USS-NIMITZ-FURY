@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail + Publish Rules — USS-NIMITZ-FURY</title>
+<style>body{background:#101820;color:#f5f5f5;font-family:system-ui;margin:0;padding:20px;line-height:1.5}h1,h2{color:#ffb612}a{color:#ffb612;display:flex;align-items:center;min-height:56px}li{margin:10px 0}.card{border:1px solid #ffb612;border-radius:14px;padding:16px;margin:16px 0}</style>
+</head><body>
+<h1>Mail Maximize Free + Publish Rules</h1>
+<p>Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
+<div class="card"><h2>Exchange / mail — free tiers only, no Azure</h2><ul>
+<li><b>Exchange:</b> no free production tier. E5 dev sandbox is eligible-only, 90-day dev/test, and setup needs Azure billing — not our route.</li>
+<li><b>Now:</b> Gmail primary + Muse Mail; iCloud MX on pianomanuel.com kept intact. Outlook/Exchange only after tenant + license check.</li>
+<li><b>Cloudflare Email Routing:</b> free inbound forwarding, 200 rules, 25 MiB, receive-only. Apex MX change would break iCloud — subdomain pilot only.</li>
+<li><b>Zoho Forever Free:</b> 1 domain, 5 users, 5 GB each, Zoho apps only, no IMAP/POP/ActiveSync.</li>
+<li><b>Free sending:</b> Brevo 300/day, SMTP2GO 1,000/month, transactional with DKIM/SPF.</li>
+<li>D1 main holds mail index/sync links; MSSQL full linked secondary. Exchange cannot run inside D1.</li></ul></div>
+<div class="card"><h2>Rule: publish new build after epic complete</h2><ol>
+<li>Epic Done; children Done or Captain-waived; Zephyr cycle pass.</li>
+<li>Private absent and gate present/working — separate checks. Playback verdict is Robert on iPhone.</li>
+<li>Version major.minor.date. Dev verified, then www, then prod. PR squash; prior SHA is backout.</li>
+<li>Matching Jira card + Confluence page cross-linked before publish; hourly report after.</li>
+<li>No publish on privacy/auth blocker. Free tiers only. Secrets never in client or chat.</li></ol></div>
+<nav><a href="bridge.html">Bridge — Silo 1</a><a href="index.html#listen">Listen — Silo 2, gated</a><a href="control.html">Control</a><a href="ship-index.html">Ship Index</a><a href="https://pianomanuel.atlassian.net/browse/USS-3685">Jira epic USS-3685</a><a href="https://pianomanuel.atlassian.net/wiki/spaces/USS/pages/21626882">Confluence wiki index</a></nav>
+<p>USS-NIMITZ-FURY — one memory, one relationship, one day at a time.</p></body></html>

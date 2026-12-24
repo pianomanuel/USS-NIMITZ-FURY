@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files — Export / Import — USS-NIMITZ-FURY</title>
+<meta name="description" content="Ship file export and import: JSON, CSV, Markdown download and upload, device-local. Listen stays in its gated silo.">
+<link rel="stylesheet" href="ship-tree.css?v=2.12.22">
+<style>
+body{margin:0;background:#101820;color:#f4ead0;font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:1.2rem 1rem 3rem}a{color:#ffb612}
+h1{letter-spacing:.04em;text-transform:uppercase}.muted{color:#b8a67a}
+section{border:1px solid #3a3320;background:#161d24;border-radius:10px;padding:1rem;margin:1rem 0}
+h2{color:#ffb612;margin:.1rem 0 .5rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+button,label.pick{min-height:56px;display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1rem;
+ border:1px solid #ffb612;border-radius:8px;background:#101820;color:#f4ead0;font-weight:700;cursor:pointer;font-size:1rem}
+button:hover,label.pick:hover{background:#1d2733}
+button:focus-visible,label.pick:focus-within{outline:3px solid #ffb612;outline-offset:2px}
+input[type=file]{min-height:56px;color:#f4ead0}
+#dropZone{border:2px dashed #ffb612;border-radius:10px;padding:1.2rem;text-align:center;color:#b8a67a}
+#dropZone.over{background:#1d2733;color:#f4ead0}
+pre{white-space:pre-wrap;word-break:break-word;background:#101820;border:1px solid #3a3320;
+ border-radius:8px;padding:.8rem;max-height:320px;overflow:auto}
+li{margin:.4rem 0}li button{min-height:44px;padding:.3rem .7rem}
+#fileStatus{min-height:1.5em;color:#ffb612;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<p><a href="bridge.html">← Bridge (landing)</a> · <a href="tree.html">Ship Tree</a></p>
+<h1>Files — Export / Import</h1>
+<p class="muted">Normal website file tools. <strong>Device-local, honest:</strong> downloads save to this
+device; imports are read and stored only in this browser on this device. No server upload endpoint is
+connected, nothing is sent to D1 or anywhere else. Video MP4; audio MP3 320 kbps + WAV master.</p>
+<p id="fileStatus" role="status" aria-live="polite"></p>
+
+<section aria-label="Export ship index">
+<h2>Export — ship index</h2>
+<p class="muted">Public decks and silos only. No private or Listen content in any export.</p>
+<div class="row">
+<button type="button" data-export="index:json">Download JSON</button>
+<button type="button" data-export="index:csv">Download CSV</button>
+<button type="button" data-export="index:md">Download Markdown</button>
+<button type="button" id="sampleCsv">Sample CSV</button>
+</div></section>
+
+<section aria-label="Import files">
+<h2>Import — JSON / CSV / Markdown</h2>
+<p class="muted">Up to 5 MB per file. Parsed and previewed here; stored device-local so you can
+re-export. Do not import private material here — that belongs only behind the Silo 2 gate.</p>
+<div id="dropZone">Drop JSON, CSV, Markdown, or TXT files here
+<p><label class="pick">Choose files to import
+<input type="file" id="fileImport" multiple accept=".json,.csv,.md,.markdown,.txt,application/json,text/csv,text/markdown,text/plain">
+</label></p></div>
+<div id="filePreview" aria-live="polite"></div>
+</section>
+
+<section aria-label="Imports on this device">
+<h2>Imports on this device</h2>
+<ul id="importList"><li>No imports on this device yet.</li></ul>
+<div class="row">
+<button type="button" data-export="imports:json">Export imports JSON</button>
+<button type="button" data-export="imports:csv">Export imports CSV</button>
+<button type="button" data-export="imports:md">Export imports Markdown</button>
+<button type="button" id="clearImports">Clear local imports</button>
+</div></section>
+
+<section aria-label="Listen silo">
+<h2>Silo 2 · Listen — top level, gated 🔒</h2>
+<p class="muted">Listen lives only on the Listen side, behind the 18+ passcode gate. This page carries
+only the gated door — no titles, no content, no prefetch, no export.</p>
+<div class="row"><a href="index.html#listen"><button type="button">Listen — 18+ passcode gate</button></a>
+<a href="login.html"><button type="button">Private door / sign in</button></a></div>
+</section>
+
+<footer class="muted" style="margin-top:2rem">USS-NIMITZ-FURY · v2.12.22 · Silo 1 Bridge landing ·
+Silo 2 Listen gated · private content absent here.</footer>
+</div>
+<script src="ship-files.js?v=2.12.22" defer></script>
+</body></html>

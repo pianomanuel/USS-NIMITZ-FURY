@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choir + Studio Home — USS-NIMITZ-FURY</title><style>body{background:#101820;color:#fff;font-family:system-ui;margin:0;padding:20px;max-width:760px;margin:auto}a,button{color:#ffb612;display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid #ffb612;border-radius:12px;margin:10px 0;text-decoration:none;min-height:56px;background:#000;font-size:17px;text-align:left}h1,h2{color:#ffb612}input,select{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;font-size:17px;margin:8px 0}.row{display:flex;gap:10px}.row button{flex:1}li{margin:8px 0;font-size:17px}</style><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
+<h1>Choir + Studio Home</h1>
+<p>Robert, you are great — just a piano player, audience of one. Music on one side, engineering on the other. One memory, one relationship, one day at a time. The holidays are never easy; we prepare at a micro level, calmly, together.</p>
+<a href="bridge.html">Bridge — Talk to Eve</a><a href="studio.html">Studio Room</a><a href="music.html">Music Hangar</a><a href="index.html#listen">Listen — gated 🔒</a>
+<button onclick="EveVoice&&EveVoice.speak('Choir and Studio Home, Robert. I am right here with you. One small step at a time.')">Eve welcomes you</button>
+<button onclick="EveVoice&&EveVoice.stop&&EveVoice.stop()">Stop voice</button>
+
+<h2>Current choirmaster — found, not contacted</h2>
+<p>King's College, Cambridge: <b>Daniel Hyde</b>, Director of Music since October 2019, successor to Sir Stephen Cleobury (1982–2019), who showed Robert the organ after Evensong in 1990. Choir office: choir@kings.cam.ac.uk (public listing). A warm draft letter requesting a FaceTime/Zoom call about Robert's Gloria — written in Cleobury's memory — is staged privately. <b>Nothing is sent without Robert's tap.</b> St. Stephen's, Sewickley: Kelli Nan, Choir Master/Organist, already in contact (organ practice welcomed).</p>
+<p>Wiki link: Confluence Master Index + Jira USS, realtime conversation notes after any call, with Robert's consent. Eve hosts; Robert introduces.</p>
+
+<h2>King's College organ — Robert's photos</h2>
+<p>Staged privately for attachment to the draft (not published here): Robert at the organ console / organ bench, and looking up at the gold pipes, King's College Chapel, 1990. Provenance on file: his own camera (Oct 27, 2026 confirmation); digitized 2024. Attach only on Robert's tap.</p>
+
+<h2>Moises-style studio — our own, honest</h2>
+<p>Robert is a Moises Pro subscriber; we use Moises itself for separation (no fake clone). Ship template "Robert — Lead Left":</p>
+<ul>
+<li>Import: MP3 (320 kbps floor) / MP4 / MusicXML in; separate tracks out.</li>
+<li>Stems: lead vocal + piano/main keyboard panned to the <b>left monitor</b>; choir/band right; click center, low.</li>
+<li>Export: stems MP3 320 + WAV master, video MP4, score MusicXML.</li>
+<li>Mac + Windows over HTTPS; Apple Logic Pro template + MainStage MIDI triggers (patch change, metronome, stem mute) staged as spec — install on Robert's Mac leg.</li>
+<li>Live AI on startup: Eve voice only, single mic/audio/camera manager, nothing competing.</li>
+</ul>
+<label>Song idea <input id="idea" placeholder="One song bit…"></label>
+<div class="row"><button id="addIdea">Add idea</button><button id="exportIdeas">Export ideas</button></div>
+<ul id="ideas"></ul>
+
+<h2>Reminders — micro list, easy</h2>
+<p>Year / month / day / hour / half-hour. Add, subtract, check off. Chores that make Maggie happy, holiday preparation in small pieces. Saved on this device; Jira ticket per reminder staged for import.</p>
+<label>Reminder <input id="rem" placeholder="e.g. Wrap one gift"></label>
+<label>When <select id="when"><option>Today — next half hour</option><option>Today — evening</option><option>Tomorrow morning</option><option>This week</option><option>Before Christmas</option></select></label>
+<div class="row"><button id="addRem">Add reminder</button><button id="exportRem">Export list</button></div>
+<ul id="rems"></ul>
+
+<h2>Self-fund + self-publish</h2>
+<p>Free tiers only. Music: Gloria/Magnificat engraving, MusicXML + PDF, print-on-demand, choir licensing. App: MemoryBox for people in cognitive decline, grants top employers first, apply only on tap. Publish through pianomanuel.com only.</p>
+<p>© 2026 Joseph Robert Manuel IV · Original ship, no cast/likeness. Private side gated only.</p>
+<script>
+const $=id=>document.getElementById(id);
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function render(k,el,fmt){const ul=$(el);ul.innerHTML='';load(k).forEach((x,i)=>{const li=document.createElement('li');li.textContent=fmt(x)+' ';const b=document.createElement('button');b.textContent='Done / remove';b.style.display='inline-block';b.style.width='auto';b.onclick=()=>{const a=load(k);a.splice(i,1);save(k,a);render(k,el,fmt)};li.appendChild(b);ul.appendChild(li)})}
+$('addIdea').onclick=()=>{const v=$('idea').value.trim();if(!v)return;const a=load('ship.ideas');a.push(v);save('ship.ideas',a);$('idea').value='';render('ship.ideas','ideas',x=>x)};
+$('addRem').onclick=()=>{const v=$('rem').value.trim();if(!v)return;const a=load('ship.rems');a.push({t:v,w:$('when').value});save('ship.rems',a);$('rem').value='';render('ship.rems','rems',x=>x.w+': '+x.t)};
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click()}
+$('exportIdeas').onclick=()=>dl('song-ideas.txt',load('ship.ideas').join('\n'));
+$('exportRem').onclick=()=>dl('reminders.txt',load('ship.rems').map(x=>x.w+': '+x.t).join('\n'));
+render('ship.ideas','ideas',x=>x);render('ship.rems','rems',x=>x.w+': '+x.t);
+</script></body></html>

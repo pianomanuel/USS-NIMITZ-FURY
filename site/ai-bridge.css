@@ -1,0 +1,20 @@
+/* ai-bridge.css — AI Bridge command console v16.6.0, black-and-gold */
+.ai-bridge{border:1px solid rgba(212,175,55,.55);border-radius:18px;padding:1.1rem;margin:1.2rem 0;background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(0,0,0,.55) 55%);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.ai-bridge h2{margin:.1rem 0 .4rem}
+.ai-bridge .ab-sub{opacity:.85;margin:.2rem 0 .8rem}
+.ab-row{display:flex;gap:.55rem;flex-wrap:wrap}
+.ab-row input[type=text]{flex:1 1 260px;min-height:48px;border-radius:12px;border:1px solid rgba(212,175,55,.6);background:rgba(0,0,0,.65);color:inherit;padding:.7rem .9rem;font-size:1rem}
+.ab-row button,.ab-chips button{min-height:48px;border-radius:12px;border:1px solid rgba(212,175,55,.7);background:rgba(212,175,55,.14);color:inherit;padding:.65rem 1rem;cursor:pointer;font-size:.98rem}
+.ab-row button:hover,.ab-chips button:hover{background:rgba(212,175,55,.28)}
+.ab-row button:focus-visible,.ab-chips button:focus-visible,.ab-row input:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
+.ab-chips{display:flex;gap:.45rem;flex-wrap:wrap;margin:.75rem 0 0}
+.ab-chips button{min-height:44px;padding:.45rem .8rem;border-radius:999px}
+.ab-out{margin:.9rem 0 0;padding:.85rem 1rem;border-left:4px solid #d4af37;background:rgba(0,0,0,.45);border-radius:0 12px 12px 0;min-height:3.2em;line-height:1.55}
+.ab-out a{color:#f3d27a}
+.ab-status{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;font-size:.9rem;opacity:.92}
+.ab-dot{display:inline-block;width:.65em;height:.65em;border-radius:50%;background:#888;margin-right:.35em}
+.ab-dot.ok{background:#7ee787}.ab-dot.bad{background:#ff7b72}
+.crew-highlight{outline:3px solid #d4af37!important;outline-offset:3px;transition:outline-color .4s}
+@media (prefers-reduced-motion:reduce){.crew-highlight{transition:none}}
+@media (max-width:640px){.ab-row>*{flex:1 1 100%}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

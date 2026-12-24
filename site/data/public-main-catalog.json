@@ -1,0 +1,51 @@
+{
+  "catalog": "uss-public-main",
+  "title": "USS-NIMITZ-FURY public main catalog",
+  "scope": "public-metadata-only",
+  "rating": "E",
+  "updated": "2026-12-19",
+  "note": "Read-only public catalog for Mac, iPhone, and iPad. No credentials. No private rows.",
+  "connection": {
+    "method": "GET",
+    "path": "data/public-main-catalog.json",
+    "auth": "none",
+    "writes": false
+  },
+  "floors": [
+    {
+      "id": "library",
+      "title": "Library",
+      "station": "library.html",
+      "rooms": [
+        { "id": "library-shelves", "title": "Library shelves", "href": "pages100/pages/library.html" },
+        { "id": "music-studio", "title": "Music Studio", "href": "music-studio.html" }
+      ]
+    }
+  ],
+  "studio": {
+    "room": "music-studio.html",
+    "audio": [
+      {
+        "id": "studio-etude",
+        "title": "Studio Etude",
+        "href": "media/studio/studio-etude.mp3",
+        "type": "audio/mpeg",
+        "note": "Original public etude for this room. Not a gated Listen track."
+      }
+    ],
+    "video": [
+      {
+        "id": "studio-slate",
+        "title": "Studio Slate",
+        "href": "media/studio/studio-slate.mp4",
+        "type": "video/mp4",
+        "poster": "media/studio/studio-slate.jpg",
+        "note": "Original public slate. H.264 + AAC for Safari on Mac, iPhone, and iPad."
+      }
+    ]
+  },
+  "blocked": {
+    "privateMainDatabase": true,
+    "reason": "A private main database needs a server-side gate and credentials. Those must never ship in this public client."
+  }
+}

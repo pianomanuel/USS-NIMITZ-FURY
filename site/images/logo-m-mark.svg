@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="MemoryBox M mark">
+  <title>MemoryBox — M mark</title>
+  <desc>Gold M inside a slanted shield, black field, gold edge. The shield top edge uses the ship's 14px slant. Original mark for the USS-NIMITZ-FURY / MemoryBox, Dec 8, 2026.</desc>
+  <rect width="200" height="200" fill="#07090f"/>
+  <!-- Slanted shield frame: top edge cut at the ship's slant -->
+  <path d="M30,26 L170,12 L170,118 L100,182 L30,118 Z" fill="#0b0e18" stroke="#e3b93e" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gold M, single stroke, round joins -->
+  <path d="M62,132 L62,72 L100,112 L138,72 L138,132" fill="none" stroke="#e3b93e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright highlight on the M's left leg -->
+  <path d="M62,132 L62,72" fill="none" stroke="#ffd964" stroke-width="11" stroke-linecap="round"/>
+  <!-- Gold beam under the M -->
+  <path d="M70,150 L130,144" stroke="#a8842f" stroke-width="3" stroke-linecap="round"/>
+</svg>

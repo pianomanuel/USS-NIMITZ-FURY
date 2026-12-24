@@ -1,0 +1,18 @@
+/* eve-three-questions.js — Eve asks patient=user 3 dynamic questions. Answers page-memory only. */
+(function(){'use strict';if(document.getElementById('eve-3q'))return;
+var st=document.createElement('style');st.textContent='#eve-3q{margin:24px 0;padding:20px;background:#101010;border:1px solid #d4af37;border-radius:18px;color:#f5e6b8;font-family:system-ui}#eve-3q h2{color:#d4af37;margin:0 0 8px}#eve-3q p{font-size:18px;line-height:1.45}#eve-3q .q{font-size:22px;color:#fff}#eve-3q button,#eve-3q a.go{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:56px;margin:10px 0;padding:12px 16px;background:#1b1b1b;color:#fff;border:1px solid #d4af37;border-radius:14px;font-size:19px;text-decoration:none;cursor:pointer}#eve-3q button:active{transform:scale(.98);background:#2a230f}#eve-3q small{color:#ccc}';document.head.appendChild(st);
+var box=document.createElement('section');box.id='eve-3q';box.setAttribute('aria-label','Eve asks three questions');
+(document.querySelector('main')||document.body).appendChild(box);
+var answers=[];
+function speak(t){if(window.EveVoice&&EveVoice.speak)EveVoice.speak(t);}
+function intro(){answers=[];box.innerHTML='<h2>Eve asks you</h2><p>Three quick questions, Robert. I will point you to the right deck.</p><button type="button" id="eve-3q-start">Start — question 1 of 3</button><small>Answers stay on this page only. Nothing saved or sent.</small>';document.getElementById('eve-3q-start').onclick=function(){ask(0);};}
+function questions(){var m=answers[0];var q2=m==='hard'?{q:'What would feel gentle right now?',choices:[['Music I know','music'],['My journey, slowly','journey'],['Just talk with Eve','talk']]}:m==='good'?{q:'What shall we remember or build today?',choices:[['A music memory','music'],['My journey','journey'],['Search the ship','search']]}:{q:'What would help you remember today?',choices:[['Music','music'],['Journey timeline','journey'],['Crew and ship','crew']]};
+return[{q:'How are you feeling right now?',choices:[['Good','good'],['Okay','okay'],['Hard today','hard']]},q2,{q:'How can I help next?',choices:[['Listen — gated','listen'],['General chat with Eve','talk'],['Captain\u2019s Chair menu','chair']]}];}
+function ask(i){var it=questions()[i];speak(it.q);box.innerHTML='<h2>Eve asks you</h2><p><small>Question '+(i+1)+' of 3</small></p><p class="q">'+it.q+'</p>'+it.choices.map(function(c,n){return '<button type="button" data-v="'+c[1]+'">'+(n+1)+'. '+c[0]+'</button>';}).join('');
+Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){answers[i]=b.getAttribute('data-v');if(i<2)ask(i+1);else result();};});}
+function result(){var decks={music:['Music Hangar','/music.html'],journey:['Journey','/journey.html'],talk:['Talk to Eve — Bridge','/bridge.html'],search:['Eve Search — Bridge','/bridge.html'],crew:['Crew','/crew.html'],listen:['Listen — gated 18+','/index.html#listen'],chair:['Captain\u2019s Chair','/captains-chair.html']};
+var seen={},links=[];[answers[1],answers[2],'chair'].forEach(function(k){if(!seen[k]){seen[k]=1;links.push(decks[k]);}});
+var line=answers[0]==='hard'?'I hear you, Robert. One memory, one relationship, one day at a time. Start here.':'Thank you, Robert. Here is your path on the ship.';speak(line);
+box.innerHTML='<h2>Your path, Robert</h2><p class="q">'+line+'</p>'+links.map(function(l){return '<a class="go" href="'+l[1]+'">'+l[0]+'</a>';}).join('')+'<button type="button" id="eve-3q-again">Ask me again</button><small>Answers were not saved or sent.</small>';
+document.getElementById('eve-3q-again').onclick=intro;}
+intro();})();

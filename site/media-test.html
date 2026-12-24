@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ship Media — USS-NIMITZ-FURY</title><style>body{background:#101820;color:#f5f0e1;font-family:system-ui;margin:0;padding:20px}main{max-width:760px;margin:auto}h1{color:#ffb612;font-weight:300}button{display:block;width:100%;min-height:56px;margin:.6rem 0;background:#000;color:#ffb612;border:1px solid #ffb612;border-radius:12px;font-size:1.05rem}video{width:100%;border-radius:12px;background:#000}.card{border:1px solid #ffb61255;border-radius:14px;padding:16px}a{color:#ffb612}</style></head><body><main>
+<h1>Ship Media</h1><p>She is a lady, Robert: one voice, one ear, one eye at a time. A new call gracefully replaces the old — never competing with herself.</p>
+<div class="card"><p id="state">State: quiet.</p>
+<button id="speak">Eve speaks</button>
+<button id="listen">Listen (mic)</button>
+<button id="camera">Camera on</button>
+<button id="stop">Stop all</button>
+<video id="view" autoplay playsinline muted></video>
+<p id="heard"></p></div>
+<p><a href="bridge.html">Bridge</a> · <a href="index.html#listen">Listen — gated 🔒</a></p>
+</main><script src="eve-voice.js"></script><script src="ship-media.js"></script><script>
+var st=document.getElementById('state');
+function show(){st.textContent='State: '+JSON.stringify(ShipMedia.state())}
+document.getElementById('speak').onclick=function(){ShipMedia.speak("Welcome aboard, Robert. I'm Eve, and I'm right here with you.");show()};
+document.getElementById('listen').onclick=function(){var ok=ShipMedia.listen(function(t){document.getElementById('heard').textContent='Heard: '+t;show()},function(){document.getElementById('heard').textContent="Didn't catch that.";show()});if(!ok)document.getElementById('heard').textContent='Listening not offered here. Type on the Bridge.';show()};
+document.getElementById('camera').onclick=function(){ShipMedia.camera().then(function(s){document.getElementById('view').srcObject=s;show()}).catch(function(){st.textContent='Camera not available or not allowed.'})};
+document.getElementById('stop').onclick=function(){ShipMedia.stopAll();document.getElementById('view').srcObject=null;show()};
+show();
+</script></body></html>

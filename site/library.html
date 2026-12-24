@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  library.html — the Library floor station (USS-NIMITZ-FURY, public site)
+  The Library is where we build. Music Studio sits on this floor because
+  a studio is a making room, and Listen stays on its own gated deck.
+  Each room on this floor has a linked control at this station.
+  Public page, rated E. Private decks stay behind their own door.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Library Floor — USS-NIMITZ-FURY</title>
+<link rel="icon" href="images/logo-m-mark.svg" type="image/svg+xml" />
+<meta name="description" content="Library floor station of the USS-NIMITZ-FURY. Rooms on this floor: Library shelves and Music Studio." />
+<style>
+  /* Minimal black and gold, same language as the other public floors. */
+  body { background:#07080c; color:#f3e9cf; font-family:Georgia,serif; margin:0; padding:24px; line-height:1.6; }
+  h1,h2 { color:#d4af37; }
+  a { color:#d4af37; }
+  .card { border:1px solid #d4af3766; border-radius:14px; padding:18px; margin:16px 0; background:#10121a; }
+  .station { display:flex; flex-wrap:wrap; gap:12px; }
+  .station a.room {
+    display:inline-block; min-height:48px; padding:12px 18px;
+    border:1px solid #d4af37; border-radius:10px; text-decoration:none;
+    background:#1a1d2a; color:#f3e9cf;
+  }
+  .station a.room strong { color:#ffe9a8; display:block; }
+  .small { opacity:.8; font-size:14px; }
+  li { margin:8px 0; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a> ·
+  <a href="bridge.html">Bridge</a> ·
+  <a href="learn.html">Languages Floor</a> ·
+  <a href="library.html">Library Floor</a> ·
+  <a href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="crew.html">Crew Rooms</a> ·
+  <a href="chat.html">Talk to Eve</a>
+</nav>
+
+<h1>Library Floor</h1>
+<p>The Library is where we build: wiki volumes, ship's log, indexes, and the rooms that belong on this deck. One room at a time.</p>
+
+<!-- Deck station menu: every room on this floor has a linked control. -->
+<div class="card">
+  <h2>Library station</h2>
+  <p>Choose a room on this floor.</p>
+  <div class="station" role="navigation" aria-label="Library floor rooms">
+    <a class="room" href="pages100/pages/library.html">
+      <strong>Library shelves</strong>
+      Wiki volumes, indexes, and the hundred-page Library.
+    </a>
+    <a class="room" href="music-studio.html">
+      <strong>Music Studio</strong>
+      Public audio and video, plus the Mac and iOS catalog connection.
+    </a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Floors of the ship</h2>
+  <ul>
+    <li><strong>Bridge</strong> — the Alpha, crew of 12</li>
+    <li><strong>Library</strong> — where we build; Music Studio is on this floor</li>
+    <li><strong>Languages Floor</strong> — Spanish first</li>
+    <li><strong>Memory</strong> — timeline of a life</li>
+    <li>Listen stays gated. Private decks stay private.</li>
+  </ul>
+</div>
+
+<p class="small">USS-NIMITZ-FURY · Public page · Library floor station</p>
+
+<!-- Same ship-decks menu the other public pages carry, so this station
+     stays one tap from the rest of the public site. -->
+<nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
+<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
+</nav>
+<footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body>
+</html>

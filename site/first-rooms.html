@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Rooms — Bridge, then Listen — USS-NIMITZ-FURY</title>
+<meta name="description" content="Foundation order: Silo 1 the Bridge first, Silo 2 the gated Listen Room beside it.">
+<link rel="prefetch" href="deck1.html"><link rel="prefetch" href="bridge.html">
+<style>
+*{box-sizing:border-box}body{background:#05080d;color:#fff;font-family:system-ui;margin:0;padding:16px;max-width:860px;margin:auto}
+h1,h2{color:#ffb612}a,button{color:#ffb612;display:flex;align-items:center;width:100%;padding:16px;border:1px solid #ffb612;border-radius:12px;margin:8px 0;text-decoration:none;min-height:56px;background:#101820;font-size:17px;text-align:left;cursor:pointer}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:#05080d;padding:8px 0}.bar>*{flex:1;justify-content:center;text-align:center}
+.card{border:1px solid #ffb612;border-radius:16px;padding:16px;margin:16px 0;background:#101820}
+details{border:1px solid #554411;border-radius:12px;padding:12px;margin:12px 0}summary{min-height:56px;display:flex;align-items:center;cursor:pointer;color:#ffb612;font-size:17px}
+</style><script src="eve-voice.js"></script><script src="ship-media.js"></script><link rel="stylesheet" href="ship-design.css"></head><body><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
+<nav class="bar" aria-label="First rooms"><a href="deck1.html">1 · Bridge</a><a href="listen-room.html">2 · Listen</a><button id="stop" type="button">Stop</button></nav>
+<h1>First Rooms</h1>
+<p>Foundation first, Robert: the Bridge, then the gated Listen Room. Two top silos, side by side — the private side is never underneath the Bridge, and nothing private is prefetched or shown here.</p>
+
+<section class="card" aria-label="Silo 1 Bridge">
+<h2>1 · The Bridge — Silo 1, first</h2>
+<p>Deck 1 is the landing after the fly-in and login. Eve is live onboard there; the control panel lives only on the Bridge.</p>
+<a href="deck1.html">Deck 1 — fly in, land facing Eve</a>
+<a href="bridge.html">Bridge — Talk to Eve</a>
+<button id="eveBridge" type="button">Eve: why the Bridge is first</button>
+<details><summary>Bridge rule</summary><p>Public and clean. Story, General Chat, Search, decks, and the control panel. Private speech stays behind the 18+ Captain passcode gate.</p></details>
+</section>
+
+<section class="card" aria-label="Silo 2 Listen Room gated">
+<h2>2 · Listen Room — Silo 2, gated</h2>
+<p>Room 13, Floor 13. A top-level door beside the Bridge. 18+ affirmation and Captain passcode open it; remember this device for 30 days if you choose. No titles, no media, and no private content load before unlock.</p>
+<a href="listen-room.html">Listen Room door — gated</a>
+<a href="listen-room.html">Room 13 — design and redundancy</a>
+<button id="eveListen" type="button">Eve: how the door works</button>
+<details><summary>Gate rule</summary><p>Wrong passcode: door stays closed. Right passcode: only then does the room open. Anyone holding a remembered device within 30 days can open it — that is the plain trade of remember-device.</p></details>
+</section>
+
+<p>One memory, one relationship, one day at a time. © 2026 Joseph Robert Manuel IV · Original ship, original crew.</p>
+<script>
+function say(t){if(window.ShipMedia&&ShipMedia.speak)ShipMedia.speak(t);else if(window.EveVoice&&EveVoice.speak)EveVoice.speak(t);}
+document.getElementById('eveBridge').onclick=function(){say('The Bridge is first, Robert. Deck 1, fly in, land facing me. I am right here with you.');};
+document.getElementById('eveListen').onclick=function(){say('The Listen Room is second, beside the Bridge, never underneath it. Eighteen plus and your Captain passcode open the door. Nothing private loads before unlock.');};
+document.getElementById('stop').onclick=function(){if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();else if(window.EveVoice&&EveVoice.stop)EveVoice.stop();};
+</script></body></html>

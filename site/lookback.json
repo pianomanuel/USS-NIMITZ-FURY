@@ -1,0 +1,41 @@
+{
+  "version": "16.5.0",
+  "entries": [
+    {
+      "era": "Past conversations",
+      "count": 780,
+      "what": "Imported conversation tickets USS-1884\u20132664, labelled past-conv-780",
+      "where": "Jira USS"
+    },
+    {
+      "era": "Command ledger",
+      "count": 79,
+      "what": "Dec 8 orders ledger; 47 unticketed then filed as sprint packs USS-2707\u20132727",
+      "where": "Confluence Past Commands"
+    },
+    {
+      "era": "Dec 9\u201315 commands",
+      "count": 22,
+      "what": "Publish, gate, wiki, archive, MemoryBox, consolidation orders",
+      "where": "Confluence Vol 3"
+    },
+    {
+      "era": "Wiki",
+      "count": 9,
+      "what": "Volumes 0\u20138 + Ship's Log, updated v16.3",
+      "where": "Confluence USS / USS-2736"
+    },
+    {
+      "era": "Web Archive",
+      "count": 4549,
+      "what": "Private archive items \u2014 count only on public ship, contents stay private",
+      "where": "Private"
+    },
+    {
+      "era": "Dec 16",
+      "count": 12,
+      "what": "Crew connected, Atlassian one survivor, domain verified, mirror x3, Eve Animate, Bugbot 6 fixed",
+      "where": "Ship v16.4"
+    }
+  ]
+}

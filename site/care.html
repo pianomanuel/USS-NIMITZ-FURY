@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Import &amp; Care Deck — USS-NIMITZ-FURY</title>
+<style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#f5f1e6;--mut:#b9c0c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:16px;max-width:860px;margin:auto}
+h1{color:var(--gold);font-size:1.6rem;margin:.2em 0}h2{color:var(--gold);font-size:1.1rem}
+a{color:var(--gold)}button,input,select{min-height:56px;font-size:1.05rem;border-radius:12px;border:1px solid var(--gold);background:#1a242f;color:var(--ink);padding:10px 14px}
+button:active{background:var(--gold);color:#101820}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.row>*{flex:1 1 150px}
+details{border:1px solid #33404d;border-radius:12px;padding:6px 14px;margin:12px 0}summary{min-height:56px;display:flex;align-items:center;cursor:pointer;color:var(--gold);font-weight:600}
+.small{color:var(--mut);font-size:.92rem}label{display:block;margin:12px 0 4px}
+input[type=range]{width:100%}.val{color:var(--gold);font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #33404d;padding:8px;text-align:left}
+</style></head><body>
+<h1>🎼 Music Import &amp; Care Deck</h1>
+<p>Scan the sheet music in. Organize every letter and document. Set the room calm — spa-quiet, Zen levels, Eve's voice clear on top. And keep appointments, doctors, and health records provisioned properly, with the patient's permission first, always. <strong>Nothing private lives on this public page</strong> — health data belongs behind the gated door and in the private database only.</p>
+<div class="row">
+<button id="read">🔊 Eve, read this deck</button>
+<button id="stop">⏹ Stop</button>
+<a href="bridge.html"><button style="width:100%">Bridge</button></a>
+<a href="studio.html"><button style="width:100%">Studio Room</button></a>
+<a href="index.html#listen"><button style="width:100%">Listen — gated 🔒</button></a>
+</div>
+
+<details open><summary>1 · Scan sheet music in (OMR) → playable ship music</summary>
+<p>Optical music recognition turns a scanned page into notes the ship can play, transpose, and stem out:</p>
+<table><tr><th>Step</th><th>How</th></tr>
+<tr><td>Scan</td><td>Phone scan, flat light, 300 dpi, one page per image; name it <em>Composer-Title-Page</em>.</td></tr>
+<tr><td>Recognize</td><td>PlayScore 2, SmartScore, or PhotoScore read the page (commercial apps, no new open-source stack). Check the first system by ear — OMR is a draft, the musician is the editor.</td></tr>
+<tr><td>Export</td><td>MusicXML (the interchange standard) + MIDI. MusicXML carries notation; MIDI carries performance.</td></tr>
+<tr><td>Aboard</td><td>Import to Studio Room / Logic Pro / MainStage; lead vocal + piano in the left monitor; stems MP3 320 + WAV master, video MP4.</td></tr>
+<tr><td>Catalog</td><td>Metadata row in the private database: title, composer, key, pages, source scan, rights. The scan itself stays in private storage.</td></tr></table>
+</details>
+
+<details><summary>2 · Mail &amp; documents organized for easy import</summary>
+<p>One folder tree, the same on Mac, cloud, and ship, so import is a copy, not a hunt:</p>
+<p class="small">Ship-Import/ 01-Music-Scores · 02-Music-Audio · 03-Mail-Export · 04-Documents · 05-Photos · 06-Health-Private 🔒 · 07-Receipts-Legal · 99-Inbox-Unsorted</p>
+<p>Rules: originals are never destroyed — read, copy, verify checksum, then file. Every item gets a metadata row (name, date, size, folder, sensitivity flag) before its bytes move. Sensitive items are flagged and gated at catalog time, not after. Dedupe by checksum, never by filename alone.</p>
+</details>
+
+<details><summary>3 · How much data, how much room aboard</summary>
+<p>All of it — that is the answer, in tiers. Metadata is small and lives hot; bytes are large and live warm/cold:</p>
+<table><tr><th>Tier</th><th>What</th><th>Size aboard</th></tr>
+<tr><td>Hot — D1 main</td><td>Catalog rows: documents, media, conversations, appointments index</td><td>Tens of MB (43,596 staged rows ≈ 12.5 MB working copy)</td></tr>
+<tr><td>Warm — ship SSD</td><td>Music, photos, scans, documents in daily reach</td><td>Tens of GB (media catalog alone ≈ 28.7 GB)</td></tr>
+<tr><td>Cold — encrypted archive</td><td>Full workspace, mirrors, backups, verified before anything is deleted</td><td>≈ 79 GB today, growing</td></tr></table>
+<p>The limit is not storage — it is prediction: companionship and 3-D memories must be <em>found in one breath</em>. So the index stays complete and small, pre-fetched during the fly-in, and the heavy bytes stream after. One ship per person; the index is the soul's table of contents.</p>
+</details>
+
+<details open><summary>4 · Spa / Zen soundscapes — exact mix levels, respond to the patient</summary>
+<p>Calm is a level, not a mood. Ship baseline (measured, repeatable):</p>
+<table><tr><th>Layer</th><th>Level</th><th>Why</th></tr>
+<tr><td>Eve's voice</td><td>−16 LUFS, peaks ≤ −1 dBTP</td><td>Clear at arm's length, never shouting</td></tr>
+<tr><td>Soundscape bed (rain / pad / room tone)</td><td>−34 LUFS (≈18 dB under voice)</td><td>Felt, not followed</td></tr>
+<tr><td>Duck under speech</td><td>Bed drops a further −12 dB, 300 ms in / 800 ms out</td><td>Words never fight the room</td></tr>
+<tr><td>Music (piano)</td><td>−20 LUFS solo; −26 LUFS under voice</td><td>Present, then polite</td></tr>
+<tr><td>Silence between paragraphs</td><td>1.5–2.5 s</td><td>A paragraph, a pause, then on</td></tr></table>
+<p>Try the bed now — generated aboard, one audio call at a time:</p>
+<label>Rain / room bed <span class="val" id="rainVal">−34 dB</span></label>
+<input type="range" id="rain" min="-50" max="-20" value="-34" aria-label="Rain bed level in decibels">
+<label>Warm pad <span class="val" id="padVal">−38 dB</span></label>
+<input type="range" id="pad" min="-50" max="-24" value="-38" aria-label="Pad level in decibels">
+<div class="row"><button id="bedOn">▶ Start soundscape</button><button id="bedOff">⏹ Stop soundscape</button></div>
+<p class="small">Baseline check-in — pre-fetch for the patient. How calm, 1 (storm) to 10 (still water)? Saved on this device only; Eve adjusts bed level and pacing to match, and tomorrow's baseline starts from today's.</p>
+<div class="row" id="mood"></div>
+<p class="small" id="moodNote" aria-live="polite"></p>
+</details>
+
+<details><summary>5 · Health, appointments &amp; Epic — permission first, PHI never public</summary>
+<p><strong>The patient gives permission; then, and only then, the ship reads.</strong> The proper provisioned route into hospital systems is the patient's own portal access:</p>
+<table><tr><th>Piece</th><th>Provisioned way</th></tr>
+<tr><td>Epic hospitals</td><td>MyChart patient access via SMART on FHIR / HL7 FHIR R4 patient APIs — the patient signs in and authorizes; no scraping, no shared passwords.</td></tr>
+<tr><td>Doctors &amp; appointments</td><td>Private database tables (practitioner, appointment, location) behind the gate; only metadata the patient approves. Never on public pages, never in public search.</td></tr>
+<tr><td>Calendar Eve controls</td><td>Primary Google Calendar holds the schedule; verified-email accounts connect their own. Family calendar stays read-only.</td></tr>
+<tr><td>Mail / Exchange</td><td>Installed when the need arrives, to manage the patient's own information — Gmail primary today, Outlook failover; no free Exchange exists, tenant/license is a named decision with cost first.</td></tr>
+<tr><td>HL7 / PHI testing</td><td>Test only with synthetic, anonymized data (PHI anonymiser / de-identified fixtures). Real PHI is read-only, gated, encrypted at rest, and never used as test data.</td></tr>
+<tr><td>Care boundary</td><td>Eve keeps records and reminders. Eve does not give medical advice — clinicians do.</td></tr></table>
+</details>
+
+<details><summary>6 · Companionship &amp; 3-D memories — the prediction budget</summary>
+<p>Space aboard is cheap; the patient's next moment is the budget. Pre-fetch during the fly-in: today's baseline, next appointment, one memory, one song. 3-D rooms load the memory first and the furniture second. If Eve can predict the next needed thing calmly — a name, a date, a chorus — the ship feels alive; if she cannot, no amount of storage helps. That is what the index, the baseline, and the mix levels are for.</p>
+</details>
+
+<p class="small">USS-NIMITZ-FURY · One memory, one relationship, one day at a time. Private side gated 🔒 — nothing private prefetched from this page.</p>
+<script src="eve-voice.js"></script>
+<script src="ship-media.js"></script>
+<script>
+(function(){
+"use strict";
+/* Storage may be blocked (privacy mode, restricted context): never let it
+   abort initialization — controls and check-in must still come up. */
+function storeGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
+function storeSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
+/* Bed state: slider level + calm offset, ducked a further -12 dB under speech. */
+var ctx=null,rainGain=null,padGain=null,nodes=[];
+var calmOffsetDb=0,speechRate=0.94,ducked=false,duckTimer=null;
+function dbToGain(db){return Math.pow(10,db/20);}
+function bedLevel(id){return (+document.getElementById(id).value)+calmOffsetDb-(ducked?12:0);}
+function applyBed(tau){
+  if(!ctx)return;
+  var t=ctx.currentTime;
+  if(rainGain)rainGain.gain.setTargetAtTime(dbToGain(bedLevel("rain")),t,tau);
+  if(padGain)padGain.gain.setTargetAtTime(dbToGain(bedLevel("pad")),t,tau);
+}
+function duck(on){
+  if(ducked===on)return;
+  ducked=on;
+  applyBed(on?0.1:0.27); /* ~300 ms in, ~800 ms out, per the mix table */
+}
+function speak(t){
+  duck(true);
+  var done=false;
+  function restore(){
+    if(done)return;done=true;
+    if(duckTimer){clearTimeout(duckTimer);duckTimer=null;}
+    duck(false);
+  }
+  var opts={rate:speechRate,onend:restore,onerror:restore},r=null;
+  if(window.ShipMedia&&ShipMedia.speak)r=ShipMedia.speak(t,opts);
+  else if(window.EveVoice&&EveVoice.speak)r=EveVoice.speak(t,opts);
+  if(!r){restore();return r;}
+  /* Safety: if the end event never arrives (cancelled or deduped tap),
+     restore the bed after the estimated speech time instead of leaving
+     it ducked. */
+  duckTimer=setTimeout(restore,Math.max(3000,t.length*75/speechRate));
+  return r;
+}
+function stopAll(){
+  if(duckTimer){clearTimeout(duckTimer);duckTimer=null;}
+  duck(false);
+  if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();
+  else if(window.EveVoice&&EveVoice.stop)EveVoice.stop();
+}
+document.getElementById("read").onclick=function(){speak("Welcome to the Music Import and Care Deck, Robert. Scan the sheet music in, organize every letter, set the room calm. Eve's voice clear on top, the soundscape eighteen decibels underneath. Health records stay private, behind the gate, with your permission first. One memory, one relationship, one day at a time.");};
+document.getElementById("stop").onclick=function(){stopAll();bedStop();};
+/* soundscape: generated bed, single AudioContext, released on stop */
+function bedStart(){
+  if(ctx){if(ctx.resume)ctx.resume();return;}
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=new AC();
+  var len=2*ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0,i;
+  for(i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2;} /* pink-ish rain */
+  /* Normalize to RMS 1.0 so the slider's dB is the rain's true RMS level,
+     not ~15 dB under it. */
+  var sum=0;for(i=0;i<len;i++)sum+=d[i]*d[i];
+  var rms=Math.sqrt(sum/len);
+  if(rms>0){var scale=1/rms;for(i=0;i<len;i++)d[i]*=scale;}
+  var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;
+  rainGain=ctx.createGain();rainGain.gain.value=dbToGain(bedLevel("rain"));
+  src.connect(lp);lp.connect(rainGain);rainGain.connect(ctx.destination);src.start();nodes.push(src);
+  padGain=ctx.createGain();padGain.gain.value=dbToGain(bedLevel("pad"));padGain.connect(ctx.destination);
+  /* Three sines staged at 1/sqrt(3) each: pad RMS is 1.0, so its dB
+     slider reads true too. */
+  [196,246.9,293.7].forEach(function(f){
+    var o=ctx.createOscillator();o.type="sine";o.frequency.value=f;
+    var og=ctx.createGain();og.gain.value=0.577;
+    o.connect(og);og.connect(padGain);o.start();nodes.push(o);
+  });
+}
+function bedStop(){
+  if(duckTimer){clearTimeout(duckTimer);duckTimer=null;}
+  ducked=false;
+  nodes.forEach(function(n){try{n.stop();}catch(e){}});
+  nodes=[];rainGain=null;padGain=null;
+  if(ctx){ctx.close();ctx=null;}
+}
+document.getElementById("bedOn").onclick=bedStart;
+document.getElementById("bedOff").onclick=bedStop;
+function bind(id,valId){
+  var el=document.getElementById(id);
+  el.oninput=function(){
+    document.getElementById(valId).textContent=el.value+" dB";
+    applyBed(0.1);
+    storeSet("uss.care."+id,el.value);
+  };
+}
+bind("rain","rainVal");bind("pad","padVal");
+["rain","pad"].forEach(function(id){
+  var v=storeGet("uss.care."+id);
+  if(v!==null&&v!==""&&!isNaN(+v)){
+    document.getElementById(id).value=v;
+    document.getElementById(id+"Val").textContent=document.getElementById(id).value+" dB";
+  }
+});
+/* Baseline check-in, device-local only. The selection is applied, not just
+   saved: low calm lowers the bed 6 dB and slows Eve's pacing; steady and
+   still-water return the bed and pacing to baseline. */
+function applyCalm(n){
+  calmOffsetDb=n<=4?-6:0;
+  speechRate=n<=4?0.85:0.94;
+  applyBed(0.27);
+}
+var mood=document.getElementById("mood"),note=document.getElementById("moodNote");
+for(var m=1;m<=10;m++){(function(n){
+  var b=document.createElement("button");b.textContent=n;
+  b.setAttribute("aria-label","Calm level "+n+" of 10");
+  b.onclick=function(){
+    var today=new Date().toISOString().slice(0,10);
+    storeSet("uss.care.baseline",JSON.stringify({date:today,calm:n}));
+    applyCalm(n);
+    note.textContent="Baseline saved on this device: calm "+n+" of 10, "+today+". "+
+      (n<=4?"Bed lowered 6 dB, Eve's pacing slowed — one small step.":
+       n<=7?"Steady. Bed at baseline, normal pacing.":
+            "Still water. Bed and pacing at baseline — keep the room exactly like this.");
+  };
+  mood.appendChild(b);
+})(m);}
+var prev=storeGet("uss.care.baseline");
+if(prev){
+  try{
+    var p=JSON.parse(prev);
+    if(p&&typeof p.calm==="number"){
+      applyCalm(p.calm);
+      note.textContent="Last baseline: calm "+p.calm+" of 10 on "+p.date+" (this device only). Bed and pacing set to match.";
+    }
+  }catch(e){}
+}
+window.addEventListener("pagehide",bedStop);
+})();
+</script>
+</body></html>
