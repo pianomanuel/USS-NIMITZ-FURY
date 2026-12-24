@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandbox — Hybrid Engine Test Harness — USS-NIMITZ-FURY</title>
+<link rel="stylesheet" href="../../ship-design.css">
+<style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}main{max-width:900px;margin:auto;padding:20px}h1,h2{color:#ffb612}.card{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:14px;margin:10px 0;background:#1b2733;border:1px solid #ffb612;border-radius:14px;color:#fff;text-decoration:none;box-sizing:border-box}.card span{color:#d8c98a;font-size:.9em}.eveportrait{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #ffb612}a{color:#ffb612}:focus-visible{outline:3px solid #ffb612;outline-offset:2px}label{display:block;margin:14px 0 6px;color:#ffb612;font-weight:650}input,select{width:100%;min-height:56px;padding:12px;font-size:17px;border-radius:12px;border:1px solid #ffb612;background:#0b1118;color:#fff;box-sizing:border-box}button{min-height:56px;padding:14px 18px;margin:8px 8px 8px 0;font-size:17px;font-weight:700;border-radius:14px;border:1px solid #ffb612;background:#ffb612;color:#101820;cursor:pointer}button.alt{background:#101820;color:#ffb612}button[aria-pressed="true"]{background:#ffb612;color:#101820}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #ffb612;padding:10px;text-align:left;vertical-align:top;word-break:break-word}th{color:#ffb612;background:#0b1118}.chip{display:inline-flex;align-items:center;min-height:56px;padding:10px 14px;margin:6px 6px 6px 0;border:1px solid #ffb612;border-radius:999px;background:#0b1118;color:#ffb612;font-weight:650;box-sizing:border-box}code{color:#ffb612}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style>
+<script src="../../ship-menu.js" defer></script></head><body><main>
+<img class="eveportrait" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Sandbox — hybrid engine test harness</h1>
+<p>Eve, lead AI person. Robert, this sandbox simulates the ship's hybrid engine entirely in your browser: a D1-first command lookup against a local index, a labeled online fallback on a miss, and an offline queue with sync replay. <strong>Synthetic fixtures only. Nothing here touches production, writes to D1, sends anything, or leaves this page.</strong> Latency shown is measured locally for the simulation step.</p>
+<div data-ship-menu="public"></div>
+
+<h2>Engine state</h2>
+<p><span class="chip" id="netChip">Mode: online (simulated)</span><span class="chip" id="queueChip">Offline queue: 0</span><span class="chip" id="latencyChip">Last latency: —</span></p>
+<button type="button" id="netToggle" aria-pressed="false">Go offline (simulate)</button>
+<button type="button" class="alt" id="replayBtn">Sync replay queue</button>
+<button type="button" class="alt" id="clearBtn">Clear results</button>
+
+<h2>Run a command</h2>
+<label for="cmd">Command (try: bridge, card, sites, demo, connectors, ships-log, help — or anything else to see the fallback)</label>
+<input id="cmd" autocomplete="off" maxlength="60" placeholder="Type a command">
+<button type="button" id="runBtn">Run command</button>
+<button type="button" class="alt" id="runAllBtn">Run all fixtures</button>
+
+<h2>How the simulation decides</h2>
+<ol>
+<li><strong>D1-first:</strong> the command is looked up in the local index below (the simulated D1 copy). A hit answers immediately, labeled <code>d1-local</code>.</li>
+<li><strong>Online fallback:</strong> on a miss while online, the harness simulates an online lookup and labels the result <code>online-fallback (simulated)</code> — no real network call is made.</li>
+<li><strong>Offline queue:</strong> on a miss while offline, the command is queued, labeled <code>queued-offline</code>. Nothing is lost.</li>
+<li><strong>Sync replay:</strong> going back online (or tapping Sync replay) replays the queue in order through the online fallback, labeling each <code>sync-replay (simulated)</code>.</li>
+</ol>
+
+<h2>Local index (simulated D1 fixtures)</h2>
+<table><thead><tr><th scope="col">Command</th><th scope="col">Synthetic answer</th></tr></thead><tbody id="fixtureBody"></tbody></table>
+
+<h2>Results</h2>
+<table><thead><tr><th scope="col">#</th><th scope="col">Command</th><th scope="col">Route</th><th scope="col">Answer</th><th scope="col">Latency</th></tr></thead><tbody id="resultsBody"><tr><td colspan="5">No runs yet. Run a command above.</td></tr></tbody></table>
+<p id="status" role="status" aria-live="polite"></p>
+
+<a class="card" href="../demo/">Demo — prod, dev, and subfolder doors<span>sites/demo/</span></a>
+<a class="card" href="../../deck1.html">Back to Eve on Deck 1<span>deck1.html</span></a>
+</main>
+<script>
+(function(){
+"use strict";
+var FIXTURES={
+ "help":"Synthetic: commands are bridge, card, sites, demo, connectors, ships-log, help.",
+ "bridge":"Synthetic: Bridge door is sites/ via deck1.html (fixture answer, no navigation).",
+ "card":"Synthetic: Card Factory fixture — a personalized card would be built locally.",
+ "sites":"Synthetic: subfolder registry fixture — sites/<slug>/ pattern.",
+ "demo":"Synthetic: demo fixture — prod/dev/subfolder health chips live on sites/demo/.",
+ "connectors":"Synthetic: connector matrix fixture — see sites/connectors/ for the real matrix.",
+ "ships-log":"Synthetic: Ship's Log fixture — public build history on sites/ships-log/."
+};
+var online=true,queue=[],seq=0;
+var $=function(id){return document.getElementById(id);};
+Object.keys(FIXTURES).forEach(function(k){
+ var tr=document.createElement("tr");
+ [k,FIXTURES[k]].forEach(function(t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td);});
+ $("fixtureBody").appendChild(tr);
+});
+function chips(lat){
+ $("netChip").textContent="Mode: "+(online?"online (simulated)":"offline (simulated)");
+ $("queueChip").textContent="Offline queue: "+queue.length;
+ if(typeof lat==="number")$("latencyChip").textContent="Last latency: "+lat.toFixed(2)+" ms (local simulation)";
+ $("netToggle").textContent=online?"Go offline (simulate)":"Go online (simulate)";
+ $("netToggle").setAttribute("aria-pressed",online?"false":"true");
+}
+function addRow(cmd,route,answer,lat){
+ seq++;
+ var body=$("resultsBody");
+ if(seq===1)body.textContent="";
+ var tr=document.createElement("tr");
+ [String(seq),cmd,route,answer,lat.toFixed(2)+" ms"].forEach(function(t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td);});
+ body.appendChild(tr);
+ chips(lat);
+}
+function run(raw,viaReplay){
+ var cmd=(raw||"").trim().toLowerCase();
+ if(!cmd){$("status").textContent="Type a command first, Robert.";return;}
+ var t0=performance.now();
+ var key=Object.prototype.hasOwnProperty.call(FIXTURES,cmd)?cmd:null;
+ if(key&&!viaReplay){
+  addRow(cmd,"d1-local",FIXTURES[key],performance.now()-t0);
+  $("status").textContent="Hit in the local D1 index. No network, no prod mutation.";
+ }else if(online||viaReplay){
+  var ans=key?FIXTURES[key]:"Synthetic online answer for unknown command '"+cmd+"' (simulated — no real lookup was made).";
+  addRow(cmd,viaReplay?"sync-replay (simulated)":"online-fallback (simulated)",ans,performance.now()-t0);
+  $("status").textContent=viaReplay?"Replayed from the offline queue through the simulated online route.":"Miss in local index; labeled online fallback (simulated). Nothing was sent.";
+ }else{
+  queue.push(cmd);
+  addRow(cmd,"queued-offline","Held in the offline queue until sync replay. Nothing lost, nothing sent.",performance.now()-t0);
+  $("status").textContent="Offline miss — queued. Go online or tap Sync replay to replay it.";
+ }
+ chips();
+}
+function replay(){
+ if(!queue.length){$("status").textContent="Queue is empty — nothing to replay.";return;}
+ var pending=queue.slice();queue=[];
+ pending.forEach(function(c){run(c,true);});
+ $("status").textContent="Sync replay complete: "+pending.length+" queued command(s) replayed in order (simulated).";
+ chips();
+}
+$("runBtn").addEventListener("click",function(){run($("cmd").value,false);});
+$("cmd").addEventListener("keydown",function(e){if(e.key==="Enter")run($("cmd").value,false);});
+$("runAllBtn").addEventListener("click",function(){
+ Object.keys(FIXTURES).forEach(function(k){run(k,false);});
+ run("unknown-fixture-probe",false);
+});
+$("netToggle").addEventListener("click",function(){
+ online=!online;chips();
+ $("status").textContent=online?"Back online (simulated).":"Offline (simulated). Local hits still answer; misses queue.";
+ if(online&&queue.length)replay();
+});
+$("replayBtn").addEventListener("click",replay);
+$("clearBtn").addEventListener("click",function(){
+ seq=0;queue=[];
+ $("resultsBody").innerHTML='<tr><td colspan="5">No runs yet. Run a command above.</td></tr>';
+ $("latencyChip").textContent="Last latency: —";
+ $("status").textContent="Results and queue cleared. Fixtures unchanged; production untouched.";
+ chips();
+});
+chips();
+})();
+</script>
+</body></html>

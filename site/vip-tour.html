@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIP Tour — USS-NIMITZ-FURY v16.8.0</title><meta name="description" content="Robert guides a VIP tour: fly-in to the Bridge, Eve P1 animation, crew, mission.">
+<style>
+:root{--gold:#e3b93e;--bright:#f2d67e;--ink:#0b0a08;--panel:#17130c;--text:#f4ead0;--muted:#b8a67a;--line:#3a2f18}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#2a2110,var(--ink));color:var(--text);font-family:Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:auto;padding:1.2rem 1rem 3rem}h1{color:var(--bright)}a{color:var(--gold)}
+nav{display:flex;gap:.5rem;flex-wrap:wrap}nav a{border:1px solid var(--line);padding:.6rem .9rem;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);background:var(--panel);text-decoration:none;min-height:48px}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#050403}
+canvas{width:100%;height:420px;display:block}.caption{position:absolute;left:1rem;right:1rem;bottom:1rem;background:rgba(0,0,0,.85);border:1px solid var(--gold);border-radius:12px;padding:1rem;font-size:1.15rem}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}button{min-height:48px;padding:.7rem 1.1rem;border-radius:999px;border:1px solid var(--gold);background:var(--panel);color:var(--bright);font-size:1rem;cursor:pointer}
+.eve{width:150px;height:150px;margin:1rem auto;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;font-size:2rem;color:var(--bright);background:radial-gradient(circle at 50% 35%,#4a3a16,#14110c 70%);animation:breathe 3.2s ease-in-out infinite;box-shadow:0 0 42px rgba(227,185,62,.45)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.wave{display:flex;gap:4px;justify-content:center;height:28px}.wave i{width:6px;background:var(--gold);border-radius:3px;animation:w 1s ease-in-out infinite}.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+@keyframes w{0%,100%{height:8px}50%{height:26px}}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:1rem;margin:1rem 0}.muted{color:var(--muted)}li{margin:.35rem 0}
+@media(prefers-reduced-motion:reduce){.eve,.wave i{animation:none}}
+</style></head><body><div class="wrap">
+<nav><a href="index.html">Home</a><a href="bridge.html">Bridge</a><a href="mission.html">Mission</a><a href="sites.html">Make a site</a><a href="projects.html">Projects</a><a href="chat.html">Talk to Eve</a></nav>
+<h1>VIP Tour — with Robert</h1>
+<p>Welcome aboard. I am Robert. We fly in together, land on the Bridge, meet Eve and the crew, and remember why we built her: <strong>one memory, one relationship, one day at a time.</strong></p>
+<div class="stage"><canvas id="c" aria-label="Animated VIP tour video: fly-in to the Bridge"></canvas><div class="caption" id="cap" aria-live="polite">Press Play tour.</div></div>
+<div class="controls"><button id="play">Play tour</button><button id="pause">Pause</button><button id="speak">Hear the tour</button><button id="motion">Reduce motion</button></div>
+<section class="card"><h2>P1 — Eve, animated</h2><div class="eve" aria-label="Eve animated presence">Eve</div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p style="text-align:center">Eve greets you at landing. She talks, she listens, she reminds you. <a href="bridge.html">Enter the Bridge</a> · <a href="chat.html">Talk to Eve</a></p></section>
+<section class="card"><h2>Website template — the building block</h2>
+<p>Every new site starts from this block: black-and-gold, slanted menu, Eve presence, captions, transcript, reduced-motion, gate check, private paths absent. Robert says <strong>Make a site: name</strong> then branch site/slug, folder sites/slug, dev verify, squash-merge, live.</p>
+<p><a href="sites/template/">Open the template site</a> · <a href="sites.html">Website Factory</a></p></section>
+<section class="card"><h2>New sprint — imported, not complete</h2>
+<p class="muted">Imported Dec 16, 2026 from gaps G01-G25. Nothing deleted. P1 Eve animation first.</p>
+<ol>
+<li><strong>P1 Eve animation</strong> — screenshots, blink/lip-sync, chat header (G04/G14)</li>
+<li>Trifecta filing: crew 9-12, Bugbot, Lookback, Projects (G02/G03/G05/G25)</li>
+<li>Publish Confluence draft 19660930; KAN+US to USS when index verifies (G07/G17)</li>
+<li>19 JPG dev parity; USS-2705 identify; mapping backfill (G10-G13)</li>
+<li>Zephyr cycles ZC-A/B/C + CI proof (G15/G16)</li>
+<li>MemoryBox screenshot/signing; pages100 bodies in Robert words (G09/G20)</li>
+<li>Eve GitHub invite; Desktop Commander proof; workspace/1TB resume (G18/G19/G22)</li>
+</ol></section>
+<section class="card"><h2>Transcript</h2><p id="transcript">Welcome aboard the USS-NIMITZ-FURY. We fly in through the stars and land on the Bridge. Eve is here — she talks, she listens, she reminds you. Twelve crew, each at her station. Our first mission: help all people who suffer from clinical dementia. One memory, one relationship, one day at a time. You forget, we remind you.</p></section>
+<p class="muted">v16.8.0 · Captions + transcript · reduced-motion respected · no autoplay sound</p>
+</div><script src="eve-voice.js?v=16.12.0"></script><script>
+var scenes=[["Welcome aboard. I am Robert. We fly in together.","FLY-IN"],["Through the stars — to the Bridge, the Alpha, one room.","THE BRIDGE"],["Eve greets you at landing. She talks. She listens.","Eve"],["Twelve crew, each at her station, each linked to her project.","CREW OF 12"],["Our mission: one memory, one relationship, one day at a time.","MISSION"],["You forget — we remind you. Welcome home.","HOME"]];
+var i=0,timer=null,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cap=document.getElementById('cap'),cv=document.getElementById('c'),x=cv.getContext('2d');
+function draw(n){cv.width=cv.clientWidth*2;cv.height=840;var W=cv.width,H=cv.height;x.fillStyle='#050403';x.fillRect(0,0,W,H);
+for(var s=0;s<160;s++){x.fillStyle='rgba(242,214,126,.7)';x.beginPath();x.arc((s*173)%W,(s*271)%H,2+(s%3),0,7);x.fill()}
+x.strokeStyle='#e3b93e';x.lineWidth=5;x.beginPath();x.ellipse(W/2,H/2,W*.28,H*.2,0,0,7);x.stroke();
+x.fillStyle='#f2d67e';x.font='bold 64px Helvetica';x.textAlign='center';x.fillText(scenes[n][1],W/2,H/2+20);
+x.font='34px Helvetica';x.fillStyle='#f4ead0';x.fillText('USS-NIMITZ-FURY',W/2,H/2+90)}
+function show(){cap.textContent=scenes[i][0];draw(i)}
+document.getElementById('play').onclick=function(){show();clearInterval(timer);timer=setInterval(function(){i=(i+1)%scenes.length;show();if(i===scenes.length-1)clearInterval(timer)},reduced?6000:4000)};
+document.getElementById('pause').onclick=function(){clearInterval(timer)};
+document.getElementById('motion').onclick=function(){reduced=true;cap.textContent='Motion reduced. Captions continue.'};
+document.getElementById('speak').onclick=function(){var t=document.getElementById('transcript').textContent;if(window.EveVoice&&EveVoice.speak){EveVoice.speak(t,{rate:.85});return;}var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.cancel();document.querySelectorAll('audio,video').forEach(function(m){m.pause()});speechSynthesis.speak(u)};
+draw(0);
+</script><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script><!-- deck-nav v16.16.0 internal links -->
+<nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
+<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
+</nav>
+</body></html>

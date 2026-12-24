@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio Room — Music — USS-NIMITZ-FURY</title><style>body{background:#101820;color:#fff;font-family:system-ui;margin:0;padding:20px;max-width:760px;margin:auto}a,button{color:#ffb612;display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid #ffb612;border-radius:12px;margin:10px 0;text-decoration:none;min-height:56px;background:#000;font-size:17px;text-align:left}h1,h2{color:#ffb612}textarea,input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;font-size:17px;margin:8px 0}.row{display:flex;gap:10px}.row button{flex:1}</style><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
+<h1>Studio Room</h1><p>Within the Music room. All studio functions available all session: metronome, tap tempo, practice timer, chord pads, session notes, record (one microphone stream, released on stop), export. Calm, Robert — just a piano player, audience of one.</p>
+<a href="music.html">Music Hangar</a><a href="music-studio.html">Music Studio — Library floor</a><a href="bridge.html">Bridge — Talk to Eve</a><a href="index.html#listen">Listen — gated 🔒</a>
+<h2>Metronome</h2><label>Tempo BPM <input id="bpm" type="number" value="72" min="30" max="240"></label>
+<div class="row"><button id="metro">Start metronome</button><button id="tap">Tap tempo</button></div><p id="beat" aria-live="polite">Beat —</p>
+<h2>Practice timer</h2><div class="row"><button id="timerBtn">Start timer</button><button id="timerReset">Reset</button></div><p id="clock">00:00</p>
+<h2>Chord pads</h2><div class="row"><button data-chord="261.63,329.63,392">C</button><button data-chord="349.23,440,523.25">F</button><button data-chord="392,493.88,587.33">G</button><button data-chord="440,523.25,659.25">Am</button></div>
+<h2>Record — one stream</h2><div class="row"><button id="rec">Record</button><button id="recStop">Stop + release mic</button></div><p id="recState">Microphone off. Nothing sent anywhere; recording stays on this device.</p><audio id="playback" controls style="width:100%"></audio>
+<h2>Session notes</h2><textarea id="notes" rows="5" placeholder="One memory bit from this session…"></textarea>
+<div class="row"><button id="save">Save on device</button><button id="exportBtn">Export notes</button></div>
+<button onclick="EveVoice&&EveVoice.speak('Studio Room, Robert. Music on one side. I am right here with you.')">Eve welcomes you</button>
+<button onclick="EveVoice&&EveVoice.stop&&EveVoice.stop()">Stop voice</button>
+<h2>Baseline + velocity</h2><p>CI baseline: syntax, private-absent, gate-present, 56px taps, single mic/audio stream, Eve voice only. Jira release flow + Zephyr cycle gate every version; Atlassian templates first. Velocity Dec 22 burst: ~30 publishes, 500 Jira stories imported. Projected sustainable, throttled: 3–5 publishes/day, 50–100 stories/day, 10 AM standup.</p>
+<p>© 2026 Joseph Robert Manuel IV · Original ship, no cast/likeness.</p>
+<script>
+let ac=null,metroTimer=null,beatN=0,taps=[],t0=null,timerInt=null,elapsed=0,stream=null,recorder=null,chunks=[];
+const $=id=>document.getElementById(id);
+function ctx(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function click(hi){const a=ctx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=hi?1568:1046;g.gain.setValueAtTime(.18,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.08);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.09)}
+$('metro').onclick=()=>{if(metroTimer){clearInterval(metroTimer);metroTimer=null;$('metro').textContent='Start metronome';$('beat').textContent='Beat —';return}const tick=()=>{beatN=beatN%4+1;click(beatN===1);$('beat').textContent='Beat '+beatN+' / 4'};tick();metroTimer=setInterval(tick,60000/Math.max(30,Math.min(240,+$('bpm').value||72)));$('metro').textContent='Stop metronome'};
+$('tap').onclick=()=>{const n=performance.now();taps=taps.filter(t=>n-t<3000);taps.push(n);if(taps.length>1){$('bpm').value=Math.round(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)))}};
+$('timerBtn').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;elapsed+=Date.now()-t0;$('timerBtn').textContent='Start timer';return}t0=Date.now();timerInt=setInterval(()=>{const s=Math.floor((elapsed+Date.now()-t0)/1000);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);$('timerBtn').textContent='Pause timer'};
+$('timerReset').onclick=()=>{elapsed=0;$('clock').textContent='00:00'};
+document.querySelectorAll('[data-chord]').forEach(b=>b.onclick=()=>{const a=ctx();b.dataset.chord.split(',').forEach(f=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=+f;g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.6);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+1.7)})});
+$('rec').onclick=async()=>{if(stream)return;try{stream=await ShipMedia.micStream();chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>{$('playback').src=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType}))};recorder.start();$('recState').textContent='Recording… one stream only.'}catch(e){$('recState').textContent='Microphone not available / permission declined.'}};
+$('recStop').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();if(stream){ShipMedia.releaseMic();stream=null}$('recState').textContent='Microphone released. Recording on this device only.'};
+$('notes').value=localStorage.getItem('uss.studio.notes')||'';
+$('save').onclick=()=>{localStorage.setItem('uss.studio.notes',$('notes').value);$('recState').textContent='Notes saved on this device.'};
+$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('notes').value],{type:'text/plain'}));a.download='studio-session-notes.txt';a.click()};
+/* ShipMedia releases the mic on pagehide — one driver. */
+</script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

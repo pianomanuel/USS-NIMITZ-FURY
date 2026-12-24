@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>500 Agents — USS-NIMITZ-FURY</title><meta name="description" content="Five hundred pooled ship agent definitions, D1 first and free tier only."><link rel="stylesheet" href="../../ship-design.css"><link rel="stylesheet" href="../../ship-template.css"><style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}select{min-height:56px;font-size:17px;border-radius:12px;padding:10px;width:100%;margin:8px 0}.agent{background:#1b2733;border:1px solid #ffb612;border-radius:14px;padding:16px;margin:10px 0}.agent h3{color:#ffb612;margin:.2em 0}.muted{color:#d8c98a}.pill{display:inline-block;border:1px solid #ffb612;border-radius:999px;padding:4px 10px;margin:3px}</style><script src="../../ship-menu.js" defer></script><script src="../../ship-template.js" defer></script></head><body class="ship-template"><main>
+<img class="ship-eve" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>500 Agents</h1><p>Eve, lead AI person. Five hundred pooled agent definitions for the ship: 25 stations × 20 roles. Honest execution: these are definitions in D1 and JSON; Eve spawns the needed agent for a command. They are not 500 permanently running processes.</p>
+<p><strong>Rule for every agent:</strong> current connected free-tier MCP/API only; Requirements = Commands = D1 hub; D1 first, connector or online AI only on a D1 miss; no card, paid upgrade, R2, or Azure; Listen stays behind its gated door with no private titles public.</p>
+<section class="agent" id="database-agent"><h2>Database Agent — Micro-Site Quick Recall</h2><p>Search <strong>micro-site</strong>, <strong>database</strong>, or <strong>recipe</strong> below. Quick recipe:</p><ol><li>Predict Jira story under USS-3685, unique source_ref.</li><li>Branch <code>site/&lt;slug&gt;</code>; build <code>sites/&lt;slug&gt;/index.html</code> from the master template.</li><li>Eve lead, shared menu, social footer, hybrid offline, D1-first.</li><li>Personalize label only: <code>?for=&lt;First&gt;&amp;from=robert</code>.</li><li>Register in sites.json, registry, nav, locations, and menu.</li><li>Squash-merge; verify exact live URL, private absent, gate present.</li><li>One-link draft only; Robert tap sends.</li></ol><p><a class="ship-card" href="../card-factory/">Open Card Factory<span>sites/card-factory/</span></a></p></section>
+<label>Search agents<input class="ship-search" id="q" type="search" placeholder="Try database, micro-site, Jira, music, gate"></label>
+<label>Station<select id="station"><option value="">All 25 stations</option></select></label>
+<p id="count" role="status">Loading 500 agents…</p><div id="results"></div>
+<p><button class="ship-btn secondary" id="more" type="button">Show more</button></p>
+<div data-ship-menu="public"></div>
+</main><script>
+var ALL=[],shown=60;
+function render(){var q=document.getElementById('q').value.toLowerCase(),st=document.getElementById('station').value;
+ var rows=ALL.filter(function(a){return (!st||a.station===st)&&(!q||JSON.stringify(a).toLowerCase().includes(q));});
+ document.getElementById('count').textContent=rows.length+' of 500 agents match. Showing '+Math.min(shown,rows.length)+'.';
+ document.getElementById('results').innerHTML=rows.slice(0,shown).map(function(a){
+  return '<article class="agent"><h3>'+a.id+' · '+a.name+'</h3><p><span class="pill">'+a.station+'</span><span class="pill">'+a.role+'</span></p><p>'+a.focus+'</p><p><strong>Route:</strong> '+a.connector_route+'</p><p><strong>D1 first:</strong> '+a.d1_first_pattern+'</p><p><strong>Free tier:</strong> '+a.free_tier_rule+'</p><p><strong>Output:</strong> '+a.output+'</p>'+(a.recipe?'<p><strong>Recipe:</strong> '+a.recipe+'</p>':'')+'<p class="muted">'+a.guardrail+'</p></article>';}).join('');
+ document.getElementById('more').style.display=rows.length>shown?'':'none';}
+fetch('agents.json').then(function(r){return r.json()}).then(function(d){ALL=d.agents;
+ var stations=[...new Set(ALL.map(function(a){return a.station}))];
+ document.getElementById('station').innerHTML='<option value="">All 25 stations</option>'+stations.map(function(s){return '<option>'+s+'</option>'}).join('');
+ var preset=new URLSearchParams(location.search).get('q');if(preset)document.getElementById('q').value=preset;render();
+}).catch(function(){document.getElementById('count').textContent='Agent registry is in D1; this page could not load agents.json offline yet.'});
+document.getElementById('q').addEventListener('input',function(){shown=60;render()});
+document.getElementById('station').addEventListener('change',function(){shown=60;render()});
+document.getElementById('more').addEventListener('click',function(){shown+=60;render()});
+</script></body></html>

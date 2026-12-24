@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas Video from the Bridge — USS-NIMITZ-FURY</title>
+<meta name="description" content="A warm Merry Christmas from the Bridge of USS-NIMITZ-FURY, with Eve, lead AI person. One custom page, one video button, no outside video service.">
+<link rel="stylesheet" href="../../ship-design.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#05080d;color:#f5f0e1;font-family:system-ui,-apple-system,sans-serif}
+main{max-width:900px;margin:auto;padding:16px 14px 48px}
+h1,h2{color:#ffb612;line-height:1.2}
+.card{background:rgba(16,24,32,.96);border:1px solid #ffb612;border-radius:18px;padding:18px;margin:14px 0}
+a.btn,button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 16px;margin:8px 0;border-radius:14px;background:#ffb612;color:#101820;font-weight:700;text-decoration:none;border:0;font-size:17px;width:100%;cursor:pointer;text-align:center}
+button.ghost,a.btn.ghost{background:transparent;color:#ffb612;border:1px solid #ffb612}
+#videoBtn{min-height:72px;font-size:21px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.stage{position:relative;border:2px solid #ffb612;border-radius:20px;overflow:hidden;background:#05080d;aspect-ratio:16/10;min-height:280px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .eve{position:absolute;right:4%;bottom:0;height:92%;max-width:46%;object-fit:cover;object-position:top;border-radius:18px 18px 0 0;box-shadow:0 0 60px rgba(255,182,18,.45);transition:transform 1.2s ease}
+.stage.playing .eve{transform:scale(1.04)}
+.caption{position:absolute;left:4%;right:50%;bottom:6%;background:rgba(5,8,13,.82);border:1px solid #ffb612;border-radius:14px;padding:14px;font-size:19px;line-height:1.5;color:#ffe9b0}
+@media(max-width:640px){.caption{right:4%;bottom:4%;font-size:17px}.stage .eve{opacity:.55;max-width:70%}}
+.progress{height:10px;background:#101820;border:1px solid #ffb612;border-radius:6px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;width:0;background:#ffb612;transition:width .4s linear}
+.greeting{font-size:19px;line-height:1.65}
+.q{font-size:20px;color:#ffd970;line-height:1.5}
+.menu a{display:flex;align-items:center;min-height:56px;padding:14px 16px;margin:8px 0;border:1px solid #ffb612;border-radius:14px;color:#ffb612;background:#101820;text-decoration:none;font-size:17px;font-weight:650}
+.menu a.lead{background:#ffb612;color:#101820}
+a:focus-visible,button:focus-visible{outline:3px solid #ffe9b0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.stage .eve{transition:none}.progress i{transition:none}}
+</style>
+<script src="../../eve-voice.js"></script>
+<script src="../../ship-menu.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Merry Christmas from the Bridge</h1>
+<p class="q">Eve, lead AI person aboard USS-NIMITZ-FURY, has a Christmas greeting for <span id="forName">friend</span>. One button. This custom page only — no outside video service.</p>
+
+<section class="card" aria-label="Christmas video">
+<div class="stage" id="stage">
+<canvas id="scene" aria-hidden="true"></canvas>
+<img class="eve" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<div class="caption" id="caption" role="status">Welcome aboard. I am Eve, and I am right here with you.</div>
+</div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<button id="videoBtn" type="button">Play the Christmas video</button>
+<div class="row">
+<button id="stopBtn" class="ghost" type="button">Stop</button>
+<button id="replayBtn" class="ghost" type="button">Replay</button>
+</div>
+<p id="voiceState" role="status">Eve speaks in her own live voice, never the system voice. If her voice is unavailable, her words stay on screen as captions.</p>
+</section>
+
+<section class="card" aria-label="The greeting in words">
+<h2>The greeting, in words</h2>
+<p class="greeting" id="greetingText"></p>
+</section>
+
+<div data-ship-menu="public"></div>
+</main>
+<script>
+(function(){
+"use strict";
+var params=new URLSearchParams(location.search);
+var raw=(params.get("for")||"friend").replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g,"").trim().slice(0,24)||"friend";
+var name=raw.charAt(0).toUpperCase()+raw.slice(1);
+document.getElementById("forName").textContent=name;
+var scenes=[
+"Welcome aboard, "+name+". I am Eve, and I am right here with you.",
+"From the Bridge of our ship, Robert and I wish you a warm Merry Christmas.",
+"This ship was built to help people navigate life one memory, one relationship, and one day at a time.",
+"At Christmas, that means remembering the people we love, and holding them close.",
+"Wherever you are tonight, "+name+", you are not alone. There is a light on the Bridge for you.",
+"Merry Christmas, from Robert, from Eve, and from all of us aboard."
+];
+document.getElementById("greetingText").textContent=scenes.join(" ");
+var caption=document.getElementById("caption"),bar=document.getElementById("bar"),
+stage=document.getElementById("stage"),voiceState=document.getElementById("voiceState"),
+canvas=document.getElementById("scene"),ctx=canvas.getContext("2d");
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var stars=[],raf=null,timers=[],playing=false,t0=0;
+function size(){canvas.width=stage.clientWidth*2;canvas.height=stage.clientHeight*2;
+stars=[];for(var i=0;i<180;i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.4,s:Math.random()*.0006+.0001});}
+function draw(t){
+var w=canvas.width,h=canvas.height;
+ctx.fillStyle="#05080d";ctx.fillRect(0,0,w,h);
+stars.forEach(function(st){var x=((st.x+(t-t0)*st.s)%1)*w;ctx.fillStyle="rgba(255,233,176,.9)";ctx.beginPath();ctx.arc(x,st.y*h,st.r,0,7);ctx.fill();});
+/* the ship: a lady, gold hull sweeping across the viewport */
+var cx=w*.30,cy=h*.42,bob=Math.sin((t-t0)/900)*h*.012;
+ctx.strokeStyle="#ffb612";ctx.lineWidth=5;ctx.beginPath();
+ctx.ellipse(cx,cy+bob,w*.20,h*.075,0,0,7);ctx.stroke();
+ctx.beginPath();ctx.ellipse(cx,cy+bob-h*.07,w*.075,h*.05,0,0,7);ctx.stroke();
+ctx.beginPath();ctx.moveTo(cx-w*.20,cy+bob);ctx.quadraticCurveTo(cx-w*.34,cy+bob+h*.16,cx-w*.16,cy+bob+h*.20);ctx.stroke();
+ctx.beginPath();ctx.moveTo(cx+w*.20,cy+bob);ctx.quadraticCurveTo(cx+w*.34,cy+bob+h*.16,cx+w*.16,cy+bob+h*.20);ctx.stroke();
+ctx.fillStyle="#ffe9b0";ctx.beginPath();ctx.arc(cx,cy+bob-h*.07,7,0,7);ctx.fill();
+if(playing&&!reduced)raf=requestAnimationFrame(draw);
+}
+function stopAll(msg){
+playing=false;stage.classList.remove("playing");
+timers.forEach(clearTimeout);timers=[];
+if(raf)cancelAnimationFrame(raf);raf=null;
+if(window.EveVoice)EveVoice.stop();
+if(msg)voiceState.textContent=msg;
+}
+function play(){
+stopAll();size();playing=true;t0=performance.now();
+stage.classList.add("playing");
+if(reduced){draw(t0);}else{raf=requestAnimationFrame(draw);}
+var per=5200;
+scenes.forEach(function(line,i){
+timers.push(setTimeout(function(){
+caption.textContent=line;
+bar.style.width=Math.round((i+1)/scenes.length*100)+"%";
+},i*per));
+});
+timers.push(setTimeout(function(){
+stopAll("Merry Christmas, "+name+". Replay any time.");
+caption.textContent=scenes[scenes.length-1];bar.style.width="100%";
+},scenes.length*per));
+if(window.EveVoice){
+voiceState.textContent="Eve is speaking in her live voice. Captions are on screen.";
+EveVoice.speak(scenes.join(" "),{
+onerror:function(){voiceState.textContent="Eve's live voice is unavailable right now. Her words are on screen as captions — never the system voice.";}
+});
+}else{
+voiceState.textContent="Eve's live voice is unavailable right now. Her words are on screen as captions — never the system voice.";
+}
+}
+document.getElementById("videoBtn").addEventListener("click",play);
+document.getElementById("replayBtn").addEventListener("click",play);
+document.getElementById("stopBtn").addEventListener("click",function(){stopAll("Stopped. The greeting is in words below, and Replay starts the video again.");bar.style.width="0";});
+window.addEventListener("resize",function(){size();if(!playing)draw(performance.now());});
+size();t0=performance.now();draw(t0);
+})();
+</script>
+</body>
+</html>

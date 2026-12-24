@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemoryBox Bridge — USS-NIMITZ-FURY</title><meta name="description" content="MemoryBox 3D Bridge, Eve, soundscapes, connectors. Private gated.">
+<link rel="stylesheet" href="steelers-theme.css"><link rel="stylesheet" href="ship-button.css"></head><body><div class="wrap">
+<nav class="main"><a href="index.html">Home</a><a href="bridge.html">Bridge</a><a href="captains-chair.html">Captain's Chair</a><a href="control.html">Control</a><a href="music.html">Music</a><a href="journey.html">Journey</a><a href="login.html">Board / Sign in</a></nav>
+<h1>MemoryBox Bridge</h1><p>Black &amp; gold. One memory, one relationship, one day at a time. Fly-in stays; calming soft space sounds only.</p>
+<canvas id="bridge3d" aria-label="3D Bridge, drag to look around"></canvas>
+<p class="row"><a class="btn" href="opening.html">Play fly-in</a><button id="calm">Calming space sound</button><button id="stopall">Stop sounds</button></p>
+
+<details class="card" open><summary>Talk to Eve — choose your LLM</summary>
+<p class="muted">Honest: no API key in this page. Cloud models need a server key in Secure Vault; local models run on your Mac/iPhone. Eve voice is primary.</p>
+<div class="grid" id="llms"></div>
+<p><textarea id="ask" rows="3" placeholder="Ask Eve… e.g. search music"></textarea></p>
+<p class="row"><button id="send">Ask Eve</button><button id="talk">Talk</button><button id="stopvoice">Stop voice</button></p>
+<p id="answer" aria-live="polite"></p></details>
+
+<details class="card" open><summary>Add to MemoryBox — dynamic</summary>
+<p class="muted">Adds stay on this device until you approve D1 upload. Private stays gated.</p>
+<input type="text" id="memtitle" placeholder="Memory title"><p><textarea id="membody" rows="3" placeholder="Memory, photo/video/music link…"></textarea></p>
+<p class="row"><button id="addmem">Add memory</button><button id="exportmem">Export list</button></p><ul id="memlist"></ul></details>
+
+<details class="card"><summary>Soundscapes — mix 50, add / subtract, volume</summary>
+<p>Master <input type="range" id="master" min="0" max="100" value="70" aria-label="Master volume"></p>
+<div class="grid" id="sounds"></div></details>
+
+<details class="card"><summary>Connectors — all, menu</summary><div class="grid" id="connectors"></div>
+<p class="muted">Status honest: connected = verified in Muse; available = connect in Muse settings; never paste keys here.</p></details>
+
+<details class="card"><summary>Ship menu</summary><div class="grid">
+<a class="btn" href="bridge.html">Story / Bridge</a><a class="btn" href="index.html#listen">Listen — gated 18+</a>
+<a class="btn" href="chat.html">General Chat</a><a class="btn" href="crew.html">Crew</a><a class="btn" href="journey.html">Journey</a>
+<a class="btn" href="music.html">Music</a><a class="btn" href="d1.html">Database D1</a><a class="btn" href="all-previous.html">All Previous</a>
+<a class="btn" href="https://pianomanuel.atlassian.net/jira/software/projects/USS/boards/37">Jira USS</a>
+<a class="btn" href="https://pianomanuel.atlassian.net/wiki/spaces/USS/pages/21626882">Confluence Wiki</a>
+<a class="btn" href="https://github.com/pianomanuel/pianomanuel.com">GitHub</a></div></details>
+<p class="muted">© 2026 Joseph Robert Manuel IV. Private gated 18+ passcode. v2.12.22</p></div>
+<script src="eve-voice.js"></script><script src="ship-media.js"></script><script src="soundscapes.js"></script><script src="bridge3d.js"></script>
+<script>
+const LLMS=[["Eve (this ship)","Manifest + search, works now, no key"],["Local Mac Ollama","3–8B on your Mac, private, $0"],["iPhone WebLLM","1B in browser/PWA, private"],["Muse cloud","Via Muse app, batched builds"],["Grok / xAI","Server key in Secure Vault only"],["OpenRouter","Server key only, many models"],["ChatGPT","Separate, not Eve"]];
+let llm=LLMS[0][0];
+document.getElementById("llms").innerHTML=LLMS.map(l=>`<button data-l="${l[0]}" title="${l[1]}">${l[0]}<br><small>${l[1]}</small></button>`).join("");
+document.querySelectorAll("#llms button").forEach((b,i)=>{if(i===0)b.classList.add("on");b.onclick=()=>{llm=b.dataset.l;document.querySelectorAll("#llms button").forEach(x=>x.classList.remove("on"));b.classList.add("on");say("Using "+llm+".");};});
+const CONN=[["Gmail","connected"],["GitHub","connected"],["Jira / Confluence","survivor pianomanuel"],["Cloudflare D1","sole database, gated"],["Google Drive/Docs/Calendar","available"],["Outlook / Exchange","check license, no Azure"],["Dropbox","connected"],["Meta AI","private staging"],["Spotify","available"],["Peloton","connected"],["Notion","available"],["Slack","available"],["Zoom","available"],["Canva / Figma","available"],["Runway","available"],["xAI Grok","key in vault"],["OpenRouter","key in vault"],["Desktop Commander","Mac leg"],["Apple Health","available"],["Photos / Media","private catalog"]];
+document.getElementById("connectors").innerHTML=CONN.map(c=>`<div class="sound"><b>${c[0]}</b><br><span class="muted">${c[1]}</span></div>`).join("");
+ShipSoundscapes.mount(document.getElementById("sounds"));
+document.getElementById("master").oninput=e=>ShipSoundscapes.master(e.target.value/100);
+document.getElementById("calm").onclick=()=>{const r=document.querySelector('#sounds input[data-i="0"]');r.value=40;r.dispatchEvent(new Event("input"));const r2=document.querySelector('#sounds input[data-i="2"]');r2.value=30;r2.dispatchEvent(new Event("input"));};
+document.getElementById("stopall").onclick=()=>ShipSoundscapes.stopAll();
+function say(t){document.getElementById("answer").textContent=t;ShipSoundscapes.duck(true);
+ if(window.EveVoice&&EveVoice.speak)EveVoice.speak(t);setTimeout(()=>ShipSoundscapes.duck(false),3500);}
+document.getElementById("send").onclick=()=>{const q=document.getElementById("ask").value.trim().toLowerCase();
+ if(!q)return say("I'm here, Robert. Ask me about music, Journey, crew, or search.");
+ if(q.includes("music"))return say("Music Hangar is ready. Tap Music in the ship menu.");
+ if(q.includes("journey")||q.includes("memory"))return say("Journey holds your timeline. Add a memory below and it grows with you.");
+ if(q.includes("listen")||q.includes("story"))return say("Listen is private and gated. Unlock with your Captain passcode first.");
+ say("I'm Eve, using "+llm+". I heard: "+q+". Full cloud brain connects server-side, never with a key in this page.");};
+document.getElementById("stopvoice").onclick=()=>{if(window.EveVoice&&EveVoice.stop)EveVoice.stop();speechSynthesis&&speechSynthesis.cancel();};
+document.getElementById("talk").onclick=()=>{if(!window.ShipMedia||!ShipMedia.listen(t=>{document.getElementById("ask").value=t;document.getElementById("send").click();}))return say("Talk needs Safari speech. Type instead, I'm here.");};
+let mems=JSON.parse(localStorage.getItem("memorybox.local.v1")||"[]");
+function render(){document.getElementById("memlist").innerHTML=mems.map((m,i)=>`<li><b>${m.t}</b> — ${m.b} <button data-d="${i}">Remove</button></li>`).join("");
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{mems.splice(+b.dataset.d,1);save();});}
+function save(){localStorage.setItem("memorybox.local.v1",JSON.stringify(mems));render();}
+document.getElementById("addmem").onclick=()=>{const t=document.getElementById("memtitle").value.trim(),b=document.getElementById("membody").value.trim();
+ if(!t)return;mems.unshift({t,b,at:new Date().toISOString()});save();say("Added to MemoryBox: "+t);};
+document.getElementById("exportmem").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(mems,null,2)],{type:"application/json"}));a.download="memorybox-export.json";a.click();};
+render();
+</script><script src="ship-button.js"></script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

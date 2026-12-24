@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connectors — Action Matrix — USS-NIMITZ-FURY</title>
+<link rel="stylesheet" href="../../ship-design.css">
+<style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}main{max-width:1000px;margin:auto;padding:20px}h1,h2{color:#ffb612}.card{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:14px;margin:10px 0;background:#1b2733;border:1px solid #ffb612;border-radius:14px;color:#fff;text-decoration:none;box-sizing:border-box}.card span{color:#d8c98a;font-size:.9em}.eveportrait{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #ffb612}a{color:#ffb612}:focus-visible{outline:3px solid #ffb612;outline-offset:2px}.chip{display:inline-flex;align-items:center;min-height:56px;padding:10px 14px;margin:6px 6px 6px 0;border:1px solid #ffb612;border-radius:999px;background:#0b1118;color:#ffb612;font-weight:650;box-sizing:border-box}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;min-width:720px}th,td{border:1px solid #ffb612;padding:12px;text-align:left;vertical-align:top;line-height:1.45}th{color:#ffb612;background:#0b1118}.ok{color:#9fe8a9;font-weight:700}.blocked{color:#ffb3a7;font-weight:700}.verify{color:#ffe08a;font-weight:700}li{margin:10px 0;line-height:1.5}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style>
+<script src="../../ship-menu.js" defer></script></head><body><main>
+<img class="eveportrait" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Connectors — action matrix</h1>
+<p>Eve, lead AI person. Robert, every connector the ship can reach, mapped to the ship action it powers, how it wires into D1 and the ship-pipe, and its honest status as of Dec 23, 2026. <strong>This page sends nothing and posts nothing</strong> — it is a map, not a control panel. Blocked rows say so plainly, with the reason.</p>
+<div data-ship-menu="public"></div>
+<p><span class="chip">D1 main</span><span class="chip">Ship-pipe health ok</span><span class="chip">No sends · No posts from this page</span></p>
+
+<h2>The matrix</h2>
+<div class="wrap"><table>
+<thead><tr><th scope="col">Connector</th><th scope="col">Ship action</th><th scope="col">D1 / pipe wiring</th><th scope="col">Status — Dec 23, 2026</th></tr></thead>
+<tbody>
+<tr><td>Cloudflare (D1)</td><td>Ship's main database; public-clean data public, private data gated</td><td>D1 is the main store; ship-pipe reads/writes through it</td><td><span class="verify">Connected — verify live before relying</span></td></tr>
+<tr><td>GitHub</td><td>Ship source, PRs, subfolder site builds (<code>sites/&lt;slug&gt;/</code>)</td><td>Build output feeds the pipe; D1 holds site registry metadata</td><td><span class="verify">Connected — verify live; prod HEAD ea161d6, PR #89</span></td></tr>
+<tr><td>Gmail</td><td>Mail triage, replies surfaced in-thread, personalized-link sends (only on Robert's tap)</td><td>Metadata counts to D1 audit; message content never on public pages</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Google Calendar</td><td>Standup and reminders (Eve's default calendar)</td><td>Event pointers via pipe; no calendar content published</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Google Drive / Docs / Sheets</td><td>Ship documents, exports, working files</td><td>File pointers in D1; contents stay in Drive</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Google Contacts</td><td>Address book for personalized groups and cards</td><td>Counts/metadata only in D1 audit; no contact details public</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Dropbox</td><td>File archive and imports</td><td>Pointers via pipe; scope confirmed before anything moves</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Meta AI</td><td>Prior AI chats catalogued for memory recall</td><td>Metadata-only catalog (192 chats); content stays behind its door</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Outlook Mail / Calendar / Contacts</td><td>Microsoft-side mail, calendar, contacts</td><td>Read pointers via pipe; nothing published from here</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Peloton</td><td>Workouts and schedule on the Care Deck</td><td>Activity summaries via pipe; health detail stays private</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Spotify</td><td>Music discovery and playlists for the ship</td><td>Playlist pointers via pipe</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Vercel</td><td>Preview deployments and project inspection</td><td>Deployment status via pipe; prod remains pianomanuel.com</td><td><span class="verify">Connected — verify live</span></td></tr>
+<tr><td>Atlassian (Jira / Confluence)</td><td>Tickets, stories, ship documentation — the trifecta with GitHub</td><td>No API wiring: the vault cannot express Atlassian's auth shape, so work goes through the signed-in browser session</td><td><span class="blocked">Blocked for API — browser-only</span></td></tr>
+<tr><td>xAI (Grok)</td><td>Extra AI input for ship content</td><td>No pipe wiring until a working key exists</td><td><span class="blocked">Blocked — key rejected</span></td></tr>
+<tr><td>Desktop Commander Remote</td><td>Reach Robert's Mac files and terminal (Xcode builds)</td><td>No pipe wiring while unauthorized</td><td><span class="blocked">Blocked — 401 unauthorized</span></td></tr>
+<tr><td>Klaviyo</td><td>Email marketing lists and campaigns</td><td>No pipe wiring until reauthorized; nothing sent</td><td><span class="blocked">Blocked — reauth needed</span></td></tr>
+<tr><td>PopRouter</td><td>Multi-model AI routing</td><td>No pipe wiring while disconnected</td><td><span class="blocked">Disconnected</span></td></tr>
+<tr><td>OpenRouter</td><td>Multi-model AI routing (alternate)</td><td>Input-only via pipe; third-party AI never publishes, sends, or holds keys</td><td><span class="verify">Configured — verify live before relying</span></td></tr>
+</tbody></table></div>
+
+<h2>Standing rules behind this matrix</h2>
+<ul>
+<li><strong>Nothing sends or posts from this page.</strong> Any real send needs its destination checked, its content complete with nothing private leaking, and Robert's explicit tap.</li>
+<li><strong>Private stays gated.</strong> Listen content, personal history, and health detail never ride a connector onto a public page; counts and doors only.</li>
+<li><strong>Blocked means blocked.</strong> A rejected key, a 401, a reauth, or a disconnect is reported as-is — never retried in a loop, never dressed up as connected.</li>
+<li><strong>Verify live.</strong> "Connected" above means the connector is set up; live state is checked at the moment of use, not assumed from this page.</li>
+</ul>
+<a class="card" href="../sandbox/">Sandbox — hybrid engine harness<span>sites/sandbox/</span></a>
+<a class="card" href="../ships-log/">Ship's Log — build history<span>sites/ships-log/</span></a>
+<a class="card" href="../../deck1.html">Back to Eve on Deck 1<span>deck1.html</span></a>
+</main></body></html>

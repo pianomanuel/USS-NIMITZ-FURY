@@ -1,0 +1,261 @@
+/* ==========================================================================
+   USS-NIMITZ-FURY / MemoryBox — Ship Design System
+   File: ship-design-system.css
+   Version: v16.0 (public site)
+   The design tokens below are the source of truth for the values.
+   Rules this file obeys (the law of the system):
+     1. Black-and-gold, always. Gold is the only accent unless a second
+        accent is named in the design.
+     2. Gold means "active" or "yours."
+     3. Background + label in ONE rule (the blank-button lesson:
+        never split an active element's gold background and its dark label
+        across rules of different specificity).
+     4. One angle everywhere: 14px clip-path slant; labels stay horizontal.
+     5. Drop-shadow, not box-shadow, on slanted panels.
+     6. Public is clean: plain text, no emoji.
+     7. Contrast: gold on black passes; dark gold-ink (#241a02) on gold
+        passes; muted text on black passes for secondary text only.
+   ========================================================================== */
+
+/* --- 1. Design tokens (the source of truth) ------------------------------ */
+:root {
+  /* Blacks — the ground, four steps, nothing lighter than panel-2 is a bg */
+  --black: #07090f;
+  --deep: #0b0e18;
+  --panel: #12101a;
+  --panel-2: #1a1726;
+
+  /* Gold — the one accent, five steps (brightest to darkest) */
+  --gold-100: #ffe083; /* top of the gold gradient */
+  --gold-bright: #ffd964; /* highlights, focus */
+  --gold-soft: #f2d67e; /* link text */
+  --gold: #e3b93e; /* the primary accent itself */
+  --gold-500: #c1922c; /* bottom of the gold gradient */
+  --gold-dim: #a8842f; /* borders, secondary gold text */
+  --gold-deep: #7a5f1a; /* press shadows */
+  --gold-ink: #241a02; /* dark text ON gold */
+
+  /* Secondary / tertiary accents — use sparingly, never both on one screen */
+  --teal: #5fd4c4;
+  --teal-dim: #2a7f74;
+  --sky: #7db8e8;
+
+  /* Text — warm off-whites on black */
+  --text: #f4efe0;
+  --muted: #c6bda3;
+  --muted-2: #9d9378;
+
+  /* Lines */
+  --line: #3a3320;
+  --line-soft: #2b2718;
+  --line-gold: #4a3f22;
+
+  /* States */
+  --danger: #e05a4a; /* destructive actions only */
+  --ok: #8fe388; /* pass states only (SQA PASS, verified) */
+
+  /* Motion */
+  --ease-press: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* The slant — one angle everywhere */
+  --slant: 14px;
+}
+
+/* --- 2. Logo classes ------------------------------------------------------ */
+/* The marks are SVG files in images/. These classes size and place them.
+   Never stretch a mark; never recolor it outside the color system;
+   never place it on a busy photograph; never use it below 24px
+   (below that, use the M mark alone). */
+.ship-logo-mark {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.ship-logo-mark--large { width: 96px; height: 96px; }
+.ship-logo-mark--small { width: 24px; height: 24px; }
+
+.ship-logo-gear {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.ship-logo-gear--large { width: 96px; height: 96px; }
+
+.ship-wordmark {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Lockups: mark + wordmark, the pair */
+.ship-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+.ship-lockup--stacked {
+  flex-direction: column;
+  text-align: center;
+  gap: 8px;
+}
+
+/* --- 3. Slanted panels (the 14px angle) ----------------------------------- */
+/* clip-path shapes the panel; labels stay horizontal. Shadows use
+   filter: drop-shadow() so they follow the slant (box-shadow would
+   draw a rectangle and break it). */
+.ship-slant {
+  clip-path: polygon(
+    var(--slant) 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+/* Gold slanted panel, active state — background + label in ONE rule.
+   This is the blank-button lesson: never split them. */
+.ship-slant-gold,
+.ship-slant-gold[aria-current="page"],
+.ship-slant-gold[aria-pressed="true"] {
+  background: linear-gradient(
+    180deg,
+    var(--gold-100) 0%,
+    var(--gold-bright) 34%,
+    var(--gold) 62%,
+    var(--gold-500) 100%
+  );
+  color: var(--gold-ink);
+  border: 1px solid #96762a;
+}
+
+/* Dark slanted panel, idle state */
+.ship-slant-dark {
+  background: linear-gradient(180deg, #2c2740 0%, #17141f 100%);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+/* The gold beam — carries the menu's angle down into the page */
+.ship-beam {
+  height: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold-dim) 18%,
+    var(--gold) 50%,
+    var(--gold-dim) 82%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    var(--slant) 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+}
+
+/* --- 4. Gold buttons (3D press) -------------------------------------------- */
+.ship-btn-gold {
+  background: linear-gradient(
+    180deg,
+    var(--gold-100) 0%,
+    var(--gold-bright) 34%,
+    var(--gold) 62%,
+    var(--gold-500) 100%
+  );
+  color: var(--gold-ink);
+  border: 1px solid #96762a;
+  box-shadow:
+    0 4px 0 var(--gold-deep),
+    0 8px 18px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.16s var(--ease-press),
+    box-shadow 0.16s var(--ease-out);
+}
+.ship-btn-gold:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--gold-deep),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* --- 5. Who-chooser chips (Me / Eve / Bridge crew) ------------------------- */
+/* Large type, large targets (min-height 48px), gold when ON, dark when OFF.
+   Background + label in one rule (the blank-button lesson). */
+.ship-who-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(180deg, #2c2740 0%, #17141f 100%);
+  color: var(--text);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  clip-path: polygon(
+    var(--slant) 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+.ship-who-chip--on {
+  background: linear-gradient(
+    180deg,
+    var(--gold-100) 0%,
+    var(--gold-bright) 34%,
+    var(--gold) 62%,
+    var(--gold-500) 100%
+  );
+  color: var(--gold-ink);
+  border-color: #96762a;
+}
+
+/* --- 6. Status and verdict chips ------------------------------------------- */
+.ship-chip-pass {
+  background: var(--ok);
+  color: #0d2b08;
+  border: 1px solid #4d8a3f;
+}
+.ship-chip-fail {
+  background: var(--danger);
+  color: #fff8e1;
+  border: 1px solid #8f2f24;
+}
+.ship-chip-blocked {
+  background: var(--panel-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+/* --- 7. Focus — visible everywhere ------------------------------------------ */
+.ship-focusable:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* --- 8. Selection ------------------------------------------------------------ */
+::selection {
+  background: rgba(227, 185, 62, 0.4);
+  color: #fff8e1;
+}
+
+/* --- 9. Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ship-slant,
+  .ship-who-chip,
+  .ship-btn-gold {
+    transition: none;
+  }
+}

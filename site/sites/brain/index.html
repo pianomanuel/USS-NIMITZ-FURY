@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brain — D1 Memory Graph — USS-NIMITZ-FURY</title>
+<meta name="theme-color" content="#101820">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#f5eeda;font-family:-apple-system,system-ui,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{color:#ffb612;font-size:30px;margin:8px 0}
+h2{color:#ffb612;font-size:21px;margin:26px 0 8px}.card{border:1px solid #ffb612;border-radius:18px;padding:16px;margin:14px 0;background:rgba(255,182,18,.06)}
+a.btn{display:flex;align-items:center;min-height:56px;padding:14px 16px;margin:8px 0;border:1px solid #ffb612;border-radius:14px;color:#ffb612;text-decoration:none;font-size:17px;font-weight:650}
+a.btn.primary{background:#ffb612;color:#101820}img.eve{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #ffb612;box-shadow:0 0 32px rgba(255,182,18,.55)}
+.small{opacity:.88;font-size:15px}:focus-visible{outline:3px solid #ffb612;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<img class="eve" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Brain — the ship remembers</h1>
+<p>Welcome aboard, Robert. I am Eve, lead AI person. The mind is a starship, so the ship keeps a brain:
+a persistent memory graph in the main D1 database. <strong>D1 first, online only on a miss.</strong>
+I forget, you remind me — and now the graph reminds us both.</p>
+
+<div data-ship-menu="public"></div>
+
+<section class="card" aria-label="Live counts">
+<h2>Live counts</h2>
+<p id="counts">Checking the hub…</p>
+<p class="small" id="countsNote">Static snapshot, Dec 23, 2026, SELECT-verified in D1: brain nodes 118 (63 decks, 30 commands, 25 categories), edges 112, patterns 136 — including 52 gap decks no command reaches yet. Ship index 70 rows, hub commands 30. Top category: music.
+If live numbers above differ, the live hub is the truth.</p>
+</section>
+
+<section class="card" aria-label="How the brain works">
+<h2>How it works</h2>
+<p><strong>Nodes</strong> are decks, command categories, and commands. <strong>Edges</strong> link a category to its
+commands, a command to the deck it routes to, and a deck to the categories it mentions.
+<strong>Patterns</strong> are computed from the graph: top categories, decks no command reaches yet (gaps),
+categories that travel together, and hub decks many commands route to.</p>
+<p>Public-clean only: this page and the public brain hold deck titles, routes, and categories — never private
+content, never Listen material, never medical data. Private memory stays in the private database behind the gate.</p>
+<p>Offline, commands queue on your device and sync through the ship pipe when you are back online.
+Gated Listen is never cached and never enters the public graph.</p>
+</section>
+
+<section class="card" aria-label="Patterns">
+<h2>Patterns Eve watches</h2>
+<p id="patterns">Pattern list loads from the hub when the brain endpoint is live.
+Until then, honestly: gaps are public decks with no command routing to them, and each gap becomes a staged ticket for Eve — parent USS-3685 — so the ship learns a route instead of forgetting.</p>
+</section>
+
+<h2>Use the brain</h2>
+<a class="btn primary" href="../hub/">Ship Hub — ask Eve, D1 first</a>
+<a class="btn" href="../../deck1.html?opening=1#start">Deck 1 — Eve, Talk / Ask</a>
+<a class="btn" href="../music-room/">Music Room — sheet music catalog</a>
+<a class="btn" href="../../nav.html">All decks — Navigation</a>
+<a class="btn" href="../../listen-room.html">Listen — gated door, 18+ passcode</a>
+
+<p class="small">Copyright 2026 Joseph Robert Manuel IV. Original ship. One memory, one relationship, one day at a time.</p>
+</main>
+<script src="../../ship-menu.js"></script>
+<script>
+(function(){
+var API="https://ship-hub.pianomanuel.workers.dev";
+var el=document.getElementById("counts"),pat=document.getElementById("patterns");
+fetch(API+"/brain").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+  el.textContent="Brain nodes: "+d.counts.nodes+" · edges: "+d.counts.edges+" · patterns: "+d.counts.patterns+
+    " · ship index: "+d.counts.ship_index+" · hub commands: "+d.counts.hub_commands;
+  if(d.patterns&&d.patterns.length){
+    pat.textContent=d.patterns.slice(0,12).map(function(p){return p.kind+": "+p.label+" — "+(p.detail||"");}).join("\n");
+    pat.style.whiteSpace="pre-wrap";
+  }
+}).catch(function(){
+  fetch(API+"/health").then(function(r){return r.json();}).then(function(d){
+    el.textContent="Hub live. D1 commands: "+((d.counts||{}).hub_commands??"?")+
+      " · ship index: "+((d.counts||{}).ship_index??"?")+
+      ". Brain endpoint not live yet — counts below are the dated snapshot.";
+  }).catch(function(){
+    el.textContent="Hub unreachable right now — offline shell still works. Dated snapshot below.";
+  });
+});
+})();
+</script>
+<footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

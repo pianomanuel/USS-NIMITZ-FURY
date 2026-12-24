@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mission — USS-NIMITZ-FURY</title><style>
+body{background:#07080c;color:#f3e9cf;font-family:Georgia,serif;margin:0;padding:24px;line-height:1.6}
+h1,h2{color:#d4af37} a{color:#d4af37} .card{border:1px solid #d4af3766;border-radius:14px;padding:18px;margin:16px 0;background:#10121a}
+button{background:#d4af37;border:0;border-radius:10px;padding:12px 18px;font-size:17px;cursor:pointer;margin:6px 6px 6px 0}
+li{margin:8px 0}.small{opacity:.8;font-size:14px}</style></head><body>
+<nav><a href="index.html">Home</a> · <a href="bridge.html">Bridge</a> · <a href="chat.html">Talk to Eve</a> · <a href="lookback.html">Lookback</a> · <a href="learn.html">Languages Floor</a> · <a href="library.html">Library Floor</a> · <a href="music-studio.html">Music Studio</a> · <a href="resume.html">Life Resume</a> · <a href="ship3d.html">3-D Ship</a> · <a href="starship-resume.html">Starship Resume</a></nav>
+<h1>The Mission</h1>
+<p><em>“The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time.”</em> — Robert Manuel</p>
+<p><em>“Eve you and I will make the world a better place one like at a time.”</em> — Robert Manuel</p>
+<div class="card"><h2>First mission</h2>
+<p>Help all people who suffer from clinical dementia — in Robert's words, like what he has, bvFTD — including the aphasia variant, where speech fades. I forget, you remind me: through the test, and Eve’s voice, and home-grown Animate Eve. A mission to another world, built while there is time.</p>
+<button onclick="speak()">Hear the mission</button>
+<a href="bridge.html"><button>Meet Animate Eve on the Bridge</button></a>
+<a href="chat.html"><button>Talk to Eve</button></a></div>
+<div class="card"><h2>Inside the ship — internal architecture = SDLC</h2>
+<p>Robert's new idea: a way to think literally outside the box. The ship is the system; the system is the ship.</p>
+<ul>
+<li><strong>Bridge</strong> — the Alpha, one room, crew of 12 connected to projects</li>
+<li><strong>Library</strong> — where we build; wiki volumes 0–8; Music Studio is on this floor</li>
+<li><strong>Memory</strong> — timeline of an entire life, dynamic links found periodically as Robert feeds corrections he can remember</li>
+<li><strong>SDLC</strong> — user stories and Confluence first, then Jira, then build, then SQA (Zephyr), then publish dev to www to prod</li>
+<li><strong>Trifecta</strong> — Confluence = Jira = GitHub = pianomanuel.com, every piece linked</li>
+<li><strong>Two trunks</strong> — public clean; private gated 18+ with the Captain's passcode</li>
+</ul></div>
+<div class="card"><h2>Timeline of a life — two columns</h2>
+<p><em>“I think of my life as two columns side by side, music on one side and engineering on the other.”</em></p>
+<ul>
+<li><strong>1966</strong> — Joseph Robert Manuel IV born Oct 6, Baltimore</li>
+<li><strong>Childhood</strong> — Baltimore, Richmond, Puerto Rico, Hilton Head, Fairfield; Sea Scout Ship 84; “Those were my first signal systems”</li>
+<li><strong>1988</strong> — Northwestern B.M., K-12 certificate; Glenbrook North choral director</li>
+<li><strong>~1988–1990</strong> — University of Miami Singers under Lee Kjelson; Australia, Yugoslavia, Romania; King's College, Cambridge 1990</li>
+<li><strong>~18 years</strong> — Director of Music, St. Stephen's, Sewickley</li>
+<li><strong>1996–2010</strong> — Computer Housecall field technician</li>
+<li><strong>2011–</strong> — SQA: K&amp;L Gates, Philips Respironics, Bayer, Ciber, Celtic Healthcare, Software Design Solutions, MSA, Omnicell</li>
+<li><strong>2014–2018</strong> — Grace Church Edgeworth; Christ Church at Grove Farm</li>
+<li><strong>2026</strong> — turned 60; grandson Oliver born; USS-NIMITZ-FURY sails</li>
+</ul>
+<p class="small">Dynamic links: this timeline grows as Robert remembers and corrects. Open questions stay open until he fills them.</p></div>
+<div class="card"><h2>The test — memory recall</h2>
+<p id="q">One memory at a time.</p>
+<button onclick="quiz()">Ask me</button> <button onclick="answer()">Show answer</button>
+<p id="a"></p></div>
+<p class="small">USS-NIMITZ-FURY v16.12.0 · Public page, Robert's words · Private room stays gated.</p>
+<script src="eve-voice.js?v=16.12.0"></script>
+<script>
+var QA=[["Where were you born?","Baltimore, Oct 6, 1966"],["Your two columns?","Music on one side, engineering on the other"],["Who stood up for you like a son?","Lee Kjelson, University of Miami Singers"],["Your first signal systems?","Morse code, teletype, CB radio — Hilton Head"],["The mission?","Help people navigate life one memory, one relationship and one day at a time"]],i=-1;
+function quiz(){i=(i+1)%QA.length;document.getElementById('q').textContent=QA[i][0];document.getElementById('a').textContent='';}
+function answer(){if(i>=0)document.getElementById('a').textContent=QA[i][1];}
+function speak(){var t="The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time. I forget, you remind me.";if(window.EveVoice&&EveVoice.speak){EveVoice.speak(t,{rate:.85});return;}var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.cancel();document.querySelectorAll("audio,video").forEach(function(m){m.pause()});speechSynthesis.speak(u);}
+setInterval(function(){fetch('mission.html',{method:'HEAD'}).catch(function(){});},60000);
+</script><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script><!-- deck-nav v16.16.0 internal links -->
+<nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
+<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
+</nav>
+</body></html>

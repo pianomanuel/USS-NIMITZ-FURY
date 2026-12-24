@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quick Start — USS-NIMITZ-FURY</title><style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#fff;--panel:#000}
+body{background:var(--bg);color:var(--ink);font-family:system-ui;margin:0;padding:20px;max-width:860px;margin:auto;transition:background .4s}
+body.fresh{--bg:#16202b}body.dark{--bg:#05070a;--gold:#c98a12}
+a,button{color:var(--gold);display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid var(--gold);border-radius:12px;margin:10px 0;text-decoration:none;min-height:56px;background:var(--panel);font-size:17px;text-align:left}
+h1,h2{color:var(--gold)}table{width:100%;border-collapse:collapse}td,th{border:1px solid #445;padding:10px;text-align:left}th{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.row{display:flex;gap:10px}.row button{flex:1}
+</style><script src="eve-voice.js"></script></head><body>
+<h1>Quick Start — USS-NIMITZ-FURY</h1>
+<p>Welcome aboard. Eve reads everything on this ship: one voice, warm and calm, single call at a time. Anthropic and other outside AIs are creative input only — Eve stays host, structure, and voice.</p>
+<a href="bridge.html">Bridge — Talk to Eve</a><a href="tree.html">Ship Tree — two silos</a><a href="blueprints.html">Blueprints — 3-D UI</a><a href="index.html#listen">Deck 13 — gated 🔒</a>
+<h2>Quick Start (wiki)</h2>
+<p>1. Board: age + identity check, verified ID only. 2. Bridge: Talk to Eve, Story, Search. 3. MemoryBox: add one memory bit at a time. 4. Music Studio: practice, record, Eve voice only. 5. Library / Education: learn, read, ask. 6. Deck 13: private door, passcode, remember-device. Full wiki: Confluence USS space, master index; Jira USS board carries matching cards.</p>
+<button onclick="EveVoice&&EveVoice.speak('Quick Start, Robert. Board, Bridge, one memory at a time. I am right here with you.')">Eve reads Quick Start</button>
+<button onclick="EveVoice&&EveVoice.stop&&EveVoice.stop()">Stop voice</button>
+<h2>Org chart — crew stations (original names)</h2>
+<p>Robert is Captain and Project Lead; Eve manages through the crew. Original character names only — no cast, no likeness, no copied photos or designs. Our ship, our words.</p>
+<table><tr><th>Character</th><th>Station</th><th>VM panel</th></tr>
+<tr><td>Robert Manuel</td><td>Captain — vision, final say</td><td>Captain's Chair</td></tr>
+<tr><td>Eve</td><td>XO — host, voice, structure</td><td>Bridge / Control (Bridge only)</td></tr>
+<tr><td>Aria Vale</td><td>Memory steward</td><td>MemoryBox</td></tr>
+<tr><td>Mira Solace</td><td>Journey / timeline</td><td>Journey Deck</td></tr>
+<tr><td>Jordana Reyes</td><td>Music / Studio</td><td>Studio Room</td></tr>
+<tr><td>Sera Quinn</td><td>Library / Education</td><td>Education Floor</td></tr>
+<tr><td>Talla Brooks</td><td>Engineering / D1</td><td>Onboard Computer</td></tr>
+<tr><td>Willa Hart</td><td>Care / reminders</td><td>Captain's Chair</td></tr>
+<tr><td>Deanna Cross</td><td>Counsel — listening</td><td>Bridge</td></tr>
+<tr><td>Beverly Lane</td><td>Health records (records only)</td><td>Private, gated</td></tr>
+<tr><td>Calla Reed</td><td>Comms / pigeon</td><td>Mail Rules</td></tr>
+<tr><td>Jonah Pike</td><td>SQA / Zephyr</td><td>Control (Bridge only)</td></tr></table>
+<h2>Infrastructure gaps — documentation first, then code</h2>
+<table><tr><th>Gap</th><th>Doc first</th><th>Priority</th></tr>
+<tr><td>Live D1 row seed</td><td>Batch order + verify counts (9,661 / 1,208)</td><td>P1 — auth leg</td></tr>
+<tr><td>Real OAuth login</td><td>Verified-ID + age spec, provider choice</td><td>P1 — Robert tap</td></tr>
+<tr><td>Edge lock (private scripts)</td><td>Worker gate design, backout</td><td>P1 — USS-2678</td></tr>
+<tr><td>CI workflows</td><td>Baseline checks list</td><td>P2 — GitHub permission</td></tr>
+<tr><td>Exchange / MS365</td><td>Tenant + license decision, no Azure</td><td>P2 — cost named first</td></tr>
+<tr><td>iOS Xcode run</td><td>Swift files + signing steps</td><td>P2 — Mac leg</td></tr>
+<tr><td>One Jira org</td><td>Offline diff, retirement plan</td><td>P3 — approval</td></tr></table>
+<p>Rule: write the requirement and the test first (Jira + Confluence matching cards, Zephyr), then code the smallest safe step, verify, publish dev → www → prod.</p>
+<h2>Your own starship</h2>
+<p>The ship replicates for any verified individual: age checked, identity verified, email/account verified before a personal ship is created. One memory, one relationship, one day at a time — for people who need it, like Robert. Login template today; real OAuth not connected, nothing faked.</p>
+<h2>Fresh each login — theme morph</h2>
+<p>Same stylesheet structure, slight morph each login: fresh and helpful with Eve on the Bridge; dark and quiet at the Deck 13 door. Try it:</p>
+<div class="row"><button id="fresh">Fresh Eve</button><button id="dark">Dark door</button><button id="base">Base</button></div>
+<p id="state" aria-live="polite">Base theme.</p>
+<p>Deck 13 content stays behind the passcode gate — this page shows only the door. Private side never prefetched, never public.</p>
+<script>
+function set(c,t){document.body.className=c;document.getElementById('state').textContent=t}
+document.getElementById('fresh').onclick=function(){set('fresh','Fresh Eve theme.')};
+document.getElementById('dark').onclick=function(){set('dark','Dark door theme. Gate still required.')};
+document.getElementById('base').onclick=function(){set('','Base theme.')};
+</script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

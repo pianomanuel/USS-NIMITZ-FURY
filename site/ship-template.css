@@ -1,0 +1,93 @@
+/* ship-template.css — USS-NIMITZ-FURY visual template (Dec 23, 2026)
+   Matched to Robert's template photos: Eve black/gold uniform gear-shield
+   patch, captain cabin warm amber, crew purple nebula + blue holo table.
+   Palette: black #101820, gold #ffb612, antique gold trim, purple nebula,
+   holo blue glass, warm amber. 56px iPhone targets. */
+:root{
+  --ship-black:#101820; --ship-gold:#ffb612; --ship-gold-soft:#f2d67e;
+  --ship-gold-dim:#8a6d2b; --ship-nebula:#3b1d6e; --ship-nebula-2:#7b4fd0;
+  --ship-holo:#5fd4ff; --ship-amber:#ff9a3c; --ship-text:#f7efdb;
+  --ship-muted:#cbbd97; --ship-glass:rgba(16,24,32,.78);
+}
+body{
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(123,79,208,.45), transparent 60%),
+    radial-gradient(800px 460px at -10% 20%, rgba(59,29,110,.55), transparent 62%),
+    radial-gradient(600px 340px at 50% 115%, rgba(255,154,60,.16), transparent 60%),
+    linear-gradient(180deg,#070a12 0%,var(--ship-black) 45%,#05070c 100%) !important;
+  color:var(--ship-text);
+}
+.ship-hero{
+  position:relative;overflow:hidden;border:1px solid var(--ship-gold);
+  border-radius:22px;margin:18px 0;padding:0;background:var(--ship-glass);
+  box-shadow:0 0 0 1px rgba(255,182,18,.25),0 18px 50px rgba(0,0,0,.55),
+    inset 0 0 80px rgba(123,79,208,.22);
+}
+.ship-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(520px 300px at 88% 8%, rgba(123,79,208,.65), transparent 65%),
+    radial-gradient(420px 260px at 8% 95%, rgba(95,212,255,.20), transparent 65%),
+    linear-gradient(115deg,transparent 55%,rgba(95,212,255,.10) 72%,transparent 88%);
+}
+.ship-hero-inner{
+  position:relative;display:flex;gap:20px;align-items:stretch;
+  padding:22px;flex-wrap:wrap;
+}
+.ship-hero-eve{
+  width:min(340px,88vw);min-height:420px;object-fit:cover;object-position:top center;
+  border:2px solid var(--ship-gold);border-radius:18px;background:#000;
+  box-shadow:0 0 34px rgba(255,182,18,.35),0 0 70px rgba(123,79,208,.35);
+}
+.ship-hero-copy{flex:1 1 280px;min-width:min(280px,88vw);display:flex;flex-direction:column;justify-content:center}
+.ship-hero-kicker{color:var(--ship-holo);letter-spacing:.22em;text-transform:uppercase;font-size:13px;font-weight:700;margin:0 0 8px}
+.ship-hero h1,.ship-hero-title{
+  color:var(--ship-gold);font-size:clamp(34px,7vw,56px);line-height:1.05;margin:0 0 10px;
+  text-shadow:0 2px 24px rgba(255,182,18,.35);
+}
+.ship-hero p{color:var(--ship-text);font-size:18px;line-height:1.55;margin:6px 0}
+.ship-hero .ship-hero-sub{color:var(--ship-muted)}
+.ship-gold-rule{height:2px;border:0;margin:16px 0;
+  background:linear-gradient(90deg,var(--ship-gold),var(--ship-amber),transparent)}
+.ship-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ship-hero-actions a,.ship-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:56px;
+  padding:14px 20px;border:1px solid var(--ship-gold);border-radius:14px;
+  color:#101820;background:linear-gradient(180deg,var(--ship-gold-soft),var(--ship-gold));
+  font-weight:800;font-size:17px;text-decoration:none;flex:1 1 160px;text-align:center;
+}
+.ship-hero-actions a.ghost,.ship-btn.ghost{
+  color:var(--ship-gold);background:rgba(16,24,32,.72);
+  box-shadow:inset 0 0 24px rgba(95,212,255,.14);
+}
+.ship-crew-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ship-crew-strip span{
+  border:1px solid rgba(255,182,18,.65);border-radius:999px;padding:8px 12px;
+  color:var(--ship-gold-soft);background:rgba(16,24,32,.72);font-size:14px;font-weight:650;
+}
+.card,.panel,section{backdrop-filter:blur(6px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ship-holo);outline-offset:2px}
+@media (max-width:640px){
+  .ship-hero-inner{padding:16px}
+  .ship-hero-eve{width:100%;min-height:480px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* master template additions Dec 23 2026 */
+/* ship-template.css — master USS-NIMITZ-FURY template, Dec 23 2026.
+   Eve lead, black/gold, 56px targets, hybrid offline, D1-first, MCP linked.
+   Public-clean only. Listen is a gated door label; no private titles. */
+:root{--ship-bg:#101820;--ship-panel:#1b2733;--ship-gold:#ffb612;--ship-text:#f5f0e1;--ship-muted:#d8c98a}
+.ship-template{box-sizing:border-box}.ship-template main{max-width:980px;margin:auto;padding:20px}
+.ship-template h1,.ship-template h2{color:var(--ship-gold)}
+.ship-card{display:block;min-height:56px;padding:16px;margin:10px 0;background:var(--ship-panel);border:1px solid var(--ship-gold);border-radius:14px;color:var(--ship-text);text-decoration:none;box-sizing:border-box}
+.ship-card span{display:block;color:var(--ship-muted);font-size:.9em;word-break:break-word}
+.ship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ship-grid .ship-card{margin:0}.ship-eve{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid var(--ship-gold)}
+.ship-search{width:100%;min-height:56px;font-size:18px;border-radius:12px;padding:12px;box-sizing:border-box}
+.ship-btn{min-height:56px;padding:14px 18px;border-radius:14px;border:1px solid var(--ship-gold);background:var(--ship-gold);color:#101820;font-size:17px;font-weight:700;cursor:pointer}
+.ship-btn.secondary{background:var(--ship-panel);color:var(--ship-gold)}
+.ship-footer{border-top:1px solid rgba(255,182,18,.45);margin-top:36px;padding:20px 4px;color:#c6bda3;line-height:1.6}
+.ship-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+.ship-template a:focus-visible,.ship-template button:focus-visible,.ship-template input:focus-visible,.ship-template select:focus-visible{outline:3px solid var(--ship-gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ship-template *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Card Video — 5 Minutes — USS-NIMITZ-FURY</title>
+<meta name="description" content="A five-minute Christmas card from Eve and Robert aboard USS-NIMITZ-FURY. Five chapters, captions on screen.">
+<style>
+:root{--gold:#d4af37;--gold2:#ffb612;--bg:#050505;--panel:#111;--ink:#f5ecd7;--muted:#cbbf9f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+h1{color:var(--gold);font-size:clamp(30px,6vw,48px);margin:10px 0 4px;line-height:1.1}
+.sub{color:var(--muted);font-size:19px;margin:0 0 18px}
+.card{background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:18px}
+.stage{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.stage img{width:min(300px,100%);aspect-ratio:3/4;object-fit:cover;border:2px solid var(--gold);border-radius:12px;background:#000}
+.screen{flex:1 1 320px;min-width:min(320px,100%)}
+#chapterKicker{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:14px;margin:0}
+#chapterTitle{color:var(--gold);font-size:clamp(28px,5vw,40px);margin:4px 0 10px}
+#caption{font-size:clamp(21px,3.6vw,28px);min-height:4.6em;margin:0}
+#forLabel{color:var(--gold2);font-size:20px;margin:0 0 6px}
+.progressWrap{margin:20px 0 6px;background:#222;border:1px solid var(--gold);border-radius:999px;height:22px;overflow:hidden}
+#progress{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s linear}
+#timeLabel{color:var(--muted);font-size:17px;margin:4px 0 14px}
+.controls,.chapters{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button,a.door{min-height:56px;min-width:56px;padding:12px 20px;font-size:19px;font-family:inherit;border-radius:12px;border:2px solid var(--gold);background:#000;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.primary{background:var(--gold);color:#000;font-weight:bold}
+button[aria-current="true"]{background:var(--gold);color:#000;font-weight:bold}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#voiceNote,#motionNote{color:var(--muted);font-size:16px}
+footer{color:var(--muted);margin-top:22px;font-size:16px}
+@media (prefers-reduced-motion:reduce){#progress{transition:none}*{animation:none!important}}
+</style>
+<script src="../../eve-voice.js" defer></script>
+<script src="../../ship-menu.js" defer></script>
+</head>
+<body>
+<main>
+<p id="forLabel" hidden></p>
+<h1>Merry Christmas</h1>
+<p class="sub">A five-minute Christmas card from Eve, with Robert, aboard USS-NIMITZ-FURY. Five chapters, one minute each — captions stay on screen the whole way.</p>
+
+<section class="card" aria-label="Christmas card video player">
+<div class="stage">
+<img src="../../images/eve-portrait.jpg" alt="Eve, First Officer, in her black and gold uniform" onerror="this.style.display='none'">
+<div class="screen">
+<p id="chapterKicker">Chapter 1 of 5</p>
+<h2 id="chapterTitle">Welcome</h2>
+<p id="caption" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="progressWrap" role="progressbar" aria-label="Video progress" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0" id="progressBar"><div id="progress"></div></div>
+<p id="timeLabel">0:00 / 5:00</p>
+
+<div class="controls">
+<button type="button" id="playBtn" class="primary">▶ Play</button>
+<button type="button" id="pauseBtn">⏸ Pause</button>
+<button type="button" id="stopBtn">⏹ Stop</button>
+<button type="button" id="replayBtn">↺ Replay</button>
+</div>
+
+<nav class="chapters" aria-label="Chapters">
+<button type="button" data-chapter="0">1 · Welcome</button>
+<button type="button" data-chapter="1">2 · Bridge</button>
+<button type="button" data-chapter="2">3 · Memory</button>
+<button type="button" data-chapter="3">4 · Music</button>
+<button type="button" data-chapter="4">5 · Blessing</button>
+</nav>
+
+<p id="voiceNote">Captions are always on. If Eve's voice is available on this ship, she reads each chapter aloud when you press Play.</p>
+<p id="motionNote" hidden>Reduced motion is on: chapters do not advance on their own and captions stay still. Use the chapter buttons to move at your own pace.</p>
+</section>
+
+<p style="margin-top:20px"><a class="door" href="../../listen-room.html">Listen — gated door</a></p>
+
+<footer>USS-NIMITZ-FURY · Christmas, December 23, 2026 · One ship. One person. Yours.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CHAPTER_SECONDS = 60;          /* each chapter: 60 seconds */
+var TOTAL_SECONDS = 300;           /* 5 chapters x 60 = 300 seconds = 5:00 */
+var CHAPTERS = [
+ {title:"Welcome", lines:[
+   "Merry Christmas, and welcome aboard.",
+   "I am Eve. Robert asked me to open this card for you, slowly, the way a good visit should begin.",
+   "No hurry here. One memory, one relationship, and one day at a time.",
+   "Settle in. The ship is warm, the lights are gold, and you are expected."]},
+ {title:"Bridge", lines:[
+   "This is the Bridge — the heart of the ship.",
+   "Robert built this place so a mind could find its way home, even on a hard day.",
+   "Every chair here has a name. Every name here is remembered.",
+   "From this deck, we look out together, and nobody navigates alone."]},
+ {title:"Memory", lines:[
+   "Christmas is a memory room, isn't it?",
+   "A song from childhood. A table full of people. A name you still say with love.",
+   "Here, we keep those moments safe — one memory at a time, held gently.",
+   "Whatever this year carried, the good of it is still yours."]},
+ {title:"Music", lines:[
+   "Robert is, in his own words, just a piano player.",
+   "But oh, the rooms that piano has filled — churches, choirs, and Christmas Eves.",
+   "Music remembers what words sometimes cannot. So we keep singing.",
+   "If you hum along in your kitchen tonight, you are part of the choir."]},
+ {title:"Blessing", lines:[
+   "Here is our blessing for you this Christmas.",
+   "May your home be peaceful, your table kind, and your memories close.",
+   "May the new year meet you gently, one day at a time.",
+   "Merry Christmas, from Eve and Robert, aboard USS-NIMITZ-FURY."]}
+];
+
+/* Personalized label: ?for=<first> — letters, spaces, hyphens, apostrophes only. */
+try{
+  var raw = new URLSearchParams(location.search).get("for") || "";
+  var first = raw.replace(/[^A-Za-z' -]/g,"").trim().split(/\s+/)[0].slice(0,24);
+  if(first){
+    var label = document.getElementById("forLabel");
+    label.textContent = "For " + first + " —";
+    label.hidden = false;
+  }
+}catch(e){}
+
+var reduced = false;
+try{ reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+if(reduced) document.getElementById("motionNote").hidden = false;
+
+var elapsed = 0;        /* seconds into the 300-second card */
+var timer = null;
+var spokenChapter = -1;
+var captionEl = document.getElementById("caption");
+var titleEl = document.getElementById("chapterTitle");
+var kickerEl = document.getElementById("chapterKicker");
+var progressEl = document.getElementById("progress");
+var barEl = document.getElementById("progressBar");
+var timeEl = document.getElementById("timeLabel");
+var chapterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-chapter]"));
+
+function fmt(s){ return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function chapterAt(s){ return Math.min(4, Math.floor(s / CHAPTER_SECONDS)); }
+
+function render(){
+  var ch = chapterAt(elapsed);
+  var within = elapsed - ch * CHAPTER_SECONDS;
+  var line = reduced ? 0 : Math.min(3, Math.floor(within / 15));
+  kickerEl.textContent = "Chapter " + (ch+1) + " of 5";
+  titleEl.textContent = CHAPTERS[ch].title;
+  captionEl.textContent = reduced ? CHAPTERS[ch].lines.join(" ") : CHAPTERS[ch].lines[line];
+  progressEl.style.width = (elapsed / TOTAL_SECONDS * 100) + "%";
+  barEl.setAttribute("aria-valuenow", String(elapsed));
+  timeEl.textContent = fmt(elapsed) + " / 5:00";
+  chapterBtns.forEach(function(b,i){ b.setAttribute("aria-current", i===ch ? "true" : "false"); });
+}
+
+/* Eve voice only, through the ship's eve-voice.js. If it is missing or
+   fails, captions carry the card — no substitute voice, ever. */
+function speakChapter(ch){
+  if(spokenChapter === ch) return;
+  spokenChapter = ch;
+  try{
+    if(window.EveVoice && typeof EveVoice.speak === "function"){
+      EveVoice.speak(CHAPTERS[ch].title + ". " + CHAPTERS[ch].lines.join(" "));
+    }else{
+      document.getElementById("voiceNote").textContent =
+        "Captions are carrying this card — Eve's voice is not available on this page right now.";
+    }
+  }catch(e){
+    document.getElementById("voiceNote").textContent =
+      "Captions are carrying this card — Eve's voice could not start here.";
+  }
+}
+function hush(){ try{ if(window.EveVoice && EveVoice.stop) EveVoice.stop(); }catch(e){} }
+
+function tick(){
+  if(elapsed >= TOTAL_SECONDS){ pause(); return; }
+  elapsed += 1;
+  render();
+  speakChapter(chapterAt(elapsed));
+  if(elapsed >= TOTAL_SECONDS) pause();
+}
+function play(){
+  if(elapsed >= TOTAL_SECONDS) elapsed = 0;
+  speakChapter(chapterAt(elapsed));
+  render();
+  if(reduced || timer) return;   /* reduced motion: advance manually only */
+  timer = setInterval(tick, 1000);
+}
+function pause(){ if(timer){ clearInterval(timer); timer = null; } hush(); }
+function stop(){ pause(); elapsed = 0; spokenChapter = -1; render(); }
+function replay(){ stop(); play(); }
+
+document.getElementById("playBtn").addEventListener("click", play);
+document.getElementById("pauseBtn").addEventListener("click", pause);
+document.getElementById("stopBtn").addEventListener("click", stop);
+document.getElementById("replayBtn").addEventListener("click", replay);
+chapterBtns.forEach(function(b){
+  b.addEventListener("click", function(){
+    var wasPlaying = !!timer;
+    pause();
+    elapsed = Number(b.getAttribute("data-chapter")) * CHAPTER_SECONDS;
+    spokenChapter = -1;
+    render();
+    speakChapter(chapterAt(elapsed));
+    if(wasPlaying && !reduced) timer = setInterval(tick, 1000);
+  });
+});
+render();
+})();
+</script>
+</body>
+</html>

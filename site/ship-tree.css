@@ -1,0 +1,25 @@
+/* ship-tree.css — multi-level ship menu, Listen silo, FPV landing. Steelers black/gold. */
+:root{--st-black:#101820;--st-gold:#ffb612;--st-panel:#161d24;--st-line:#3a3320;--st-text:#f4ead0;--st-muted:#b8a67a}
+.ship-tree{border:1px solid var(--st-gold);background:var(--st-black);color:var(--st-text);padding:1rem;margin:1.2rem 0;border-radius:10px}
+.ship-tree h2{margin:.1rem 0 .4rem;color:var(--st-gold);text-transform:uppercase;letter-spacing:.06em}
+.ship-tree .muted{color:var(--st-muted)}
+.ship-tree details{border:1px solid var(--st-line);background:var(--st-panel);margin:.45rem 0;border-radius:8px}
+.ship-tree summary{min-height:56px;display:flex;align-items:center;padding:.7rem .9rem;cursor:pointer;font-weight:700;color:var(--st-gold)}
+.ship-tree details details{margin:.45rem .6rem}
+.ship-tree details details summary{min-height:52px;color:var(--st-text)}
+.ship-tree .links{display:flex;flex-wrap:wrap;gap:.5rem;padding:.4rem .8rem .9rem}
+.ship-tree .links a,.ship-tree button{min-height:56px;display:inline-flex;align-items:center;padding:.65rem 1rem;border:1px solid var(--st-gold);border-radius:8px;background:transparent;color:var(--st-gold);text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+.ship-tree .links a:active,.ship-tree button:active{transform:scale(.97)}
+.ship-tree .silo{border-color:#7a2e2e}
+.ship-tree .silo>summary{color:#ffb3a7}
+.ship-tree input[type=file]{min-height:56px;width:100%;color:var(--st-text);padding:.7rem 0}
+.ship-tree ul.files{margin:.4rem 0;padding-left:1.2rem}
+.ship-fpv{position:fixed;inset:0;z-index:9000;background:#000;color:#fff;display:none}
+.ship-fpv.on{display:block}
+.ship-fpv canvas{position:absolute;inset:0;width:100%;height:100%}
+.ship-fpv .frame{position:absolute;inset:4vh 4vw;border:2px solid var(--st-gold);border-radius:24px;box-shadow:inset 0 0 80px rgba(255,182,18,.25);pointer-events:none}
+.ship-fpv .hud{position:absolute;left:0;right:0;bottom:7vh;text-align:center;padding:0 1rem}
+.ship-fpv .hud h2{color:var(--st-gold);letter-spacing:.12em;text-transform:uppercase}
+.ship-fpv .hud button{min-height:56px;margin:.3rem;padding:.7rem 1.4rem;border-radius:8px;border:1px solid var(--st-gold);background:var(--st-gold);color:#101820;font:inherit;font-weight:800;cursor:pointer}
+.ship-fpv .hud button.ghost{background:transparent;color:var(--st-gold)}
+@media (prefers-reduced-motion:reduce){.ship-tree .links a:active,.ship-tree button:active{transform:none}}

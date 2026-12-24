@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email and Personalized Groups — USS-NIMITZ-FURY</title>
+<meta name="description" content="Communicate through email and personalized groups from USS-NIMITZ-FURY. Compose helpers only; nothing is sent from this page.">
+<link rel="stylesheet" href="../../ship-design.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080d;color:#f5f0e1;font-family:system-ui}
+main{max-width:900px;margin:auto;padding:16px 14px 48px}h1,h2{color:#ffb612}
+.card{background:rgba(16,24,32,.96);border:1px solid #ffb612;border-radius:18px;padding:18px;margin:14px 0}
+a,button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 16px;margin:8px 0;border-radius:14px;background:#ffb612;color:#101820;font-weight:700;text-decoration:none;border:0;font-size:17px;width:100%;cursor:pointer;text-align:center}
+.ghost{background:transparent;color:#ffb612;border:1px solid #ffb612}
+input,textarea,select{width:100%;min-height:56px;font-size:17px;padding:12px;border-radius:12px;border:1px solid #ffb612;background:#101820;color:#fff;margin:6px 0 12px}
+label{font-weight:650;color:#ffe9b0}.evewrap{text-align:center}
+.eveportrait{width:min(220px,60vw);aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:24px;border:2px solid #ffb612}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffe9b0;outline-offset:2px}
+</style><script src="../../eve-voice.js"></script><script src="../../ship-media.js"></script><script src="../../ship-menu.js" defer></script></head>
+<body><main>
+<h1>Email and personalized groups</h1>
+<div class="card evewrap">
+<img class="eveportrait" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h2>Eve, lead AI person</h2>
+<p>Welcome aboard, Robert. I am Eve. Choose a group, make it personal, and compose. Nothing sends from this page — you review the exact words and tap send in your own mail app.</p>
+</div>
+<div data-ship-menu="public"></div>
+
+<section class="card" aria-label="Personalized welcome link">
+<h2>Personalized welcome link</h2>
+<p>One ship. One person. Yours. Make a welcome link with a first name only — no email address, no private details in the link.</p>
+<label>First name<input id="firstName" autocomplete="off" placeholder="First name"></label>
+<p id="welcomeOut" role="status">Your personalized link will appear here.</p>
+<button id="copyWelcome" type="button">Copy welcome link</button>
+<a id="openWelcome" class="ghost" href="../../welcome.html">Open welcome page</a>
+</section>
+
+<section class="card" aria-label="Groups">
+<h2>Groups</h2>
+<p>Generic groups only on this public page. No real email addresses and no contact details live here.</p>
+<div id="groupCards"></div>
+</section>
+
+<section class="card" aria-label="Compose">
+<h2>Compose — helper only</h2>
+<p>The normal workflow: Draft, then Triple-check, then Robert tap, then Sent, then Reply check. This page helps with the draft. Sending happens only in your mail app, after your tap on the exact final words.</p>
+<label>Group
+<select id="group">
+<option>Family</option><option>Crew</option><option>Church and music</option><option>Friends</option>
+</select></label>
+<label>Subject<input id="subject" value="Welcome aboard USS-NIMITZ-FURY"></label>
+<label>Message<textarea id="body" rows="7">Welcome aboard USS-NIMITZ-FURY.
+
+The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship, and one day at a time.
+
+One ship. One person. Yours.
+
+With love,
+Robert, with Eve on the Bridge</textarea></label>
+<button id="addLink" type="button">Add my personalized welcome link</button>
+<a id="mailto" href="mailto:">Open in my mail app — I choose who receives it</a>
+<button id="copyDraft" class="ghost" type="button">Copy draft</button>
+<p id="composeState" role="status">Draft only. Nothing has been sent.</p>
+</section>
+
+<section class="card" aria-label="Workflow">
+<h2>Normal workflow</h2>
+<p>1. Draft the exact words. 2. Triple-check: destination right, content complete with links tested and nothing private, and Robert approval on the spot. 3. Robert tap to send in his mail app. 4. Sent, recorded in Jira. 5. Reply check at the next hourly report.</p>
+<a href="../christmas/">Merry Christmas — Bridge greeting and recording</a>
+<a class="ghost" href="../../deck1.html?opening=1">Deck 1 — fly-in to Eve</a>
+<a class="ghost" href="../../listen-room.html">Listen — gated door, 18+ passcode</a>
+</section>
+<p>Copyright 2026 Joseph Robert Manuel IV. Original ship. The mind is a starship.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var GROUPS=[
+ ["Family","The people closest to home. Warm, personal, one name at a time."],
+ ["Crew","The ship crew and builders. Clear orders, honest status, one day at a time."],
+ ["Church and music","Faith and music friends. Piano, choir, organ, and welcome."],
+ ["Friends","Old friends and new. A personal hello from the Bridge."]
+];
+var cards=document.getElementById("groupCards"),groupEl=document.getElementById("group");
+GROUPS.forEach(function(g){
+ var d=document.createElement("div");d.className="card";
+ var h=document.createElement("h3");h.textContent=g[0];h.style.color="#ffb612";d.appendChild(h);
+ var p=document.createElement("p");p.textContent=g[1];d.appendChild(p);
+ var b=document.createElement("button");b.type="button";b.textContent="Compose for "+g[0];
+ b.onclick=function(){groupEl.value=g[0];updateMailto();document.getElementById("subject").focus();};
+ d.appendChild(b);cards.appendChild(d);
+});
+var first=document.getElementById("firstName"),out=document.getElementById("welcomeOut"),
+ openW=document.getElementById("openWelcome"),subject=document.getElementById("subject"),
+ body=document.getElementById("body"),mailto=document.getElementById("mailto"),
+ state=document.getElementById("composeState");
+function welcomeLink(){
+ var n=(first.value||"").trim().split(/\s+/)[0]||"";
+ if(!n)return "";
+ return "https://www.pianomanuel.com/welcome.html?for="+encodeURIComponent(n)+"&from=robert";
+}
+function refreshWelcome(){
+ var link=welcomeLink();
+ out.textContent=link||"Your personalized link will appear here.";
+ openW.href=link||"../../welcome.html";
+}
+function updateMailto(){
+ mailto.href="mailto:?subject="+encodeURIComponent(subject.value)+
+  "&body="+encodeURIComponent(body.value);
+}
+first.addEventListener("input",refreshWelcome);
+subject.addEventListener("input",updateMailto);
+body.addEventListener("input",updateMailto);
+groupEl.addEventListener("change",function(){state.textContent="Group chosen: "+groupEl.value+". Draft only. Nothing has been sent.";});
+document.getElementById("addLink").onclick=function(){
+ var link=welcomeLink();
+ if(!link){state.textContent="Type a first name first, Robert.";first.focus();return;}
+ if(body.value.indexOf(link)===-1)body.value=body.value.replace(/\s+$/,"")+"\n\nYour welcome aboard: "+link+"\n";
+ updateMailto();state.textContent="Welcome link added to the draft, Robert. Nothing has been sent.";
+};
+function copy(text,msg){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(function(){state.textContent=msg;},
+   function(){state.textContent="Copy did not work here, Robert. Select the text and copy it by hand.";});
+ }else state.textContent="Copy is not supported here, Robert. Select the text and copy it by hand.";
+}
+document.getElementById("copyWelcome").onclick=function(){
+ var link=welcomeLink();
+ if(!link){state.textContent="Type a first name first, Robert.";first.focus();return;}
+ copy(link,"Welcome link copied, Robert.");
+};
+document.getElementById("copyDraft").onclick=function(){
+ copy(subject.value+"\n\n"+body.value,"Draft copied, Robert. Nothing has been sent.");
+};
+refreshWelcome();updateMailto();
+})();
+</script></body></html>

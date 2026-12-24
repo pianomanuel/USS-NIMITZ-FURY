@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ship Map — USS-NIMITZ-FURY clickable interior and exterior</title>
+<meta name="description" content="Every room, station and crew post clickable. Eve leads, Ani comms. Listen is a gated door only.">
+<link rel="stylesheet" href="../../ship-template.css">
+<link rel="stylesheet" href="../../ship-button.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif}
+main{max-width:1080px;margin:auto;padding:18px}
+h1{color:#ffb612;font-size:clamp(32px,7vw,54px);margin:8px 0}
+h2{color:#ffb612;margin:28px 0 10px}.sub{color:#cbbd97;font-size:18px;line-height:1.5}
+.stage{position:relative;border:1px solid #ffb612;border-radius:22px;overflow:hidden;
+ background:radial-gradient(700px 320px at 80% 0,rgba(255,182,18,.35),transparent 60%),
+ radial-gradient(600px 340px at 10% 90%,rgba(123,79,208,.55),transparent 62%),
+ linear-gradient(180deg,#0a0f1a,#101820 55%,#05070c);min-height:420px}
+.stage svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.room{min-height:96px;flex-direction:column;align-items:flex-start!important;justify-content:center!important}
+.room small{font-weight:600;opacity:.85}
+.deck{border:1px solid rgba(255,182,18,.55);border-radius:18px;padding:14px;margin:12px 0;background:rgba(16,24,32,.72)}
+.crew{display:flex;flex-wrap:wrap;gap:10px}.crew a{flex:1 1 180px}
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.hero img{width:min(300px,86vw);aspect-ratio:3/4;object-fit:cover;object-position:50% 15%;
+ border:2px solid #ffb612;border-radius:18px;box-shadow:0 0 60px rgba(255,182,18,.45)}
+.toggle{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toggle button{flex:1 1 160px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<p class="sub">USS-NIMITZ-FURY · Robert #1 · Eve #2 · Ani #3 Comms</p>
+<h1>Ship Map — everything clickable</h1>
+<p class="sub">Exterior and interior, zen black and gold. Tap a room, station, or crew post. Listen is a gated door only.</p>
+
+<section class="hero" aria-label="Eve">
+<img alt="Eve" data-eve src="../../eve.jpg" onerror="this.style.display='none'">
+<div><h2>Eve leads. Ani comms.</h2>
+<p class="sub">One Eve chat, bottom right, tied to the ship AI. Ani is number three, Grok link station.</p>
+<p><a data-ship-button href="../../sites/eve-live/">Eve Live</a>
+<a data-ship-button="ghost" href="../../sites/crew-org/">Crew Org — Ani #3</a></p></div>
+</section>
+
+<div class="toggle" role="group" aria-label="Choose view">
+<button class="ship-button" id="btnExt" aria-pressed="true">Exterior</button>
+<button class="ship-button ghost" id="btnInt" aria-pressed="false">Interior decks</button>
+</div>
+
+<section id="exterior" aria-label="Exterior clickable ship">
+<div class="stage">
+<svg viewBox="0 0 1000 460" role="img" aria-label="Starship exterior, gold nebula">
+<defs><linearGradient id="hull" x1="0" x2="1"><stop offset="0" stop-color="#1b2735"/><stop offset=".55" stop-color="#0d141f"/><stop offset="1" stop-color="#2a2110"/></linearGradient></defs>
+<ellipse cx="500" cy="180" rx="300" ry="86" fill="url(#hull)" stroke="#ffb612" stroke-width="3"/>
+<rect x="455" y="250" width="90" height="90" rx="18" fill="url(#hull)" stroke="#ffb612" stroke-width="3"/>
+<path d="M500 340 L250 430 L360 430 L500 370 L640 430 L750 430 Z" fill="url(#hull)" stroke="#ffb612" stroke-width="3"/>
+<ellipse cx="500" cy="168" rx="120" ry="34" fill="rgba(95,212,255,.20)" stroke="#5fd4ff"/>
+<circle cx="270" cy="180" r="10" fill="#ffb612"/><circle cx="730" cy="180" r="10" fill="#ffb612"/>
+<text x="500" y="118" text-anchor="middle" fill="#ffb612" font-size="30" font-weight="800">USS-NIMITZ-FURY</text>
+</svg>
+<a class="ship-hotspot" style="left:50%;top:36%" href="../../bridge.html"><span class="dot"></span>Bridge</a>
+<a class="ship-hotspot ghost" style="left:27%;top:39%" href="../../deck1.html"><span class="dot"></span>Deck 1</a>
+<a class="ship-hotspot ghost" style="left:73%;top:39%" href="../../sites/zen-bridge/"><span class="dot"></span>Zen Bridge</a>
+<a class="ship-hotspot" style="left:50%;top:64%" href="../../sites/hub/"><span class="dot"></span>Hub</a>
+<a class="ship-hotspot ghost" style="left:32%;top:88%" href="../../sites/music-room/"><span class="dot"></span>Music</a>
+<a class="ship-hotspot ghost" style="left:68%;top:88%" href="../../listen-room.html"><span class="dot"></span>Listen gated</a>
+</div></section>
+
+<section id="interior" hidden aria-label="Interior decks clickable">
+<div class="deck"><h2>Deck 1 — Command</h2><div class="grid" id="g1"></div></div>
+<div class="deck"><h2>Deck 2 — Life and Music</h2><div class="grid" id="g2"></div></div>
+<div class="deck"><h2>Deck 3 — Ship Systems</h2><div class="grid" id="g3"></div></div>
+</section>
+
+<h2>Crew posts — clickable</h2>
+<div class="crew">
+<a data-ship-button href="../../sites/crew-org/">Robert #1 Captain</a>
+<a data-ship-button href="../../sites/eve-live/">Eve #2 XO</a>
+<a data-ship-button="holo" href="../../sites/crew-org/">Ani #3 Comms</a>
+<a data-ship-button="ghost" href="../../crew.html">All Crew</a>
+</div>
+
+<h2>Every room</h2><div class="grid" id="all"></div>
+<div data-ship-menu></div>
+<p class="sub">56px targets, labels, keyboard focus, reduced-motion safe. Free tier, D1 first.</p>
+</main>
+<script>
+var ROOMS=[
+["Bridge","Command deck","../../bridge.html",1],["Zen Bridge","68s fly-in","../../sites/zen-bridge/",1],
+["Deck 1","Start, Eve","../../deck1.html",1],["Eve Live","Overlay AI","../../sites/eve-live/",1],
+["Ani Live","Comms #3","../../sites/ani-live/",1],["Listen","Gated door only","../../listen-room.html",1],
+["Music Room","Catalog","../../sites/music-room/",2],["Studio","Record","../../studio.html",2],
+["Library","Third room","../../library.html",2],["Choir Studio","Sing","../../choir-studio.html",2],
+["Christmas","Bridge greeting","../../christmas.html",2],["Card Factory","Personal site","../../sites/card-factory/",2],
+["Hub","D1 first","../../sites/hub/",3],["500 Agents","Registry","../../sites/agents/",3],
+["Mind Map","Whole ship","../../sites/mind-map/",3],["Commands Wiki","Search","../../sites/commands-wiki/",3],
+["Crew Org","Robert Eve Ani","../../sites/crew-org/",3],["Locations","Smart links","../../locations.html",3],
+["Navigation","All decks","../../nav.html",3],["Ship Map","You are here","./",3]];
+function card(r){var a=document.createElement("a");a.href=r[2];
+ a.className="ship-button room"+(r[0]==="Listen"?" holo":" ghost");
+ a.innerHTML="";a.appendChild(document.createTextNode(r[0]));
+ var s=document.createElement("small");s.textContent=r[1];a.appendChild(s);return a;}
+ROOMS.forEach(function(r){document.getElementById("g"+r[3]).appendChild(card(r));
+ document.getElementById("all").appendChild(card(r));});
+var ext=document.getElementById("exterior"),intr=document.getElementById("interior"),
+be=document.getElementById("btnExt"),bi=document.getElementById("btnInt");
+function show(interior){ext.hidden=interior;intr.hidden=!interior;
+ be.setAttribute("aria-pressed",String(!interior));bi.setAttribute("aria-pressed",String(interior));
+ be.className="ship-button"+(interior?" ghost":"");bi.className="ship-button"+(interior?"":" ghost");}
+be.onclick=function(){show(false)};bi.onclick=function(){show(true)};
+if(location.hash==="#interior")show(true);
+</script>
+<script src="../../ship-button.js"></script>
+<script src="../../ship-menu.js"></script>
+</body></html>

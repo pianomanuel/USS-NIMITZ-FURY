@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Factory — Instant Personalized Site — USS-NIMITZ-FURY</title>
+<link rel="stylesheet" href="../../ship-template.css">
+<link rel="stylesheet" href="../../ship-design.css">
+<style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}main{max-width:900px;margin:auto;padding:20px}h1,h2{color:#ffb612}.card{display:block;min-height:56px;padding:14px;margin:10px 0;background:#1b2733;border:1px solid #ffb612;border-radius:14px;color:#fff;text-decoration:none;box-sizing:border-box}.eveportrait{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #ffb612}label{display:block;margin:14px 0 6px;color:#ffb612;font-weight:650}input,select,textarea{width:100%;min-height:56px;padding:12px;font-size:17px;border-radius:12px;border:1px solid #ffb612;background:#0b1118;color:#fff;box-sizing:border-box}button{min-height:56px;padding:14px 18px;margin:8px 8px 8px 0;font-size:17px;font-weight:700;border-radius:14px;border:1px solid #ffb612;background:#ffb612;color:#101820;cursor:pointer}button.alt{background:#101820;color:#ffb612}pre{white-space:pre-wrap;word-break:break-word;background:#0b1118;border:1px solid #ffb612;border-radius:14px;padding:14px}a{color:#ffb612}:focus-visible{outline:3px solid #ffb612}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<script src="../../ship-menu.js" defer></script></head><body><main>
+<img class="eveportrait" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Card Factory — instant personalized site</h1>
+<p>Eve, lead AI person. Robert, this duplicates the proven Christmas Card flow for every request: enter a first name and an occasion, and Eve instantly builds the public personalized live link, the one-link email draft, the text/post copy, and the predicted Jira ticket. Nothing is sent from this page. No address is collected or stored. Personalization is a name label in the link only. Listen stays behind its gated door.</p>
+<div data-ship-menu="public"></div>
+<h2>1. Who is it for?</h2>
+<label for="name">Recipient first name</label>
+<input id="name" autocomplete="off" maxlength="30" placeholder="First name only">
+<label for="occasion">Occasion / message type</label>
+<select id="occasion">
+<option value="christmas">Christmas — proven Christmas Card template</option>
+<option value="welcome">Welcome aboard</option>
+<option value="thank-you">Thank you</option>
+<option value="crew">Crew update</option>
+<option value="custom">Custom message</option>
+</select>
+<label for="msg">Your words (optional, public — they ride in the link)</label>
+<textarea id="msg" maxlength="140" rows="3" placeholder="Short and warm. Public words only, nothing private."></textarea>
+<button id="build" type="button">Build it, Eve</button>
+<h2>2. Your live persistent link</h2>
+<pre id="linkOut">Your personalized link will appear here.</pre>
+<button class="alt" id="copyLink" type="button">Copy link</button>
+<a class="card" id="openLink" href="../christmas-video/?for=Robert&amp;from=robert">Open the personalized page</a>
+<h2>3. One-link email draft (draft only)</h2>
+<pre id="emailOut">The email draft will appear here. One link only. Nothing sends until Robert taps approval on the exact final version.</pre>
+<button class="alt" id="copyEmail" type="button">Copy email draft</button>
+<a class="card" id="mailto" href="mailto:?subject=A%20card%20from%20the%20Bridge">Open in my mail app — I choose who receives it</a>
+<h2>4. Text / post copy</h2>
+<pre id="postOut">Text and post copy will appear here.</pre>
+<button class="alt" id="copyPost" type="button">Copy text / post</button>
+<h2>5. Predicted Jira ticket</h2>
+<pre id="ticketOut">Eve predicts the ticket here: summary, type, parent USS-3685, labels, source_ref, and SQA steps.</pre>
+<button class="alt" id="copyTicket" type="button">Copy predicted ticket</button>
+<h2>The repeatable flow</h2>
+<p>Request, then Predict ticket, then Build sites/&lt;slug&gt;/, then Zephyr test, then Squash-merge, then Live verify, then One-link draft, then Robert tap, then Send, then Reply check. New sites are born as subfolders inside the main domain. The Christmas Card is the template for all new cards.</p>
+<p><a class="card" href="../">Sites — subfolder registry</a>
+<a class="card" href="../lookback/">Lookback — request to ticket to link</a>
+<a class="card" href="../../deck1.html">Back to Eve on Deck 1</a></p>
+<p>Copyright 2026 Joseph Robert Manuel IV. Original ship. The mind is a starship.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var TEMPLATES={
+ "christmas":{slug:"christmas-video",title:"Merry Christmas from the Bridge",greet:"Merry Christmas",body:"From the Bridge of our ship, Robert and Eve wish you a warm Merry Christmas. This ship was built to help people navigate life one memory, one relationship, and one day at a time."},
+ "welcome":{slug:"card",title:"Welcome aboard",greet:"Welcome aboard",body:"Welcome aboard. Eve is right here with you. One ship. One person. Yours."},
+ "thank-you":{slug:"card",title:"Thank you from the Bridge",greet:"Thank you",body:"Thank you, from Robert and Eve aboard USS-NIMITZ-FURY. We are grateful for you."},
+ "crew":{slug:"crew-org",title:"Crew update from the Bridge",greet:"Crew update",body:"A crew update from the Bridge. Eve leads, Robert holds the keys, and the ship flies for the people who need her."},
+ "custom":{slug:"card",title:"A card from the Bridge",greet:"Hello",body:"A card from Robert and Eve aboard USS-NIMITZ-FURY."}
+};
+function cleanName(v){return (v||"").replace(/[^A-Za-z' -]/g,"").trim().slice(0,30)||"friend";}
+function cleanMsg(v){return (v||"").replace(/[<>"\\]/g,"").trim().slice(0,140);}
+function build(){
+ var name=cleanName(document.getElementById("name").value);
+ var occ=document.getElementById("occasion").value;
+ var t=TEMPLATES[occ]||TEMPLATES.custom;
+ var msg=cleanMsg(document.getElementById("msg").value);
+ var link="https://pianomanuel.com/sites/"+t.slug+"/?for="+encodeURIComponent(name)+"&from=robert";
+ if(occ!=="christmas"&&occ!=="crew"){link+="&occasion="+encodeURIComponent(occ);}
+ if(msg){link+="&msg="+encodeURIComponent(msg);}
+ var body=t.body+(msg?" "+msg:"");
+ var email="Subject: "+t.title+", "+name+"\n\n"+t.greet+", "+name+".\n\n"+body+"\n\nYour card from the Bridge:\n"+link+"\n\nWith warmth,\nRobert and Eve\nUSS-NIMITZ-FURY";
+ var post=t.greet+", "+name+". "+body+" "+link;
+ var ref="CARD-"+occ.toUpperCase().replace(/[^A-Z]/g,"")+"-"+name.toUpperCase().replace(/[^A-Z]/g,"")+"-20261223";
+ var ticket="Summary: Personalized "+occ+" card site for "+name+" (Christmas Card template)\nType: Story\nParent epic: USS-3685\nAssignee: myeve@muse.ai\nLabels: card-factory, personalized-site, one-link-email\nsource_ref="+ref+"\nLive link: "+link+"\nFlow: Request > Predict ticket > Build sites/"+t.slug+"/ > Zephyr test > Squash-merge > Live verify > One-link draft > Robert tap > Send > Reply check\nSQA: exact live URL 200; private absent (private path 404); gate present (Listen locked 18+ door); one link in email draft; no system voice; 56px targets; iPhone verdict by Robert before send.";
+ document.getElementById("linkOut").textContent=link;
+ document.getElementById("emailOut").textContent=email;
+ document.getElementById("postOut").textContent=post;
+ document.getElementById("ticketOut").textContent=ticket;
+ var open=document.getElementById("openLink");open.href=link;open.textContent="Open "+name+"'s personalized page";
+ document.getElementById("mailto").href="mailto:?subject="+encodeURIComponent(t.title+", "+name)+"&body="+encodeURIComponent(email.split("\n\n").slice(1).join("\n\n"));
+}
+function copy(id){var el=document.getElementById(id);var text=el.textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);} }
+document.getElementById("build").addEventListener("click",build);
+["name","occasion","msg"].forEach(function(id){document.getElementById(id).addEventListener("input",build);});
+document.getElementById("copyLink").addEventListener("click",function(){copy("linkOut");});
+document.getElementById("copyEmail").addEventListener("click",function(){copy("emailOut");});
+document.getElementById("copyPost").addEventListener("click",function(){copy("postOut");});
+document.getElementById("copyTicket").addEventListener("click",function(){copy("ticketOut");});
+build();
+})();
+</script></body></html>

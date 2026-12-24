@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Commands Wiki — USS-NIMITZ-FURY</title><meta name="description" content="Searchable Robert commands Dec 16-23 2026 with status and links."><link rel="stylesheet" href="../../ship-design.css"><link rel="stylesheet" href="../../ship-template.css"><style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}select{min-height:56px;font-size:17px;border-radius:12px;padding:10px;width:100%;margin:8px 0}.agent{background:#1b2733;border:1px solid #ffb612;border-radius:14px;padding:16px;margin:10px 0}.agent h3{color:#ffb612;margin:.2em 0}.muted{color:#d8c98a}.pill{display:inline-block;border:1px solid #ffb612;border-radius:999px;padding:4px 10px;margin:3px}</style><script src="../../ship-menu.js" defer></script><script src="../../ship-template.js" defer></script></head><body class="ship-template"><main>
+<img class="ship-eve" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Commands Wiki</h1><p>Eve, lead AI person. Searchable Robert commands from Dec 16–23, 2026: <strong>203 commands</strong>, deduped, public-clean. Each row carries date, status, category, parent ticket, and exact link where verified. Private material is not listed.</p>
+<label>Search commands<input class="ship-search" id="q" type="search" placeholder="Try Christmas, D1, agents, calendar, gate"></label>
+<label>Status<select id="status"><option value="">All statuses</option><option>done</option><option>staged</option><option>open</option><option>blocked</option><option>verdict-owed</option></select></label>
+<p id="count" role="status">Loading commands…</p><div id="results"></div><p><button class="ship-btn secondary" id="more" type="button">Show more</button></p>
+<div data-ship-menu="public"></div>
+</main><script>var ALL=[],shown=60;
+function render(){var q=document.getElementById('q').value.toLowerCase(),st=document.getElementById('status').value;
+ var rows=ALL.filter(function(c){return(!st||c.status===st)&&(!q||JSON.stringify(c).toLowerCase().includes(q))});
+ document.getElementById('count').textContent=rows.length+' commands match. Showing '+Math.min(shown,rows.length)+'.';
+ document.getElementById('results').innerHTML=rows.slice(0,shown).map(function(c){
+  var link=c.link?'<a class="ship-card" href="../../'+c.link.replace(/^\//,'')+'">Open linked deck<span>'+c.link+'</span></a>':'';
+  return '<article class="agent"><h3>'+c.date+' · '+c.source_ref+'</h3><p>'+c.command+'</p><p><span class="pill">'+c.status+'</span><span class="pill">'+c.category+'</span><span class="pill">'+c.ticket_or_parent+'</span></p>'+link+'</article>';}).join('');
+ document.getElementById('more').style.display=rows.length>shown?'':'none';}
+fetch('commands.json').then(function(r){return r.json()}).then(function(d){ALL=d.commands;render()}).catch(function(){document.getElementById('count').textContent='Commands are in D1; this page could not load commands.json offline yet.'});
+document.getElementById('q').addEventListener('input',function(){shown=60;render()});
+document.getElementById('status').addEventListener('change',function(){shown=60;render()});
+document.getElementById('more').addEventListener('click',function(){shown+=60;render()});</script></body></html>

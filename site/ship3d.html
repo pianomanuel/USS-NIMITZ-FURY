@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3-D Ship — USS-NIMITZ-FURY</title><style>
+body{background:#05060a;color:#f3e9cf;font-family:Georgia,serif;margin:0;padding:20px;line-height:1.5}
+h1{color:#d4af37}a{color:#d4af37}canvas{display:block;width:100%;max-width:980px;height:62vh;margin:12px auto;border:1px solid #d4af3766;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#141a2e,#05060a 70%);touch-action:none}
+button{background:#d4af37;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin:6px 6px 6px 0;min-height:48px}.small{opacity:.8;font-size:14px;text-align:center}
+</style></head><body>
+<nav><a href="index.html">Home</a> · <a href="bridge.html">Bridge</a> · <a href="mission.html">Mission</a> · <a href="learn.html">Languages Floor</a> · <a href="library.html">Library Floor</a> · <a href="music-studio.html">Music Studio</a> · <a href="resume.html">Life Resume</a></nav>
+<h1 style="text-align:center">USS-NIMITZ-FURY in 3-D</h1>
+<p style="text-align:center">Drag to orbit. She turns on her own when you let go.</p>
+<canvas id="c" aria-label="Rotating 3-D starship"></canvas>
+<p style="text-align:center"><button onclick="mode=(mode+1)%3">Change view</button><button onclick="paused=!paused">Pause / fly</button></p>
+<p class="small">Hand-built 3-D, no libraries, free tier · v16.8.0 · Reduced-motion respected</p>
+<script>
+// Pure-canvas 3-D: saucer + hull + twin nacelles as projected wireframe/solid rings
+var cv=document.getElementById('c'),ctx=cv.getContext('2d'),mode=0,paused=false;
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ax=.55,ay=0,vx=0,vy=.006,drag=false,px=0,py=0;
+function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+cv.width=r.width*d;cv.height=r.height*d;}size();addEventListener('resize',size);
+cv.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(!drag)return;vy=(e.clientX-px)*.0006;ay+=(e.clientX-px)*.01;ax+=(e.clientY-py)*.01;ax=Math.max(-1.2,Math.min(1.2,ax));px=e.clientX;py=e.clientY});
+cv.addEventListener('pointerup',function(){drag=false});
+var stars=[];for(var s=0;s<260;s++)stars.push([Math.random(),Math.random(),Math.random()]);
+function rot(p){var x=p[0],y=p[1],z=p[2];
+var cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+var x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx;return[x1,y1,z2];}
+function proj(p,W,H){var f=Math.min(W,H)*.95,d=7/(7+p[2]);return[W/2+p[0]*f*.16*d,H/2+p[1]*f*.16*d,d,p[2]];}
+function ring(c,r,n,tilt){var pts=[];for(var k=0;k<=n;k++){var a=k/n*Math.PI*2;
+pts.push([c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r*(tilt||.32),c[2]+Math.sin(a)*r*.0]);}return pts;}
+function body(c,len,rad){var pts=[];for(var k=0;k<=28;k++){var a=k/28*Math.PI*2;
+pts.push([c[0]-len/2,c[1]+Math.cos(a)*rad,c[2]+Math.sin(a)*rad]);}return pts;}
+function drawPts(pts,W,H,stroke,fill){ctx.beginPath();
+pts.forEach(function(p,n){var q=proj(rot(p),W,H);n?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});
+if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1,W/700);ctx.stroke();}
+function frame(t){var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+// stars
+stars.forEach(function(s){var tw=.4+.6*Math.abs(Math.sin(t*.0006+s[2]*9));
+ctx.fillStyle='rgba(255,240,200,'+(tw*.8)+')';ctx.fillRect(s[0]*W,s[1]*H,1.6,1.6);});
+if(!drag&&!paused&&!reduced)ay+=vy+.004;
+var zoom=mode===1?1.25:mode===2?.8:1;ctx.save();ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
+// nacelle struts + nacelles (behind saucer)
+[-1,1].forEach(function(sg){
+drawPts([[sg*.5,.15,0],[sg*1.55,.95,0]],W,H,'rgba(212,175,55,.85)');
+for(var r2=.16;r2<=.3;r2+=.07)drawPts(body([sg*1.6,1.0,0],2.4,r2),W,H,'rgba(212,175,55,.55)','rgba(20,24,40,.35)');
+var glow=proj(rot([sg*1.6-1.25,1.0,0]),W,H);
+var g=ctx.createRadialGradient(glow[0],glow[1],0,glow[0],glow[1],W*.05);
+g.addColorStop(0,'rgba(140,200,255,.95)');g.addColorStop(1,'rgba(140,200,255,0)');
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(glow[0],glow[1],W*.05,0,7);ctx.fill();});
+// engineering hull
+for(var r3=.3;r3<=.62;r3+=.16)drawPts(body([0,.75,0],2.2,r3),W,H,'rgba(212,175,55,.5)','rgba(16,20,34,.4)');
+drawPts([[0,.1,0],[0,.75,0]],W,H,'rgba(212,175,55,.9)');
+// saucer: concentric elliptical rings, gold edge, dark fill
+for(var r=2.0;r>=.25;r-=.25){var a=.10+.10*(1-r/2);
+drawPts(ring([0,-.55,0],r,64,.34),W,H,'rgba(212,175,55,'+(.35+.3*(r/2))+')','rgba(18,22,38,'+a+')');}
+// bridge dome + pulse
+drawPts(ring([0,-.85,0],.42,40,.5),W,H,'rgba(255,233,168,.95)','rgba(40,34,14,.55)');
+var bp=proj(rot([0,-1.05,0]),W,H),pulse=reduced?.5:.5+.5*Math.sin(t*.004);
+var bg=ctx.createRadialGradient(bp[0],bp[1],0,bp[0],bp[1],W*.045*(0.7+pulse*.6));
+bg.addColorStop(0,'rgba(255,220,120,.95)');bg.addColorStop(1,'rgba(255,220,120,0)');
+ctx.fillStyle=bg;ctx.beginPath();ctx.arc(bp[0],bp[1],W*.045*(0.7+pulse*.6),0,7);ctx.fill();
+// deflector
+var df=proj(rot([-1.15,.75,0]),W,H);
+ctx.fillStyle='rgba(255,190,80,.9)';ctx.beginPath();ctx.arc(df[0],df[1],Math.max(3,W*.008),0,7);ctx.fill();
+ctx.restore();
+ctx.fillStyle='rgba(243,233,207,.85)';ctx.font=(Math.max(13,W/60))+'px Georgia';ctx.textAlign='center';
+ctx.fillText('USS-NIMITZ-FURY — one memory, one relationship, one day at a time',W/2,H-14);
+requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script></body></html>

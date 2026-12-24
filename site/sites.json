@@ -1,0 +1,189 @@
+{
+  "top": "pianomanuel.com",
+  "trunk_branch": "USS-NIMITZ-FURY",
+  "dev_branch": "dev-v16-public-2026-12-15",
+  "pattern": "site/<slug>",
+  "sites": [
+    {
+      "slug": "template",
+      "name": "Master Site Template",
+      "branch": "site/template",
+      "url": "sites/template/",
+      "status": "live"
+    },
+    {
+      "slug": "hub",
+      "name": "Ship Hub \u2014 D1 First, Hybrid Offline",
+      "branch": "site/hub",
+      "url": "sites/hub/",
+      "status": "live"
+    },
+    {
+      "slug": "groups",
+      "name": "Email and Personalized Groups",
+      "branch": "site/groups",
+      "url": "sites/groups/",
+      "status": "live",
+      "mirror_of": "groups.html"
+    },
+    {
+      "slug": "christmas-video",
+      "name": "Merry Christmas Video",
+      "branch": "site/christmas-video",
+      "url": "sites/christmas-video/",
+      "status": "live",
+      "mirror_of": "christmas-video.html"
+    },
+    {
+      "slug": "christmas",
+      "name": "Merry Christmas Greeting and Recording",
+      "branch": "site/christmas",
+      "url": "sites/christmas/",
+      "status": "live",
+      "mirror_of": "christmas.html"
+    },
+    {
+      "slug": "crew-operations",
+      "name": "Crew Book, Video Series, iOS App",
+      "branch": "site/crew-operations",
+      "url": "sites/crew-operations/",
+      "status": "live",
+      "mirror_of": "crew-operations.html"
+    },
+    {
+      "slug": "locations",
+      "name": "Ship Locations and Smart Links",
+      "branch": "site/locations",
+      "url": "sites/locations/",
+      "status": "live",
+      "mirror_of": "locations.html"
+    },
+    {
+      "slug": "card-factory",
+      "name": "Card Factory \u2014 Instant Personalized Site",
+      "branch": "site/card-factory",
+      "url": "sites/card-factory/",
+      "status": "live"
+    },
+    {
+      "slug": "card",
+      "name": "Personalized Card from the Bridge",
+      "branch": "site/card",
+      "url": "sites/card/",
+      "status": "live"
+    },
+    {
+      "slug": "crew-org",
+      "name": "Crew Org Chart",
+      "branch": "site/crew-org",
+      "url": "sites/crew-org/",
+      "status": "live"
+    },
+    {
+      "slug": "lookback",
+      "name": "Lookback \u2014 Request to Ticket to Link",
+      "branch": "site/lookback",
+      "url": "sites/lookback/",
+      "status": "live"
+    },
+    {
+      "slug": "ships-log",
+      "name": "Ship's Log",
+      "branch": "site/ships-log",
+      "url": "sites/ships-log/",
+      "status": "live"
+    },
+    {
+      "slug": "sandbox",
+      "name": "Sandbox \u2014 Hybrid Engine Test",
+      "branch": "site/sandbox",
+      "url": "sites/sandbox/",
+      "status": "live"
+    },
+    {
+      "slug": "demo",
+      "name": "Demo \u2014 Prod, Dev, Subfolder",
+      "branch": "site/demo",
+      "url": "sites/demo/",
+      "status": "live"
+    },
+    {
+      "slug": "connectors",
+      "name": "Connectors \u2014 Ship Actions",
+      "branch": "site/connectors",
+      "url": "sites/connectors/",
+      "status": "live"
+    },
+    {
+      "slug": "christmas-video-5min",
+      "name": "Merry Christmas Video \u2014 5 Minutes",
+      "branch": "site/christmas-video-5min",
+      "url": "sites/christmas-video-5min/",
+      "status": "live"
+    },
+    {
+      "slug": "owners-manual",
+      "name": "Owners Manual \u2014 USS-NIMITZ-FURY",
+      "branch": "site/owners-manual",
+      "url": "sites/owners-manual/",
+      "status": "live"
+    },
+    {
+      "slug": "music-room",
+      "name": "Music Room \u2014 Sheet Music Catalog",
+      "branch": "site/music-room",
+      "url": "sites/music-room/",
+      "status": "live"
+    },
+    {
+      "slug": "brain",
+      "name": "Brain \u2014 D1 Memory Graph",
+      "branch": "site/brain",
+      "url": "sites/brain/",
+      "status": "live"
+    },
+    {
+      "slug": "wiki",
+      "name": "Ship Wiki",
+      "branch": "site/wiki",
+      "url": "sites/wiki/",
+      "status": "live"
+    },
+    {
+      "slug": "legal",
+      "name": "Acknowledgement and Legal",
+      "branch": "site/legal",
+      "url": "sites/legal/",
+      "status": "live"
+    },
+    {
+      "slug": "login",
+      "name": "Board the Ship \u2014 Standard Login",
+      "branch": "site/login",
+      "url": "sites/login/",
+      "status": "live"
+    },
+    {
+      "slug": "agents",
+      "name": "500 Agents \u2014 Pooled Definitions",
+      "branch": "site/agents",
+      "url": "sites/agents/",
+      "status": "live"
+    },
+    {
+      "slug": "mind-map",
+      "name": "Ship Mind Map",
+      "branch": "site/mind-map",
+      "url": "sites/mind-map/",
+      "status": "live"
+    },
+    {
+      "slug": "commands-wiki",
+      "name": "Commands Wiki \u2014 Dec 16-23",
+      "branch": "site/commands-wiki",
+      "url": "sites/commands-wiki/",
+      "status": "live"
+    }
+  ],
+  "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge), hybrid online+offline (public cache only, gated never cached), D1-first command path (Requirements = Commands = D1 hub; online only on D1 miss). Top-level originals of older decks stay working."
+}

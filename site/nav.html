@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ship Navigation — USS-NIMITZ-FURY</title><link rel="stylesheet" href="collapsible.css"><style>body{max-width:860px;margin:auto;background:#101820;color:#f5f0e1;font-family:system-ui,sans-serif;margin:0;padding:16px}h1{color:#ffb612}a{display:flex;align-items:center;min-height:56px;padding:0 14px;margin:8px 0;background:#1b2733;color:#f5f0e1;border:1px solid #ffb612;border-radius:12px;text-decoration:none;font-size:18px}button,input{min-height:56px;font-size:18px;border-radius:12px;padding:0 16px}input{width:100%;box-sizing:border-box}details{margin:14px 0}summary{min-height:56px;font-size:20px;color:#ffb612;cursor:pointer}</style><script src="eve-voice.js" defer></script><script src="ship-media.js" defer></script><link rel="stylesheet" href="ship-design.css"><link rel="stylesheet" href="ship-template.css"><script src="ship-template.js" defer></script></head><body class="ship-template"><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="first-rooms.html">First Rooms — Bridge + Listen</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
+<h1>Ship Navigation</h1><p>Every deck, one logical map. One memory, one relationship, one day at a time.</p>
+<input id="f" type="search" placeholder="Filter decks — try studio" aria-label="Filter decks">
+<p><button id="read">Eve, read this map</button> <button id="stop">Stop</button></p>
+<details open><summary>Start &amp; Bridge</summary>
+<a href="index.html">Home</a><a href="opening.html">Opening</a><a href="login.html">Board / Sign in</a><a href="deck1.html">Deck 1 — Start after fly-in</a><a href="first-rooms.html">First Rooms — Bridge + Listen</a><a href="bridge.html">Bridge</a><a href="captains-chair.html">Captain's Chair</a><a href="chat.html">Talk to Eve</a><a href="ui.html">Streamlined UI</a><a href="quickstart.html">Quick Start</a><a href="welcome.html">Welcome</a><a href="cold-open.html">Cold Open</a><a href="nav.html">Ship Navigation (this map)</a><a href="sites/agents/">500 Agents</a><a href="sites/mind-map/">Mind Map</a><a href="sites/commands-wiki/">Commands Wiki</a><a href="sites/template/">Master Template</a></details>
+<details><summary>Music &amp; Studio</summary>
+<a href="music.html">Music</a><a href="music-studio.html">Music Studio</a><a href="studio.html">Studio Room</a><a href="choir-studio.html">Choir Studio</a><a href="care.html">Music Import &amp; Care Deck</a></details>
+<details><summary>Library, Learn &amp; Story</summary>
+<a href="library.html">Library</a><a href="education.html">Education Floor</a><a href="learn.html">Learn</a><a href="documentary.html">Documentary</a><a href="historical.html">Historical Series</a><a href="stations.html">Stations</a><a href="listen-room.html">Novel — Just a Piano Player</a><a href="journey.html">Journey</a><a href="mission.html">Mission</a><a href="resume.html">Resume</a><a href="starship-resume.html">Starship Resume</a><a href="lookback.html">Lookback</a><a href="memorybox.html">MemoryBox</a></details>
+<details><summary>Crew &amp; Comms</summary>
+<a href="crew.html">Crew</a><a href="crew-org.html">Crew Org Chart</a><a href="crew-offline.html">Crew Offline</a><a href="translator.html">Translator</a><a href="media-test.html">Media Test — one driver</a><a href="christmas.html">Christmas Card</a></details>
+<details><summary>Ops, Data &amp; Files</summary>
+<a href="control.html">Control Panel (Bridge only)</a><a href="d1.html">D1 Database</a><a href="onboard-computer.html">Onboard Computer</a><a href="scalable-db.html">Scalable DB</a><a href="mail-rules.html">Mail Rules</a><a href="backup.html">Daily Backup</a><a href="files.html">Files Export / Import</a><a href="audit.html">Audit</a><a href="foundation.html">Foundation</a><a href="blueprints.html">Blueprints 3-D</a><a href="ship-index.html">Ship Index</a><a href="tree.html">Ship Tree</a><a href="ship3d.html">Ship 3-D</a><a href="projects.html">Projects</a><a href="sites/">Sites — Subfolder Registry</a><a href="sites/groups/">Email and Groups (subfolder)</a><a href="sites/christmas-video/">Christmas Video (subfolder)</a><a href="sites/christmas/">Christmas Greeting (subfolder)</a><a href="sites/crew-operations/">Crew Operations (subfolder)</a><a href="sites/locations/">Locations (subfolder)</a><a href="sites/card-factory/">Card Factory (subfolder)</a>
+<a href="sites/crew-org/">Crew Org Chart (subfolder)</a>
+<a href="sites/lookback/">Lookback (subfolder)</a>
+<a href="sites/owners-manual/">Owners Manual — USS-NIMITZ-FURY (subfolder)</a>
+<a href="sites/music-room/">Music Room — Sheet Music Catalog (subfolder)</a>
+<a href="sites/brain/">Brain — D1 Memory Graph (subfolder)</a>
+<a href="sites/wiki/">Ship Wiki (subfolder)</a>
+<a href="sites/legal/">Acknowledgement and Legal (subfolder)</a>
+<a href="sites/login/">Board the Ship — Standard Login (subfolder)</a>
+<a href="sites.html">Make a Website</a><a href="all-previous.html">All Previous</a><a href="floot-template.html">Template</a><a href="gallery.html">Gallery</a><a href="phoenix-fury.html">Phoenix Fury</a><a href="vip-tour.html">VIP Tour</a><a href="build-status.html">Build Status</a><a href="standup.html">Standup</a><a href="marketing.html">Marketing</a><a href="maiden.html">Maiden Voyage</a></details>
+<details><summary>Listen — gated</summary>
+<a href="listen-room.html">Listen Room — 18+ passcode door</a><a href="index.html#listen">Listen collection — gated</a><a href="listen-room.html">Room 13 — gated door</a></details>
+<script>
+var f=document.getElementById('f');f.addEventListener('input',function(){var q=f.value.toLowerCase();document.querySelectorAll('a').forEach(function(a){a.style.display=a.textContent.toLowerCase().includes(q)?'flex':'none'});document.querySelectorAll('details').forEach(function(d){if(q)d.open=true;var any=[].some.call(d.querySelectorAll('a'),function(a){return a.style.display!=='none'});d.style.display=(!q||any)?'':'none'})});
+document.getElementById('read').onclick=function(){if(window.ShipMedia)ShipMedia.speak('Ship Navigation, Robert. Start and Bridge first, then Music, Library, Crew, and Ops. Listen stays behind its gate.');else if(window.EveVoice)EveVoice.speak('Ship Navigation, Robert.')};
+document.getElementById('stop').onclick=function(){if(window.ShipMedia)ShipMedia.stopAll();else if(window.EveVoice&&EveVoice.stop)EveVoice.stop()};
+</script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

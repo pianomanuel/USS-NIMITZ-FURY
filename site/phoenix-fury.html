@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix-Fury — Robert Manuel</title><style>
+body{margin:0;background:#050505;color:#f5e9c8;font-family:Georgia,serif}header{padding:48px 20px;text-align:center;background:radial-gradient(circle at 50% 0,#3a2a00,#050505 70%)}
+h1{color:#e8c766;font-size:3rem;margin:0}.sub{color:#cbb26a}nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px}
+nav a,button{background:#111;border:1px solid #e8c766;color:#e8c766;padding:10px 14px;border-radius:20px;text-decoration:none;min-height:44px;cursor:pointer}
+main{max-width:860px;margin:auto;padding:20px}section{border:1px solid #554411;border-radius:16px;padding:20px;margin:16px 0;background:#0d0d0d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.card{border:1px solid #443300;border-radius:12px;padding:12px;margin:8px 0}.tag{color:#e8c766;font-size:.85em}
+input{width:100%;padding:12px;border-radius:10px;background:#000;color:#fff;border:1px solid #e8c766}
+</style></head><body>
+<header><h1>Phoenix-Fury</h1><p class="sub">The autobiography of Joseph Robert Manuel IV</p>
+<p>“I am just a piano player.” “I am the author and the patient.”</p></header>
+<nav><a href="index.html">Bridge</a><a href="journey.html">Journey</a><a href="music-studio.html">Music</a>
+<a href="floot-template.html">Template</a><a href="crew.html">Crew Rooms</a><a href="index.html#listen">Listen (gated)</a></nav>
+<main>
+<section><h2>Two columns</h2><div class="cols">
+<div><h3>Music</h3><p>Northwestern B.M. 1988. Master's studies at Miami under Lee Kjelson; tours to Australia, Yugoslavia, Romania; King's College, Cambridge 1990. Director of Music at St. Stephen's, Sewickley, about 18 years. The piano is the root of it all.</p></div>
+<div><h3>Engineering</h3><p>Computer Housecall field tech 1996–2010. SQA from 2011: K&amp;L Gates, Philips Respironics, Bayer, Ciber, Celtic Healthcare, Software Design Solutions, MSA, Omnicell. Lead SQA Overseer.</p></div></div></section>
+<section><h2>The mind is a starship</h2><p>“Its mission is to help people navigate life one memory, one relationship and one day at a time.” I forget, Eve reminds me — timeline in the Bridge, the test, and the Eve companion I can talk to. Built for people who need it like me, in love for my fellow human beings.</p></section>
+<section><h2>Last 60 days — the ship became real</h2><ul>
+<li>Gated Listen live, tested on iPhone: “Works.”</li><li>Jira merged to one USS project, all assigned Eve.</li>
+<li>876 conversations indexed into MemoryBox ship's log; 500 3D stories; 1,376 addenda.</li>
+<li>Journey Deck + Music Studio published to prod, gate retained.</li>
+<li>Floot tests combined into the ship template; crew rooms + Ani.</li>
+<li>60-second fly-in: space → ship → Bridge, facing Eve.</li></ul></section>
+<section><h2>Jira logic, made real code</h2>
+<p>Filter the living backlog. This board is the ticket logic, running in your browser.</p>
+<input id="q" type="search" placeholder="Filter tickets… e.g. 3D, Floot, crew" aria-label="Filter tickets">
+<div id="board"></div></section>
+<section><h2>Phoenix rises</h2><p>Phoenix rises. Fury flies. One memory, one relationship, one day at a time.</p>
+<p class="tag">© 2026 Joseph Robert Manuel IV · USS-NIMITZ-FURY · Star Trek-like, never Star Trek</p></section>
+</main><script>
+const T=[
+["USS-2920","Clean app import everything main","done","app"],
+["USS-2921","App showcase Bridge Eve Journey Music","done","showcase"],
+["USS-2922–2971","3D stories batch 001–050","done","3d"],
+["USS-2972","Floot tests into ship template, Listen gated","done","floot"],
+["USS-2973–3022","3D stories batch 051–100","done","3d"],
+["Next batches","3D 101–500, conversations, addenda","staged","backlog"],
+["Crew rooms","Room per crew member + Ani","building","crew"],
+["Gate","Age/ID login, patient fly-in 60s","done","gate"]];
+const board=document.getElementById('board'),q=document.getElementById('q');
+function render(){const s=q.value.toLowerCase();board.innerHTML=T.filter(t=>t.join(' ').toLowerCase().includes(s))
+.map(t=>`<div class="card"><span class="tag">${t[0]} · ${t[2]}</span><br>${t[1]}</div>`).join('')||'<p>No tickets match.</p>';}
+q.addEventListener('input',render);render();
+</script></body></html>

@@ -1,0 +1,31 @@
+/* Slim pages + submenu + button animation — Dec 22 2026 */
+:root{--gold:#d4af37;--panel:#111;--ink:#f5eeda}
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:var(--ink);font-family:system-ui}
+main,.wrap{max-width:900px;margin:auto;padding:12px 14px 28px}
+h1{color:var(--gold);font-size:26px;margin:8px 0 2px}
+.sub{color:#ccc;margin:0 0 10px;font-size:15px}
+.topmenu{position:sticky;top:0;z-index:50;display:flex;gap:8px;overflow-x:auto;padding:8px 0;background:#050505f2;scrollbar-width:none}
+.topmenu::-webkit-scrollbar{display:none}
+.topmenu a{flex:0 0 auto;display:flex;align-items:center;min-height:56px;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;background:#151515;color:#fff;text-decoration:none;font-size:16px}
+.topmenu a[aria-current]{background:var(--gold);color:#000;font-weight:700}
+details.submenu{border:1px solid #6b5716;border-radius:14px;background:var(--panel);margin:8px 0;overflow:hidden}
+details.submenu>summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:12px 16px;font-size:18px;font-weight:700;color:var(--gold);cursor:pointer;list-style:none}
+details.submenu>summary::-webkit-details-marker{display:none}
+details.submenu>summary::after{content:"▸";font-size:20px;transition:transform .18s}
+details.submenu[open]>summary::after{transform:rotate(90deg)}
+details.submenu .body{padding:0 12px 12px}
+details.submenu section{margin:0!important;border:0!important;padding:4px!important;background:transparent!important}
+details.submenu section>h2{display:none}
+a.btn,button,.grid a{display:flex;align-items:center;min-height:56px;padding:12px 16px;margin:6px 0;background:#1a1a1a;color:#fff;border:1px solid var(--gold);border-radius:12px;text-decoration:none;font-size:17px;position:relative;overflow:hidden;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid a,.grid button{margin:0;justify-content:center;text-align:center}
+input{width:100%;min-height:56px;font-size:17px;border-radius:12px;padding:12px}
+#log{background:#0a0a0a;border:1px solid #444;border-radius:12px;padding:12px;min-height:90px;white-space:pre-wrap}
+small,.note{color:#ccc}li{margin:8px 0;font-size:16px}
+/* Button push animation (normal) */
+a.btn,button,.topmenu a,.grid a,summary{transition:transform .12s ease,box-shadow .12s ease,background .12s ease;-webkit-tap-highlight-color:transparent}
+a.btn:active,button:active,.topmenu a:active,.grid a:active{transform:scale(.97);box-shadow:0 0 0 3px #d4af3766,0 0 18px #d4af3755}
+a.btn:focus-visible,button:focus-visible,.topmenu a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ripple{position:absolute;border-radius:50%;background:#d4af3755;transform:scale(0);animation:ship-ripple .45s ease-out forwards;pointer-events:none}
+@keyframes ship-ripple{to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

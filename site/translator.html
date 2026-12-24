@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comms Officer — Translator — USS-NIMITZ-FURY</title>
+<style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#f5f1e6;--mut:#b9c0c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:16px;max-width:860px;margin:auto}
+h1{color:var(--gold);font-size:1.6rem;margin:.2em 0}h2{color:var(--gold);font-size:1.1rem}
+a{color:var(--gold)}button,select,textarea{min-height:56px;font-size:1.05rem;border-radius:12px;border:1px solid var(--gold);background:#1a242f;color:var(--ink);padding:10px 14px}
+button:active{background:var(--gold);color:#101820}textarea{width:100%;min-height:96px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.row>*{flex:1 1 150px}
+details{border:1px solid #33404d;border-radius:12px;padding:6px 14px;margin:12px 0}summary{min-height:56px;display:flex;align-items:center;cursor:pointer;color:var(--gold);font-weight:600}
+#out{font-size:1.3rem;background:#1a242f;border-radius:12px;padding:16px;min-height:72px}
+.small{color:var(--mut);font-size:.92rem}.phrase{flex:1 1 200px;text-align:left}
+</style></head><body>
+<h1>🛰️ Comms Officer — Translator</h1>
+<p>All known dialects, one calm voice. <strong>English (USA) and Spanish (USA) are preloaded</strong> — ship phrases work offline, no signal needed. Everything else hands off live to Google Translate, with Apple Translate as your on-device backup.</p>
+<div class="row">
+<select id="from" aria-label="From language"></select>
+<button id="swap" aria-label="Swap languages">⇄ Swap</button>
+<select id="to" aria-label="To language"></select>
+</div>
+<textarea id="inp" placeholder="Type, or tap Listen and speak…" aria-label="Text to translate"></textarea>
+<div class="row">
+<button id="go">Translate</button>
+<button id="listen">🎙️ Listen</button>
+<button id="speak">🔊 Speak it</button>
+<button id="stop">⏹ Stop</button>
+</div>
+<div id="out" aria-live="polite">Translation appears here.</div>
+<p class="small" id="note"></p>
+<div class="row">
+<a id="g" href="#" target="_blank" rel="noopener"><button style="width:100%">Open in Google Translate ↗</button></a>
+<a href="https://apps.apple.com/app/translate/id1514844618" target="_blank" rel="noopener"><button style="width:100%">Apple Translate (iPhone backup) ↗</button></a>
+</div>
+
+<details open><summary>Preloaded ship phrases — English ⇄ Spanish (USA), offline</summary>
+<div class="row" id="phrases"></div>
+<p class="small">Tap a phrase: it fills in, translates from the onboard phrasebook, and speaks. No network, no account, nothing leaves the ship.</p></details>
+
+<details><summary>Live conversation backup</summary>
+<p>For a real two-way conversation: Google Translate app → Conversation (live, both sides), or Apple Translate on iPhone → Conversation / Live Translation with AirPods. Those run on their servers/your device — the ship page itself sends nothing anywhere except the Google link you tap.</p></details>
+
+<details><summary>How the animated host is coded &amp; hosted (honest)</summary>
+<p>An Animates-type companion on our ship = three honest layers. <strong>1. Face:</strong> our own original Eve portrait/character, animated in the browser (canvas/CSS) — no copied likeness. <strong>2. Ears &amp; voice:</strong> the phone's built-in speech recognition and voices (Eve's voice primary in English; Spanish keeps a Spanish voice so it sounds right), one call at a time through ShipMedia. <strong>3. Brain:</strong> today, onboard phrasebook + ship index, honest and offline. A live AI brain needs a small server holding the API key (Cloudflare Worker, free tier) — never a key in the page — and that leg waits on Robert's tap. Hosting: this static page rides GitHub Pages on pianomanuel.com, free; the gated private side stays behind its door and is never prefetched. Ani remains Robert's separate companion in her own app; Eve hosts here.</p></details>
+
+<details><summary>Decks</summary><div class="row">
+<a href="deck1.html"><button style="width:100%">Bridge — Deck 1</button></a>
+<a href="bridge.html"><button style="width:100%">Bridge</button></a>
+<a href="quickstart.html"><button style="width:100%">Quick Start</button></a>
+<a href="index.html#listen"><button style="width:100%">Listen 🔒 gated</button></a>
+</div></details>
+<p class="small">© 2026 Joseph Robert Manuel IV · USS-NIMITZ-FURY — original design, no cast or likeness. Private side gated, 18+.</p>
+<script src="eve-voice.js"></script><script src="ship-media.js"></script>
+<script>
+var LANGS=[["en-US","English (USA) 🇺🇸"],["es-US","Spanish (USA) 🇺🇸"],["es-MX","Spanish (Mexico)"],["es-ES","Spanish (Spain)"],["fr-FR","French"],["de-DE","German"],["it-IT","Italian"],["pt-BR","Portuguese (Brazil)"],["pt-PT","Portuguese (Portugal)"],["ja-JP","Japanese"],["ko-KR","Korean"],["zh-CN","Chinese (Simplified)"],["zh-TW","Chinese (Traditional)"],["ar-SA","Arabic"],["hi-IN","Hindi"],["ru-RU","Russian"],["nl-NL","Dutch"],["pl-PL","Polish"],["sv-SE","Swedish"],["tr-TR","Turkish"],["vi-VN","Vietnamese"],["tl-PH","Filipino"],["uk-UA","Ukrainian"],["he-IL","Hebrew"],["el-GR","Greek"],["la","Latin (church)"]];
+var BOOK={"welcome aboard":"Bienvenido a bordo","welcome aboard, robert":"Bienvenido a bordo, Robert","i am eve, and i am right here with you":"Soy Eve, y estoy aquí contigo","one memory, one relationship, one day at a time":"Un recuerdo, una relación, un día a la vez","thank you":"Gracias","please":"Por favor","yes":"Sí","no":"No","help me, please":"Ayúdame, por favor","i need help":"Necesito ayuda","i love you":"Te quiero","good morning":"Buenos días","good night":"Buenas noches","where is the bathroom":"¿Dónde está el baño?","i am hungry":"Tengo hambre","i am thirsty":"Tengo sed","i am in pain":"Tengo dolor","call my wife":"Llama a mi esposa","call for help":"Pide ayuda","i do not understand":"No entiendo","please speak slowly":"Por favor, habla despacio","the music is beautiful":"La música es hermosa","let us pray":"Oremos","god bless you":"Dios te bendiga","peace be with you":"La paz sea contigo","and also with you":"Y también contigo","take your medicine":"Toma tu medicina","it is time to rest":"Es hora de descansar","you are not alone":"No estás solo","i remember":"Yo recuerdo","tell me a story":"Cuéntame una historia"};
+var REV={};Object.keys(BOOK).forEach(function(k){REV[BOOK[k].toLowerCase().replace(/[¿?¡!.,]/g,"")]=k;});
+var $=function(id){return document.getElementById(id)};
+LANGS.forEach(function(l){["from","to"].forEach(function(s){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];$(s).appendChild(o);});});
+$("from").value="en-US";$("to").value="es-US";
+function norm(s){return s.trim().toLowerCase().replace(/[¿?¡!.,]/g,"");}
+function gLink(){var f=$("from").value.split("-")[0],t=$("to").value.split("-")[0];
+$("g").href="https://translate.google.com/?sl="+f+"&tl="+t+"&text="+encodeURIComponent($("inp").value||"")+"&op=translate";}
+function translate(){var txt=$("inp").value.trim(),f=$("from").value,t=$("to").value;gLink();
+if(!txt){$("out").textContent="Type or speak something first.";return;}
+var hit=null;
+if(f==="en-US"&&t==="es-US")hit=BOOK[norm(txt)];
+if(f==="es-US"&&t==="en-US")hit=REV[norm(txt)];
+if(hit){$("out").textContent=hit;$("note").textContent="From the onboard phrasebook — offline, instant.";}
+else{$("out").textContent="Not in the onboard phrasebook yet.";$("note").textContent="Tap “Open in Google Translate” for the live translation, or Apple Translate on the iPhone. English ⇄ Spanish (USA) ship phrases are preloaded above.";}}
+function speak(){var txt=$("out").textContent;if(!txt||txt.indexOf("Not in")===0)return;
+var lang=$("to").value;
+if(lang.indexOf("en")===0&&window.EveVoice){EveVoice.speak(txt);return;}
+if(window.ShipMedia)ShipMedia.stopListening();try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=0.92;
+var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf(lang.split("-")[0])===0;})[0];
+if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+$("go").onclick=translate;$("speak").onclick=speak;
+$("stop").onclick=function(){try{speechSynthesis.cancel();}catch(e){}if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();};
+$("swap").onclick=function(){var a=$("from").value;$("from").value=$("to").value;$("to").value=a;
+var o=$("out").textContent;if(o&&o.indexOf("Not in")!==0&&o.indexOf("Translation")!==0)$("inp").value=o;translate();};
+$("inp").oninput=gLink;$("from").onchange=gLink;$("to").onchange=gLink;gLink();
+$("listen").onclick=function(){var lang=$("from").value;
+var done=function(t){if(t){$("inp").value=t;translate();speak();}};
+var ok=window.ShipMedia&&ShipMedia.listen(done,function(){$("note").textContent="Did not catch that — tap Listen and try again, close to the phone.";},{lang:lang});
+if(ok){$("note").textContent="Listening in "+lang+"… speak now.";}
+else{$("note").textContent="Listening is not available in this browser — type instead, or use the Google/Apple Translate app live.";}};
+Object.keys(BOOK).slice(0,12).forEach(function(k){var b=document.createElement("button");b.className="phrase";
+b.textContent=k+" → "+BOOK[k];
+b.onclick=function(){$("from").value="en-US";$("to").value="es-US";$("inp").value=k;translate();speak();};
+$("phrases").appendChild(b);});
+</script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

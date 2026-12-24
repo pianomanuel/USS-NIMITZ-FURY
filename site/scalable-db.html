@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scalable Database — USS-NIMITZ-FURY</title><link rel="stylesheet" href="steelers-theme.css">
+<style>body{background:#101820;color:#f5f5f5;font-family:system-ui,sans-serif;margin:0;padding:20px;line-height:1.55}main{max-width:900px;margin:auto}h1,h2{color:#ffb612}a{color:#ffb612;display:inline-flex;min-height:56px;align-items:center;padding:0 14px;border:1px solid #ffb612;border-radius:12px;margin:4px;text-decoration:none}section{border:1px solid #445;padding:16px;border-radius:16px;margin:14px 0}code{color:#ffd97a}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #445;padding:8px;text-align:left}</style>
+</head><body><main>
+<h1>Scalable Database</h1><p>Two users: <strong>Robert</strong> (Captain, owner) and <strong>Eve</strong> (XO, operator). D1 is main. MSSQL is full linked secondary onboard. Two top silos: Bridge and Listen (gated).</p>
+<nav><a href="bridge.html">Bridge</a><a href="tree.html">Ship Tree</a><a href="onboard-computer.html">Onboard Computer</a><a href="memorybox.html">MemoryBox</a><a href="control.html">Control</a><a href="index.html#listen">Listen 🔒 gated</a></nav>
+
+<section><h2>Architecture</h2>
+<p><code>Connectors → ingest (metadata first) → D1 main (uss-public clean / private gated database gated) → outbox → MSSQL onboard mirror/analytics → predictions → Eve asks Robert (3 choices) → feedback → D1</code></p>
+<ul><li><strong>D1 main</strong> serves the domain; public rows clean, private rows gated, never in public code.</li>
+<li><strong>MSSQL linked</strong>: SQL Server Express onboard (free, no Azure), full mirror, analytics, command rewrite, GUID + rowversion idempotent sync.</li>
+<li><strong>Scale path</strong>: partition by silo + year, indexes on tags/time/owner, archive cold years to MSSQL, D1 stays hot edge.</li></ul></section>
+
+<section><h2>MS Exchange on D1 — honest</h2>
+<p>Exchange itself is a Microsoft service; it cannot run inside D1. What lives on D1 is the <strong>Exchange index</strong>: message metadata, thread links, sync state, and Jira/Confluence cross-links, fed by the Outlook connector / Microsoft Graph if a Microsoft 365 tenant is activated. Activation needs tenant + admin + license check. No Azure, no paid plan, nothing faked. Until then: Gmail + Muse Mail are the live mail routes.</p></section>
+
+<section><h2>Connectors as primary sources</h2>
+<table><tr><th>Source</th><th>Feeds</th><th>Status</th></tr>
+<tr><td>Jira / Confluence (survivor)</td><td>tasks, wiki, tags 1:1</td><td>live</td></tr>
+<tr><td>GitHub</td><td>code, PRs, site</td><td>live</td></tr>
+<tr><td>Gmail / Muse Mail</td><td>standup replies, pigeon</td><td>live</td></tr>
+<tr><td>Outlook / Exchange</td><td>mail index on D1</td><td>license check</td></tr>
+<tr><td>Drive / Docs / Calendar / Contacts</td><td>life records, schedule</td><td>available</td></tr>
+<tr><td>Meta AI chats</td><td>conversation catalog, private</td><td>staged private</td></tr>
+<tr><td>Media catalog</td><td>photos / video / music metadata</td><td>staged private</td></tr>
+<tr><td>Site events</td><td>deck visits, answers (local first)</td><td>design</td></tr></table></section>
+
+<section><h2>Predictions interplay</h2>
+<p>Primary data points merge into features (recency, tags, life-tree branch, open Jira, calendar, mood answers). Eve predicts only helpful next steps: next memory prompt, next deck, reminder timing, backlog order. Every prediction stores inputs, confidence, and provenance; Robert taps yes/no; feedback retrains weights in MSSQL, results sync back to D1. No medical predictions. No private content in public predictions. Human tap always wins.</p></section>
+
+<section><h2>Life resume = backbone tree</h2>
+<p>Robert's life is the template: two columns, <strong>Music</strong> and <strong>Engineering</strong>, root to branches to leaves (one memory bit at a time). Each branch maps to an original crew steward — original names only, no copyrighted characters, no real cast members, no likeness.</p>
+<table><tr><th>Backbone branch</th><th>Crew steward (original)</th><th>Deck</th></tr>
+<tr><td>Command / whole life</td><td>Robert, Captain + Eve, XO</td><td>Bridge</td></tr>
+<tr><td>Music — organ, piano, choir</td><td>Aria Vale, Music Officer</td><td>Music Hangar</td></tr>
+<tr><td>Engineering — SQA, systems</td><td>Mira Solace, Chief Engineer</td><td>Control</td></tr>
+<tr><td>Memory — timeline, MemoryBox</td><td>Jordana Reyes, Memory Keeper</td><td>Journey</td></tr>
+<tr><td>Family — home, people</td><td>Sera Quinn, Family Liaison</td><td>Crew</td></tr>
+<tr><td>Faith — church, service</td><td>Talla Brooks, Chaplain's Aide</td><td>Library</td></tr>
+<tr><td>Health records — private gated</td><td>Willa Hart, Records Officer 🔒</td><td>Private door</td></tr>
+<tr><td>Voice — Eve companion</td><td>Eve herself</td><td>Bridge chat</td></tr>
+<tr><td>Private stories — Listen silo 🔒</td><td>Gatekeeper (no public name)</td><td>Listen gated</td></tr></table>
+<p>Resume nodes seed the tree: Northwestern 1988, Miami / King's College 1990, St. Stephen's, Grace, Christ Church; Computer Housecall, SQA from 2011. New memories attach as leaves under the right branch, dynamically, as Robert adds them.</p></section>
+
+<section><h2>Schema</h2><p>Published with this page: <code>SCALABLE-DB-D1.sql</code> (main) and <code>SCALABLE-DB-MSSQL.sql</code> (linked secondary). Schema only — no rows, no secrets, no private content. Live D1 write waits for Cloudflare sign-in approval.</p></section>
+<p>© 2026 Joseph Robert Manuel IV. Original crew names; no affiliation with any franchise.</p>
+</main></body></html>

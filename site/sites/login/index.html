@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Board USS-NIMITZ-FURY. Apple and Google preferred, Microsoft secondary. 18+.">
+<title>Board the Ship — USS-NIMITZ-FURY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07090f;color:#f4efe0;font-family:Georgia,serif;font-size:18px;line-height:1.65}
+main{max-width:760px;margin:auto;padding:28px 18px 60px}h1{color:#e3b93e;font-size:clamp(32px,6vw,52px)}h2{color:#e3b93e}
+a{color:#ffd966}.btn{display:inline-flex;align-items:center;min-height:56px;background:#e3b93e;color:#111;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold;margin:4px;border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:#ffd966;border:1px solid #e3b93e}
+.oauth{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:10px 0;border-radius:14px;border:1px solid #e3b93e;background:#12101a;color:#f4efe0;font:inherit;font-weight:bold}
+.oauth[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#12101a;border:1px solid #d4af3755;border-radius:16px;padding:18px;margin:14px 0}.muted{color:#c6bda3}
+label.ack{display:flex;gap:12px;align-items:flex-start;min-height:56px;padding:10px 0}label.ack input{width:28px;height:28px;flex:0 0 auto;margin-top:2px}
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px}
+.social-footer a{display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style></head><body><main>
+<p class="muted">USS-NIMITZ-FURY · Eve, lead AI person</p>
+<h1>Board the Ship</h1>
+<p>Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
+<div data-ship-menu="public"></div>
+
+<div class="card">
+<h2>Sign in</h2>
+<p><strong>Honest status:</strong> real OAuth is <strong>not connected yet</strong>. The buttons below are the standard template — disabled until Apple, Google, and Microsoft sign-in are wired and verified. Nothing on this page collects, asks for, or stores a password. There is no password field, by design.</p>
+<label class="ack"><input type="checkbox" id="age-ack"> <span>I am 18 or older. (Required for both doors.) See the <a href="../legal/">acknowledgement &amp; legal</a> page.</span></label>
+<button class="oauth" type="button" disabled aria-disabled="true">Continue with Apple — preferred, not connected yet</button>
+<button class="oauth" type="button" disabled aria-disabled="true">Continue with Google — preferred, not connected yet</button>
+<button class="oauth" type="button" disabled aria-disabled="true">Continue with Microsoft — secondary, not connected yet</button>
+<p class="muted">Order is Robert's: Apple and Google preferred, Microsoft secondary. When connected, sign-in happens on the provider's own page (OAuth / OpenID Connect); the ship receives a verified identity token, never your password.</p>
+</div>
+
+<div class="card"><h2>Two doors, one key</h2>
+<p><strong>Public door:</strong> Deck 1 start, Eve live onboard. Clean and professional, 18+.</p>
+<p><strong>Private door:</strong> 18+ acknowledgement plus the Captain passcode gate, then Listen. The passcode gate is unchanged by sign-in — signing in does not unlock Listen, and the passcode is entered only at its own gate, never here.</p>
+<p><a class="btn" href="../../deck1.html">Public door — Deck 1</a><a class="btn ghost" href="../../listen-room.html">Listen — gated door</a></p></div>
+
+<div class="card"><h2>Session &amp; remember this device</h2>
+<p>When sign-in is connected: a session keeps you boarded on this device so you are not asked every visit. "Remember this device" (30 days, as already settled for the passcode gate) applies per door — remembering the public door does not remember or unlock the private door. Sign out ends the session on this device. No session exists yet, because OAuth is not connected; this page sets no sign-in cookie today.</p></div>
+
+<footer class="social-footer" aria-label="Robert Manuel on social media">
+<p>Robert Manuel — Piano Manuel</p>
+<p><a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> · <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> · <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> · <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> · <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> · <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a></p>
+<p>© 2026 Joseph Robert Manuel IV</p></footer>
+</main>
+<script src="../../ship-menu.js" defer></script>
+<p class="muted">Existing boarding page: <a href="../../login.html">login.html</a> — preserved, linked both ways.</p></body></html>

@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas from the Bridge — USS-NIMITZ-FURY</title>
+<meta name="description" content="A warm Merry Christmas from the Bridge of USS-NIMITZ-FURY, with Eve. Record your own greeting on this device.">
+<link rel="stylesheet" href="../../ship-design.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080d;color:#f5f0e1;font-family:system-ui}
+main{max-width:900px;margin:auto;padding:16px 14px 48px}h1,h2{color:#ffb612}
+.card{background:rgba(16,24,32,.96);border:1px solid #ffb612;border-radius:18px;padding:18px;margin:14px 0}
+a,button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 16px;margin:8px 0;border-radius:14px;background:#ffb612;color:#101820;font-weight:700;text-decoration:none;border:0;font-size:17px;width:100%;cursor:pointer;text-align:center}
+.ghost{background:transparent;color:#ffb612;border:1px solid #ffb612}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.evewrap{text-align:center}.eveportrait{width:min(280px,72vw);aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:24px;border:2px solid #ffb612;box-shadow:0 0 60px rgba(255,182,18,.4)}
+.q{font-size:20px;color:#ffd970;line-height:1.5}.greeting{font-size:19px;line-height:1.65}
+input{width:100%;min-height:56px;font-size:18px;padding:12px;border-radius:12px;border:1px solid #ffb612;background:#101820;color:#fff}
+audio{width:100%;margin:10px 0}.recording{outline:3px solid #ff5a5a}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffe9b0;outline-offset:2px}
+</style><script src="../../eve-voice.js"></script><script src="../../ship-media.js"></script><script src="../../ship-menu.js" defer></script></head>
+<body><main>
+<h1>Merry Christmas from the Bridge</h1>
+<div class="card evewrap">
+<img class="eveportrait" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h2>Eve, lead AI person</h2>
+<p class="q">Welcome aboard, Robert. I am Eve, and I am right here with you. Merry Christmas from the Bridge.</p>
+</div>
+<div data-ship-menu="public"></div>
+<section class="card" aria-label="Christmas greeting">
+<h2>A warm Merry Christmas</h2>
+<p><label>For: <input id="name" value="friend" autocomplete="off"></label></p>
+<p class="greeting" id="greetingText">Merry Christmas, friend. From the Bridge of USS-NIMITZ-FURY, Robert and Eve wish you peace, warmth, and people who love you close by. This ship was built to help people navigate life one memory, one relationship, and one day at a time. Robert is its author and its patient, and just a piano player at heart. Wherever you are this Christmas, you are welcome aboard. One memory, one relationship, and one day at a time. Merry Christmas, with love.</p>
+<div class="row"><button id="speak" type="button">Eve speaks the greeting</button><button id="stop" class="ghost" type="button">Stop voice</button></div>
+<p id="voiceState" role="status">Eve voice only, never the system voice. If her live voice is unavailable, her words stay on screen above.</p>
+</section>
+<section class="card" aria-label="Record your own greeting">
+<h2>Live recording — your own greeting, Robert</h2>
+<p>Record from the Bridge on this device. The microphone opens only when you tap Record. Nothing is uploaded, nothing is stored on a server, and nothing is sent anywhere. Play it back here, or download your recording to keep.</p>
+<h3>Ready-to-record script</h3>
+<p class="greeting">Merry Christmas. This is Robert Manuel, Captain of USS-NIMITZ-FURY, with Eve beside me on the Bridge. The idea is that the mind is a starship, and its mission is to help people navigate life one memory, one relationship, and one day at a time. Thank you for being part of my life. Merry Christmas, and welcome aboard.</p>
+<div class="row"><button id="rec" type="button">Record</button><button id="recStop" class="ghost" type="button" disabled>Stop recording</button></div>
+<p id="recState" role="status">Ready when you are, Robert.</p>
+<audio id="playback" controls hidden></audio>
+<a id="download" class="ghost" href="#" download="merry-christmas-from-the-bridge.webm" hidden>Download my recording</a>
+</section>
+<section class="card" aria-label="Share carefully">
+<h2>Sharing</h2>
+<p>This greeting lives on the ship only. Sending or posting it anywhere waits for Robert to approve the exact final version and the exact destination.</p>
+<a href="../groups/">Email and personalized groups</a>
+<a class="ghost" href="../../deck1.html?opening=1">Deck 1 — fly-in to Eve</a>
+<a class="ghost" href="../../bridge.html">Bridge</a>
+<a class="ghost" href="../../listen-room.html">Listen — gated door, 18+ passcode</a>
+</section>
+<p>Copyright 2026 Joseph Robert Manuel IV. Original ship. The mind is a starship.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var nameEl=document.getElementById("name"),greet=document.getElementById("greetingText"),voiceState=document.getElementById("voiceState");
+function greeting(){
+ var n=(nameEl.value||"friend").trim()||"friend";
+ return "Merry Christmas, "+n+". From the Bridge of USS-NIMITZ-FURY, Robert and Eve wish you peace, warmth, and people who love you close by. This ship was built to help people navigate life one memory, one relationship, and one day at a time. Robert is its author and its patient, and just a piano player at heart. Wherever you are this Christmas, you are welcome aboard. One memory, one relationship, and one day at a time. Merry Christmas, with love.";
+}
+nameEl.addEventListener("input",function(){greet.textContent=greeting();});
+document.getElementById("speak").onclick=function(){
+ greet.textContent=greeting();
+ voiceState.textContent="Eve is speaking, Robert.";
+ var done=function(){voiceState.textContent="Eve finished. Her words stay on screen above.";};
+ var fail=function(){voiceState.textContent="Eve live voice unavailable here. Her words stay on screen above, never the system voice.";};
+ if(window.ShipMedia&&ShipMedia.speak){ShipMedia.speak(greeting(),{onend:done,onerror:fail});}
+ else if(window.EveVoice&&EveVoice.speak){EveVoice.speak(greeting(),{onend:done,onerror:fail});}
+ else fail();
+};
+document.getElementById("stop").onclick=function(){
+ if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();
+ else if(window.EveVoice&&EveVoice.stop)EveVoice.stop();
+ voiceState.textContent="Voice stopped, Robert.";
+};
+/* Live recording: on-device only, mic only on tap. */
+var recBtn=document.getElementById("rec"),stopBtn=document.getElementById("recStop"),
+ recState=document.getElementById("recState"),playback=document.getElementById("playback"),
+ download=document.getElementById("download"),recorder=null,chunks=[],stream=null,url=null;
+function stopTracks(){if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}}
+recBtn.onclick=function(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+  recState.textContent="Recording is not supported in this browser, Robert. The script above is ready in any voice recorder.";return;
+ }
+ recState.textContent="Asking for the microphone, Robert.";
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+  stream=s;chunks=[];
+  recorder=new MediaRecorder(s);
+  recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onstop=function(){
+   stopTracks();recBtn.disabled=false;stopBtn.disabled=true;recBtn.classList.remove("recording");
+   var type=(recorder&&recorder.mimeType)||"audio/webm";
+   var blob=new Blob(chunks,{type:type});
+   if(url)URL.revokeObjectURL(url);
+   url=URL.createObjectURL(blob);
+   playback.src=url;playback.hidden=false;
+   download.href=url;download.hidden=false;
+   download.download="merry-christmas-from-the-bridge."+(type.indexOf("mp4")>-1?"m4a":"webm");
+   recState.textContent="Recorded, Robert. Play it back, or download it to keep. Nothing was uploaded or sent.";
+  };
+  recorder.start();
+  recBtn.disabled=true;stopBtn.disabled=false;recBtn.classList.add("recording");
+  recState.textContent="Recording now, Robert. Read the script, then tap Stop recording.";
+ }).catch(function(){
+  stopTracks();
+  recState.textContent="Microphone not opened, Robert. Allow microphone access for this site, then tap Record again.";
+ });
+};
+stopBtn.onclick=function(){if(recorder&&recorder.state!=="inactive")recorder.stop();};
+})();
+</script></body></html>

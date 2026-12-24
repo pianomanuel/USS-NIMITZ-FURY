@@ -1,0 +1,40 @@
+/* USS-NIMITZ-FURY — Floating Open (original, v16.13.0)
+   Words drift up through deep space like dust in a light beam.
+   Not a perspective crawl, no borrowed franchise styling:
+   ivory + gold on black, centered, slow rise and fade. */
+#floatingOpen{position:fixed;inset:0;z-index:9990;background:#010102;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif}
+#floatingOpen[hidden]{display:none}
+#floatingOpen canvas{position:absolute;inset:0;width:100%;height:100%}
+.fo-nebula{position:absolute;inset:-20%;pointer-events:none;opacity:.55;
+  background:radial-gradient(ellipse 45% 32% at 28% 68%,rgba(212,175,55,.16),transparent 70%),
+             radial-gradient(ellipse 40% 30% at 74% 30%,rgba(90,120,180,.18),transparent 70%),
+             radial-gradient(ellipse 30% 22% at 55% 85%,rgba(150,90,140,.10),transparent 70%);
+  animation:fo-drift 38s ease-in-out infinite alternate}
+@keyframes fo-drift{from{transform:translate3d(-1.5%,1%,0) scale(1)}to{transform:translate3d(1.5%,-1.5%,0) scale(1.06)}}
+.fo-ship{position:absolute;left:-18%;top:16%;width:min(300px,52vw);opacity:.9;pointer-events:none;
+  filter:drop-shadow(0 0 18px rgba(212,175,55,.35));animation:fo-sail 45s linear forwards}
+@keyframes fo-sail{from{transform:translateX(0) translateY(0) rotate(-1.2deg)}
+  50%{transform:translateX(62vw) translateY(2.2vh) rotate(.6deg)}
+  to{transform:translateX(128vw) translateY(-1vh) rotate(-.4deg)}}
+.fo-words{position:relative;z-index:2;text-align:center;padding:0 22px;max-width:760px}
+.fo-line{margin:0 0 1.15em;color:#f3ead2;font-size:clamp(1.15rem,3.4vw,1.7rem);line-height:1.55;
+  opacity:0;transform:translateY(46px);animation:fo-rise 10s ease-out forwards;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+.fo-line.gold{color:#e8cf7a;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.85rem,2.4vw,1.05rem)}
+.fo-line.ship-name{font-size:clamp(1.7rem,6vw,3rem);letter-spacing:.22em;color:#fff6dd;margin-bottom:.5em}
+.fo-line:nth-child(1){animation-delay:.6s}.fo-line:nth-child(2){animation-delay:3.5s}
+.fo-line:nth-child(3){animation-delay:8s}.fo-line:nth-child(4){animation-delay:13s}
+.fo-line:nth-child(5){animation-delay:19s}.fo-line:nth-child(6){animation-delay:25s}
+.fo-line:nth-child(7){animation-delay:31s}
+@keyframes fo-rise{0%{opacity:0;transform:translateY(46px)}18%{opacity:1}
+  78%{opacity:1}100%{opacity:.92;transform:translateY(-14px)}}
+.fo-actions{position:absolute;z-index:3;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 16px}
+.fo-actions button{min-height:52px;padding:12px 26px;border-radius:999px;cursor:pointer;
+  font:600 1rem system-ui,sans-serif;border:1px solid #d4af37;background:rgba(10,10,8,.72);color:#e8cf7a}
+.fo-actions button.primary{background:#d4af37;color:#141005}
+.fo-actions button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .fo-nebula,.fo-ship{animation:none}.fo-ship{left:50%;transform:translateX(-50%);top:7%}
+  .fo-line{animation:none;opacity:1;transform:none}}

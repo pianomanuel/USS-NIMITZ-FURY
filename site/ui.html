@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship UI — Streamlined — USS-NIMITZ-FURY</title>
+<meta name="description" content="One short page. Tap a section to open it. Everything else stays folded away.">
+<link rel="stylesheet" href="collapsible.css">
+<script src="eve-voice.js" defer></script>
+<script src="collapsible.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+<h1>USS-NIMITZ-FURY</h1>
+<p class="sub">Streamlined, Robert. One section open at a time — tap to open, tap again to fold. Eve remembers where you left off on this device.</p>
+
+<div class="toolbar" role="toolbar" aria-label="Page controls">
+  <input type="search" id="ui-filter" placeholder="Find a deck…" aria-label="Find a deck">
+  <button type="button" id="expand-all">Open all</button>
+  <button type="button" id="collapse-all">Fold all</button>
+  <button type="button" id="eve-read">Eve, read this</button>
+  <button type="button" id="eve-stop">Stop</button>
+</div>
+
+<details class="deck" id="deck-bridge" open>
+  <summary>Bridge — Deck 1 <span class="count">start here</span></summary>
+  <div class="deck-body">
+    <p>Talk to Eve, search the ship, Captain's Chair. Control panel lives only on the Bridge.</p>
+    <a class="btn" href="bridge.html">Bridge <span>›</span></a>
+    <a class="btn" href="captains-chair.html">Captain's Chair <span>›</span></a>
+    <a class="btn" href="control.html">Control panel <span>›</span></a>
+    <a class="btn" href="quickstart.html">Quick Start <span>›</span></a>
+  </div>
+</details>
+
+<details class="deck" id="deck-music">
+  <summary>Music &amp; Studio</summary>
+  <div class="deck-body">
+    <p>Music Hangar, Studio Room, choir and stems. All functions stay available in session.</p>
+    <a class="btn" href="music.html">Music Hangar <span>›</span></a>
+    <a class="btn" href="studio.html">Studio Room <span>›</span></a>
+    <a class="btn" href="choir-studio.html">Choir Studio <span>›</span></a>
+  </div>
+</details>
+
+<details class="deck" id="deck-library">
+  <summary>Library &amp; Wiki</summary>
+  <div class="deck-body">
+    <p>Education floor, documentary, novel, blueprints, ship index. Eve reads; wiki first.</p>
+    <a class="btn" href="education.html">Education floor <span>›</span></a>
+    <a class="btn" href="documentary.html">Documentary <span>›</span></a>
+    <a class="btn" href="listen-room.html">Novel — Just a Piano Player <span>›</span></a>
+    <a class="btn" href="blueprints.html">Blueprints 3-D <span>›</span></a>
+    <a class="btn" href="ship-index.html">Ship index <span>›</span></a>
+    <a class="btn" href="crew-org.html">Crew org chart <span>›</span></a>
+  </div>
+</details>
+
+<details class="deck" id="deck-voyage">
+  <summary>Voyage &amp; Welcome</summary>
+  <div class="deck-body">
+    <p>Welcome aboard, maiden voyage, stations, historical series, Christmas card.</p>
+    <a class="btn" href="welcome.html">Welcome <span>›</span></a>
+    <a class="btn" href="maiden.html">Maiden voyage <span>›</span></a>
+    <a class="btn" href="stations.html">Stations <span>›</span></a>
+    <a class="btn" href="historical.html">Historical <span>›</span></a>
+    <a class="btn" href="christmas.html">Christmas card <span>›</span></a>
+    <a class="btn" href="cold-open.html">Cold open <span>›</span></a>
+  </div>
+</details>
+
+<details class="deck" id="deck-ops">
+  <summary>Files, Backup &amp; Ops</summary>
+  <div class="deck-body">
+    <p>Files export/import, single-click backup, media test. Device-local unless stated.</p>
+    <a class="btn" href="files.html">Files <span>›</span></a>
+    <a class="btn" href="backup.html">Backup <span>›</span></a>
+    <a class="btn" href="media-test.html">Media test <span>›</span></a>
+    <a class="btn" href="login.html">Board / Sign in <span>›</span></a>
+  </div>
+</details>
+
+<details class="deck" id="deck-listen">
+  <summary>Listen — top level, gated 🔒</summary>
+  <div class="deck-body">
+    <p>Private side. 18+ and Captain passcode at the door; remember-device 30 days if you choose. Nothing private loads from this page.</p>
+    <a class="btn" href="index.html#listen">Listen door 🔒 <span>›</span></a>
+    <a class="btn" href="listen-room.html">Room 13 door 🔒 <span>›</span></a>
+  </div>
+</details>
+
+<p class="sub">Original ship, original crew. Trademark/copyright warnings apply throughout. © 2026 Joseph Robert Manuel IV.</p>
+</main>
+<script>
+document.getElementById("eve-read").addEventListener("click",function(){
+  var text="Welcome aboard, Robert. I'm Eve, and I'm right here with you. This page is streamlined: tap a section to open it, and everything else stays folded away. Bridge first, then Music, Library, Voyage, Ops, and the gated Listen door.";
+  if(window.EveVoice&&EveVoice.speak){EveVoice.speak(text);}
+});
+document.getElementById("eve-stop").addEventListener("click",function(){
+  if(window.EveVoice&&EveVoice.stop){EveVoice.stop();}
+  if(window.speechSynthesis){speechSynthesis.cancel();}
+});
+</script>
+</body>
+</html>

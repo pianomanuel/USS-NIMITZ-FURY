@@ -1,0 +1,24 @@
+/* ship-button.css — standard clickable component, Dec 23 2026.
+   Every interactive element: 56px iPhone target, visible focus,
+   label always, reduced-motion safe. Black/gold zen. */
+.ship-button,.ship-hotspot{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:56px;min-width:56px;padding:14px 20px;box-sizing:border-box;
+  border:1px solid #ffb612;border-radius:14px;cursor:pointer;
+  color:#101820;background:linear-gradient(180deg,#f2d67e,#ffb612);
+  font:800 17px/1.25 system-ui,-apple-system,sans-serif;text-decoration:none;
+  text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ship-button.ghost,.ship-hotspot.ghost{color:#ffb612;background:rgba(16,24,32,.82)}
+.ship-button.holo{color:#dff6ff;background:rgba(20,60,90,.72);border-color:#5fd4ff}
+.ship-button:active,.ship-hotspot:active{transform:scale(.98)}
+.ship-button:focus-visible,.ship-hotspot:focus-visible,a:focus-visible,button:focus-visible{
+  outline:3px solid #5fd4ff;outline-offset:3px}
+.ship-hotspot{position:absolute;transform:translate(-50%,-50%);border-radius:999px;
+  padding:10px 14px;font-size:14px;box-shadow:0 0 0 4px rgba(255,182,18,.22),0 8px 24px rgba(0,0,0,.5)}
+.ship-hotspot:active{transform:translate(-50%,-50%) scale(.97)}
+.ship-hotspot .dot{width:12px;height:12px;border-radius:50%;background:#101820;flex:none}
+.ship-hotspot.ghost .dot{background:#ffb612}
+@media (prefers-reduced-motion:reduce){
+  .ship-button,.ship-hotspot{transition:none!important;animation:none!important}
+  .ship-button:active{transform:none}
+  .ship-hotspot:active{transform:translate(-50%,-50%)}}

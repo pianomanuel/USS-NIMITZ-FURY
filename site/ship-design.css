@@ -1,0 +1,11 @@
+/* USS-NIMITZ-FURY shared design — black/gold, iPhone-first */
+:root{--ship-bg:#05080d;--ship-panel:#101820;--ship-gold:#ffb612;--ship-text:#f5f0e1;--ship-muted:#c9c2ae}
+html{scroll-behavior:smooth}
+body{line-height:1.55}
+.ship-topbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(5,8,13,.96);border-bottom:2px solid var(--ship-gold);padding:10px 0;margin:-16px -16px 18px;padding-left:16px;padding-right:16px}
+.ship-topbar a{display:inline-flex;align-items:center;min-height:56px;width:auto;padding:0 16px;margin:0;border:1px solid var(--ship-gold);border-radius:999px;background:var(--ship-panel);color:var(--ship-gold);text-decoration:none;font-weight:700;font-size:16px}
+.ship-topbar .ship-home{color:#101820;background:var(--ship-gold)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+p{max-width:68ch}
+@media(max-width:640px){canvas{height:38vh!important;min-height:240px!important}.row{flex-wrap:wrap}.row>*{min-width:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

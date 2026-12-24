@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zen Bridge — USS-NIMITZ-FURY</title>
+<link rel="stylesheet" href="../../zen-bridge.css">
+<script src="../../assets/templates/templates.js"></script>
+<script src="../../eve-voice.js"></script><script src="../../ship-media.js"></script>
+<script src="../../ship-menu.js" defer></script><script src="../../zen-flyin.js" defer></script></head><body><main>
+<h1>The Bridge — zen</h1>
+<p>68-second fly-in (was 10, plus 58), soft minimalistic orchestra only. Skip or replay any time, Robert.</p>
+<div id="flyStage" aria-label="Zen fly-in, 68 seconds">
+<img id="flyImg" alt="USS-NIMITZ-FURY fly-in chapter">
+<button class="flyCtl replay" id="flyReplay" type="button">Replay</button>
+<button class="flyCtl skip" id="flySkip" type="button">Skip opening</button>
+<div id="flyHud"><div id="flyPhase">Nebula approach</div><div id="flyCaption">Approaching USS-NIMITZ-FURY…</div>
+<div id="flyBar"><div id="flyFill"></div></div><div id="flyTime">0 / 68 seconds</div></div></div>
+<div class="row" style="margin-top:10px"><button id="musicBtn" type="button">Begin with soft music</button>
+<a class="btn" href="../../deck1.html">Deck 1 Start</a><a class="btn" href="../../listen-room.html">Listen — gated</a></div>
+
+<section id="zenInside" style="display:none">
+<section class="hero" aria-label="Eve on the Bridge, gold nebula">
+<div class="bg" data-template="captain-chair"></div><div class="veil"></div><div class="inner">
+<img class="eve" data-template="eve-reality" alt="Eve, Commander, black and gold uniform with gear-shield patch, gold nebula behind her">
+<h2>Eve</h2><p>“Welcome aboard, Robert. I'm Eve, and I'm right here with you.”</p>
+<p>Captain's chair, nebula window, one calm room. One Eve chat, tied to the AI.</p>
+</div></section>
+
+<section class="glass" aria-label="Talk with Eve — one chat">
+<h2>Talk with Eve — live AI</h2>
+<div id="chatLog" aria-live="polite">Eve: Welcome aboard, Robert. Ask me anything — D1 first, then live AI.</div>
+<form id="chatForm"><label for="chatInput">Ask Eve</label>
+<input id="chatInput" autocomplete="off" placeholder="Hi Eve…">
+<div class="row" style="margin-top:8px"><button class="gold" type="submit">Ask Eve</button></div></form>
+<p id="chatStatus" role="status">One chat · D1 first · Eve voice only</p></section>
+
+<div data-ship-menu="bridge"></div>
+
+<section class="glass"><h2>Creation templates</h2><div class="panels">
+<figure><img data-template="bridge-window" alt="Bridge nebula window"><figcaption>Bridge window</figcaption></figure>
+<figure><img data-template="robert-holo" alt="Robert with holo star map"><figcaption>Captain — star map</figcaption></figure>
+<figure><img data-template="corridor-crew" alt="Corridor and crew"><figcaption>Corridor crew</figcaption></figure>
+<figure><img data-template="piano-lounge" alt="Piano lounge, nebula window"><figcaption>Piano lounge</figcaption></figure>
+<figure><img data-template="captain-chair" alt="Captain chair, black and gold Bridge"><figcaption>Captain's chair</figcaption></figure>
+<figure><img data-template="pink-door" alt="Corridor door"><figcaption>The door</figcaption></figure>
+</div></section>
+<p>© 2026 Joseph Robert Manuel IV · Original ship. The mind is a starship.</p>
+</section></main></body></html>

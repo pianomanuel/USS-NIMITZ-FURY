@@ -1,0 +1,14 @@
+/* Steelers black/gold — USS-NIMITZ-FURY MemoryBox */
+:root{--stl-black:#101820;--stl-gold:#ffb612;--stl-gold2:#ffd75e;--stl-red:#c60c30;--stl-blue:#003087;--stl-panel:#161e26;--stl-line:#3a3320;--stl-text:#fff8e6;--stl-muted:#c9b98a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -10%,#2a2410,var(--stl-black));color:var(--stl-text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:16px 14px 48px}h1{color:var(--stl-gold);letter-spacing:.04em;margin:.3em 0}h2{color:var(--stl-gold2);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem}
+a{color:var(--stl-gold2)}nav.main{display:flex;flex-wrap:wrap;gap:8px}nav.main a,.btn,button{min-height:56px;display:inline-flex;align-items:center;padding:12px 18px;border:1px solid var(--stl-gold);background:#1d1a10;color:var(--stl-gold2);text-decoration:none;font-weight:700;border-radius:10px;cursor:pointer;font:inherit}
+button:active,.btn:active{transform:scale(.97)}button.on{background:var(--stl-gold);color:#101820}
+.card{background:var(--stl-panel);border:1px solid var(--stl-line);border-radius:14px;padding:16px;margin:14px 0}
+details.card summary{cursor:pointer;font-weight:800;color:var(--stl-gold);min-height:56px;display:flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sound{border:1px solid var(--stl-line);border-radius:10px;padding:10px}.sound label{display:block;font-size:.9rem}.sound input{width:100%}
+#bridge3d{width:100%;height:360px;display:block;background:#05070a;border:1px solid var(--stl-gold);border-radius:14px;touch-action:none}
+.muted{color:var(--stl-muted)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],textarea{width:100%;padding:14px;border-radius:10px;border:1px solid var(--stl-line);background:#0b0f14;color:var(--stl-text);font:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

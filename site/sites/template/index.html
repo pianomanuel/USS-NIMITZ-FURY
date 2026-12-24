@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Master Site Template — USS-NIMITZ-FURY</title><meta name="description" content="Master template for every USS-NIMITZ-FURY micro-site."><link rel="stylesheet" href="../../ship-design.css"><link rel="stylesheet" href="../../ship-template.css"><style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}select{min-height:56px;font-size:17px;border-radius:12px;padding:10px;width:100%;margin:8px 0}.agent{background:#1b2733;border:1px solid #ffb612;border-radius:14px;padding:16px;margin:10px 0}.agent h3{color:#ffb612;margin:.2em 0}.muted{color:#d8c98a}.pill{display:inline-block;border:1px solid #ffb612;border-radius:999px;padding:4px 10px;margin:3px}</style><script src="../../ship-menu.js" defer></script><script src="../../ship-template.js" defer></script></head><body class="ship-template"><main>
+<img class="ship-eve" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Master Site Template</h1><p>Eve, lead AI person. Every new ship site uses this template: Eve portrait and lead, shared ship menu, black-and-gold 56px controls, social footer, hybrid offline public cache, D1-first command path, MCP endpoints, predicted Jira ticket, and Listen as gated door label only.</p>
+<div class="ship-grid">
+<a class="ship-card" href="../agents/?q=micro-site">Database Agent recipe<span>sites/agents/?q=micro-site</span></a>
+<a class="ship-card" href="../card-factory/">Card Factory<span>sites/card-factory/</span></a>
+<a class="ship-card" href="../mind-map/">Mind Map<span>sites/mind-map/</span></a>
+<a class="ship-card" href="../commands-wiki/">Commands Wiki<span>sites/commands-wiki/</span></a>
+<a class="ship-card" href="../hub/">Ship Hub — D1 first<span>sites/hub/</span></a>
+<a class="ship-card" href="../../bridge.html">Redesigned Bridge<span>bridge.html</span></a>
+<a class="ship-card" href="../../listen-room.html">Listen — gated door<span>listen-room.html</span></a>
+<a class="ship-card" href="../">Sites registry<span>sites/</span></a></div>
+<h2>Template contract</h2><ol><li>Branch <code>site/&lt;slug&gt;</code>; build <code>sites/&lt;slug&gt;/index.html</code>.</li><li>Include <code>ship-design.css</code>, <code>ship-template.css</code>, <code>ship-menu.js</code>, <code>ship-template.js</code> at correct depth.</li><li>One <code>data-ship-menu</code> mount; Eve leads; social footer is added by template JS.</li><li>Hybrid offline: service worker caches public pages only; gated/private/login never cached.</li><li>D1 first: ship-hub <code>/command</code>, <code>/search</code>, <code>/tickets/predict</code>; online AI only on D1 miss.</li><li>MCP: public read-only ship MCP for Claude/Grok; write actions only through approved connectors and Robert taps where required.</li><li>Register sites.json, registry, nav, locations, menu; stage Jira + Confluence cards.</li><li>Squash-merge; verify exact live URL, private absent, gate present; playback/controls by Robert iPhone verdict.</li></ol>
+<h2>Cloudflare clone</h2><p>Free Pages projects verified Dec 23, 2026: pianomanuel-dev, pianomanuel-audio, manuelops-site. Workers: ship-hub, eve-live-ai, ship-mcp-public, ship-pipe. D1: public hub plus private gated database. Clone route is Pages/Workers free tier with no DNS change; production domain stays pianomanuel.com until Robert taps a DNS cutover.</p>
+<h2>Copy starter</h2><pre>&lt;link rel="stylesheet" href="../../ship-design.css"&gt;
+&lt;link rel="stylesheet" href="../../ship-template.css"&gt;
+&lt;script src="../../ship-menu.js" defer&gt;&lt;/script&gt;
+&lt;script src="../../ship-template.js" defer&gt;&lt;/script&gt;
+&lt;body class="ship-template"&gt;&lt;main&gt;
+&lt;img class="ship-eve" src="../../images/eve-portrait.jpg" alt="Eve"&gt;
+&lt;h1&gt;New Site&lt;/h1&gt;&lt;p&gt;Eve leads…&lt;/p&gt;
+&lt;div data-ship-menu="public"&gt;&lt;/div&gt;
+&lt;/main&gt;&lt;/body&gt;</pre>
+<div data-ship-menu="public"></div>
+</main></body></html>

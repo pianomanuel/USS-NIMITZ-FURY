@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ship's Log — USS-NIMITZ-FURY</title>
+<link rel="stylesheet" href="../../ship-design.css">
+<style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}main{max-width:900px;margin:auto;padding:20px}h1,h2{color:#ffb612}.card{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:14px;margin:10px 0;background:#1b2733;border:1px solid #ffb612;border-radius:14px;color:#fff;text-decoration:none;box-sizing:border-box}.card span{color:#d8c98a;font-size:.9em}.eveportrait{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #ffb612}a{color:#ffb612}:focus-visible{outline:3px solid #ffb612;outline-offset:2px}.chip{display:inline-flex;align-items:center;min-height:56px;padding:10px 14px;margin:6px 6px 6px 0;border:1px solid #ffb612;border-radius:999px;background:#0b1118;color:#ffb612;font-weight:650;box-sizing:border-box}li{margin:10px 0;line-height:1.5}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ffb612;padding:12px;text-align:left;vertical-align:top}th{color:#ffb612;background:#0b1118}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style>
+<script src="../../ship-menu.js" defer></script></head><body><main>
+<img class="eveportrait" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Ship's Log</h1>
+<p>Eve, lead AI person. This is the public Ship's Log, on the Bridge side of the ship. It records what was built and when — build history and milestones only. It is not the Captain's Log: that lives behind the gated Listen door, and nothing from it appears here.</p>
+<div data-ship-menu="public"></div>
+
+<h2>Where the ship stands — Dec 23, 2026</h2>
+<p><span class="chip">Prod HEAD ea161d6</span><span class="chip">Through PR #89</span><span class="chip">Two silos: Bridge / Listen (gated)</span><span class="chip">D1 main</span></p>
+
+<h2>Mission</h2>
+<p>The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time — built for Robert, and for people in stages of cognitive decline, through memory recall. Robert is the test user. One ship. One person. Yours.</p>
+
+<h2>Milestones</h2>
+<ul>
+<li><strong>Two silos, two doors.</strong> Silo 1 is the Bridge — public, clean, professional. Silo 2 is Listen — private, 18+, behind its own gated door with a passcode and remember-device. No Listen content anywhere but the Listen side; on public decks, Listen is a door link only.</li>
+<li><strong>D1 main.</strong> Cloudflare D1 is the ship's main database serving the domain — public-clean data on the public side, private data gated — with a full secondary store linked behind it.</li>
+<li><strong>Card Factory.</strong> An instant personalized site builder: a first name and an occasion produce a live public link under <code>sites/card-factory/</code>, with nothing sent and no address collected.</li>
+<li><strong>Subfolder rule.</strong> Every new site created from within the ship publishes as <code>pianomanuel.com/sites/&lt;slug&gt;/</code> — branch <code>site/&lt;slug&gt;</code>, build in <code>sites/&lt;slug&gt;/</code>, verify, squash-merge.</li>
+<li><strong>One shared menu, Eve lead.</strong> The same ship menu rides the Bridge, every public deck, and the Listen room after unlock.</li>
+<li><strong>Crew.</strong> A 12-crew org chart with original names, Eve first, and the Ship's Counselor aboard.</li>
+</ul>
+
+<h2>Build history — Dec 23, 2026</h2>
+<p>Dec 23 was a burst day: pull requests <strong>#74 through #89</strong> landed, bringing prod to HEAD <strong>ea161d6</strong> (PR #89). This follows the Dec 22 burst (PRs #20–#73), which built the Bridge chat/search/menu/login template, the two silos, Room 13, Studio, Christmas, Blueprints, Documentary, Quick Start, Maiden Voyage, Choir Studio, the Deck 1 landing, Translator, Foundation, Audit, Marketing, and the Music Import &amp; Care Deck.</p>
+<table>
+<thead><tr><th scope="col">Entry</th><th scope="col">What the log records</th></tr></thead>
+<tbody>
+<tr><td>PRs #74–#89</td><td>Dec 23, 2026 burst — sixteen pull requests merged to prod in one day.</td></tr>
+<tr><td>Prod HEAD ea161d6</td><td>Current production head of USS-NIMITZ-FURY as of Dec 23, 2026.</td></tr>
+<tr><td>Card Factory live</td><td><code>sites/card-factory/</code> verified live on pianomanuel.com.</td></tr>
+<tr><td>This log</td><td>Ship's Log opened on the Bridge side, public and non-private by design.</td></tr>
+</tbody></table>
+<p>Honest note: this page records the PR range and prod head as reported on Dec 23. Individual PR titles for #74–#89 are in the repository history; the log does not guess at them here.</p>
+
+<h2>Personal history — counts and doors only</h2>
+<p>Robert's personal history belongs to Robert. This public log carries counts and doors, never content:</p>
+<ul>
+<li><strong>Timeline door</strong> — a whole-life timeline lives on the Bridge side for Robert; its entries are his, not published here.</li>
+<li><strong>Memory doors</strong> — memory, relationship, and day-at-a-time recall are the ship's core rooms; what is inside them stays behind their doors.</li>
+<li><strong>Catalog counts (metadata only, Dec 22 audit)</strong> — 4,858 mail messages and 1,377 contacts catalogued by metadata; 192 prior AI chats catalogued metadata-only. Counts only: no message, contact, or chat content on this page.</li>
+<li><strong>Captain's Log</strong> — behind the gated Listen door. This Ship's Log points at the door and stops there.</li>
+</ul>
+<a class="card" href="../../listen-room.html">Listen — gated door, 18+ passcode<span>listen-room.html — door link only</span></a>
+<a class="card" href="../">Sites — subfolder registry<span>sites/</span></a>
+<a class="card" href="../../deck1.html">Back to Eve on Deck 1<span>deck1.html</span></a>
+</main></body></html>

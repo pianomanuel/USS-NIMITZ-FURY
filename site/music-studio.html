@@ -1,0 +1,142 @@
+<!doctype html>
+<!--
+  music-studio.html — Music Studio room on the Library floor.
+  Public, rated E. Original studio media only. Gated Listen tracks
+  stay on the Listen deck and are not linked from this room.
+
+  Apple audio and video: standard <audio> and <video> with controls
+  and playsinline, so Safari on Mac, iPhone, and iPad can play them.
+
+  Database: Mac and iOS may read the public main catalog. The private
+  main database is not opened here. See the connection card below.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Studio — USS-NIMITZ-FURY</title>
+<link rel="icon" href="images/logo-m-mark.svg" type="image/svg+xml" />
+<meta name="description" content="Music Studio on the Library floor. Public Apple-friendly audio and video, and a read-only catalog connection for Mac, iPhone, and iPad." />
+<style>
+  /* Minimal black and gold, matching the Library floor station. */
+  body { background:#07080c; color:#f3e9cf; font-family:Georgia,serif; margin:0; padding:24px; line-height:1.6; }
+  h1,h2 { color:#d4af37; }
+  a { color:#d4af37; }
+  .card { border:1px solid #d4af3766; border-radius:14px; padding:18px; margin:16px 0; background:#10121a; }
+  audio, video { width:100%; max-width:640px; margin:12px 0; background:#000; }
+  button {
+    background:#d4af37; border:0; border-radius:10px; padding:12px 18px;
+    font-size:17px; cursor:pointer; margin:6px 6px 6px 0; min-height:48px;
+    color:#241a02; font-family:inherit;
+  }
+  button.ghost { background:#1a1d2a; color:#f3e9cf; border:1px solid #d4af3788; }
+  .small { opacity:.8; font-size:14px; }
+  .status { color:#ffe9a8; }
+  ul { padding-left:1.2rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a> ·
+  <a href="library.html">Library Floor</a> ·
+  <a href="bridge.html">Bridge</a> ·
+  <a href="learn.html">Languages Floor</a> ·
+  <a href="chat.html">Talk to Eve</a>
+</nav>
+
+<p class="small">Library floor · Music Studio</p>
+<h1>Music Studio</h1>
+<p>A public making room on the Library floor. Press play when you want sound or picture. Nothing starts on its own.</p>
+<p><a href="library.html">Back to the Library station</a></p>
+
+<!-- Apple audio: MP3 in a standard audio element. Safari on Mac, iPhone,
+     and iPad plays this without a plugin or a paid player. -->
+<div class="card">
+  <h2>Apple audio</h2>
+  <p>Studio Etude — MP3 320 kbps. MP3 is not lossless; the WAV master (lossless) is linked below. Re-encoded up from a 35 kbps source, so no detail was added. Use the player controls, or the Play button.</p>
+  <audio id="studioAudio" controls playsinline preload="metadata">
+    <source id="studioAudioSource" type="audio/mpeg" />
+    Your browser can play this MP3 with the audio element.
+  </audio>
+  <button type="button" id="playAudio">Play audio</button>
+  <button type="button" class="ghost" id="pauseAudio">Pause audio</button>
+  <button type="button" class="ghost" id="downloadWav">WAV master (lossless)</button>
+  <p class="small" id="audioFormatStatus">Loading 320 kbps MP3…</p>
+</div>
+
+<!-- Apple video: H.264 + AAC in MP4, playsinline so iPhone Safari stays
+     in the page instead of forcing fullscreen. -->
+<div class="card">
+  <h2>Apple video</h2>
+  <p>Studio Slate — MP4 (H.264 + AAC) only. Videos on this ship are MP4.</p>
+  <video id="studioVideo" controls playsinline webkit-playsinline preload="metadata" poster="media/studio/studio-slate.jpg">
+    <source src="media/studio/studio-slate.mp4" type="video/mp4" />
+    Your browser can play this MP4 with the video element.
+  </video>
+  <button type="button" id="playVideo">Play video</button>
+  <button type="button" class="ghost" id="pauseVideo">Pause video</button>
+</div>
+
+<!-- Mac / iOS connection: public catalog only. No secrets in this page. -->
+<div class="card">
+  <h2>Mac and iOS catalog connection</h2>
+  <p id="deviceStatus" class="status">Checking this device…</p>
+  <p>MacBook, iPhone, and iPad can read the public main catalog with a plain request. The same catalog is open to the room's own code.</p>
+  <p><a href="data/public-main-catalog.json">Open the public main catalog</a></p>
+  <button type="button" id="connectPublic">Connect to the public catalog</button>
+  <p id="connectStatus" class="status" aria-live="polite"></p>
+  <ul id="catalogList"></ul>
+  <p class="small">This public catalog holds room names and studio media titles only. It is not the private main database.</p>
+  <button type="button" class="ghost" id="connectPrivate">Private main database</button>
+  <p id="privateStatus" class="status" aria-live="polite">Private main database stays closed until a server-side gate exists. No credentials belong in this page.</p>
+</div>
+
+<p class="small">USS-NIMITZ-FURY · Public page · Rated E · Free static hosting</p>
+
+<nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
+<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
+</nav>
+
+<script src="music-studio.js?v=audio320"></script>
+<script>
+  /* Extra Play / Pause buttons sit beside the native controls so a
+     visitor on Mac or iOS can start playback with one large tap.
+     The media elements still do the real work. */
+  (function () {
+    var audio = document.getElementById("studioAudio");
+    var video = document.getElementById("studioVideo");
+    function bind(playId, pauseId, media) {
+      var playBtn = document.getElementById(playId);
+      var pauseBtn = document.getElementById(pauseId);
+      if (playBtn && media) {
+        playBtn.addEventListener("click", function () {
+          var attempt = media.play();
+          if (attempt && attempt.catch) attempt.catch(function () {});
+        });
+      }
+      if (pauseBtn && media) {
+        pauseBtn.addEventListener("click", function () { media.pause(); });
+      }
+    }
+    bind("playAudio", "pauseAudio", audio);
+    bind("playVideo", "pauseVideo", video);
+  })();
+</script>
+<footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body>
+</html>

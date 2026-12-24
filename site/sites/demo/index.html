@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo — Prod, Dev, Subfolder — USS-NIMITZ-FURY</title>
+<link rel="stylesheet" href="../../ship-design.css">
+<style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}main{max-width:900px;margin:auto;padding:20px}h1,h2{color:#ffb612}.card{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:14px;margin:10px 0;background:#1b2733;border:1px solid #ffb612;border-radius:14px;color:#fff;text-decoration:none;box-sizing:border-box;word-break:break-word}.card span{color:#d8c98a;font-size:.9em}.eveportrait{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #ffb612}a{color:#ffb612}:focus-visible{outline:3px solid #ffb612;outline-offset:2px}.chip{display:inline-flex;align-items:center;min-height:56px;padding:10px 14px;margin:6px 6px 6px 0;border:1px solid #ffb612;border-radius:999px;background:#0b1118;color:#ffb612;font-weight:650;box-sizing:border-box}.ok{color:#9fe8a9}li{margin:10px 0;line-height:1.5}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style>
+<script src="../../ship-menu.js" defer></script></head><body><main>
+<img class="eveportrait" src="../../images/eve-portrait.jpg" alt="Eve, Commander of USS-NIMITZ-FURY">
+<h1>Demo — the ship, three doors</h1>
+<p>Eve, lead AI person. Robert, this is the demo page: production, the dev preview, and a live subfolder site, each one tap away. Health chips below carry the honest time they were checked — they are a snapshot, not a live probe from this page.</p>
+<div data-ship-menu="public"></div>
+
+<h2>Health — checked Dec 23, 2026, about 2:43 PM ET</h2>
+<p>
+<span class="chip"><span class="ok">●</span>&nbsp;Prod — live</span>
+<span class="chip"><span class="ok">●</span>&nbsp;Dev preview — live (verified Dec 23, 19:43 UTC)</span>
+<span class="chip"><span class="ok">●</span>&nbsp;Subfolder sites/card-factory/ — live (verified)</span>
+<span class="chip"><span class="ok">●</span>&nbsp;Ship-pipe — health ok</span>
+<span class="chip">Prod HEAD ea161d6 · PR #89</span>
+</p>
+<p>Snapshot honesty: these chips record the Dec 23, 2026 check at about 2:43 PM ET. This page does not re-probe the doors when it loads, so treat the chips as "true at check time" and tap a door to see its live state with your own eyes.</p>
+
+<h2>1. Production</h2>
+<p>The public ship. Bridge side, clean and professional. Listen stays behind its gated door from here.</p>
+<a class="card" href="https://pianomanuel.com/">Prod — pianomanuel.com<span>https://pianomanuel.com/</span></a>
+
+<h2>2. Dev preview</h2>
+<p>The dev branch rendered as a live preview, verified live Dec 23, 2026 at 19:43 UTC. Build order holds: dev first, then www, then prod — nothing reaches prod until dev is built and verified.</p>
+<a class="card" href="https://raw.githack.com/pianomanuel/pianomanuel.com/dev/index.html">Dev preview — dev branch<span>https://raw.githack.com/pianomanuel/pianomanuel.com/dev/index.html</span></a>
+
+<h2>3. Subfolder site</h2>
+<p>Proof of the subfolder rule: a site created from within the ship, published at <code>pianomanuel.com/sites/&lt;slug&gt;/</code> and verified live.</p>
+<a class="card" href="https://pianomanuel.com/sites/card-factory/">Card Factory — live subfolder<span>https://pianomanuel.com/sites/card-factory/</span></a>
+
+<h2>Demo route</h2>
+<ol>
+<li>Start at prod — Eve leads on Deck 1.</li>
+<li>Open the Card Factory subfolder and build a personalized card link.</li>
+<li>Check the Ship's Log for the Dec 23 build history (PRs #74–#89).</li>
+<li>Try the Sandbox hybrid-engine harness — synthetic, no prod mutation.</li>
+<li>Listen is a gated door link only from public decks: 18+, passcode, its own side of the ship.</li>
+</ol>
+<a class="card" href="../ships-log/">Ship's Log — build history<span>sites/ships-log/</span></a>
+<a class="card" href="../sandbox/">Sandbox — hybrid engine harness<span>sites/sandbox/</span></a>
+<a class="card" href="../../listen-room.html">Listen — gated door, 18+ passcode<span>listen-room.html — door link only</span></a>
+<a class="card" href="../../deck1.html">Back to Eve on Deck 1<span>deck1.html</span></a>
+</main></body></html>
